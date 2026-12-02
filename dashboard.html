@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Behind Every Call, a Story — 1522 Helpline Data Visualization</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ===================================================================== */
+    /* SCOPED MODULE STYLES — Editorial Noir, Crimson & White                */
+    /* ===================================================================== */
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #09090b;
+      color: #ffffff;
+    }
+
+    .font-display {
+      font-family: 'Fraunces', Georgia, serif;
+      font-variation-settings: "SOFT" 50, "WONK" 0;
+    }
+
+    .soft-card {
+      background-color: #111111;
+      border: 1px solid #27272a;
+      border-radius: 1.25rem;
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.75);
+    }
+
+    .editorial-white-card {
+      background-color: #ffffff;
+      color: #09090b;
+      border: 1px solid #e4e4e7;
+      border-radius: 1.25rem;
+      box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    .placeholder-card {
+      background-color: #0d0d0f;
+      border: 1.5px dashed #3f3f46;
+      border-radius: 1.25rem;
+    }
+
+    /* Classic Flat Red Handset Container */
+    .red-handset-shell {
+      background-color: #dc2626;
+      border: 3px solid #ffffff;
+      border-radius: 3.25rem;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+      box-shadow: 0 18px 42px -10px rgba(220, 38, 38, 0.45);
+    }
+
+    .red-handset-shell.off-hook {
+      transform: translateY(-10px) rotate(-1.5deg);
+      box-shadow: 0 24px 48px -10px rgba(220, 38, 38, 0.6);
+    }
+
+    .dial-key {
+      background-color: #ffffff;
+      color: #09090b;
+      border: 1.5px solid #09090b;
+      border-radius: 0.85rem;
+      font-weight: 800;
+      transition: transform 0.08s ease, background-color 0.15s ease, color 0.15s ease;
+      user-select: none;
+    }
+    .dial-key:hover {
+      background-color: #09090b;
+      color: #ffffff;
+    }
+    .dial-key:active {
+      transform: scale(0.94);
+      background-color: #7f1d1d;
+      color: #ffffff;
+    }
+
+    .dial-key-muted {
+      background-color: #09090b;
+      color: #ffffff;
+      border: 1.5px solid #ffffff;
+    }
+    .dial-key-muted:hover {
+      background-color: #27272a;
+      color: #ffffff;
+    }
+
+    /* Custom Crimson Range Slider on Obsidian Track */
+    input[type="range"].red-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background: #27272a;
+      outline: none;
+    }
+    input[type="range"].red-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #dc2626;
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 0 2px #09090b, 0 4px 10px rgba(220, 38, 38, 0.6);
+      cursor: pointer;
+    }
+    input[type="range"].red-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #dc2626;
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 0 2px #09090b, 0 4px 10px rgba(220, 38, 38, 0.6);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-[#09090b] text-white antialiased selection:bg-[#dc2626] selection:text-white">
+
+  <main class="max-w-[1440px] mx-auto px-3 sm:px-6 py-5 sm:py-6 space-y-6">
+
+    <!-- ===================================================================== -->
+    <!-- MODULE A: INTERACTIVE 1522 TELEPHONE AND SERVICE OVERVIEW             -->
+    <!-- ===================================================================== -->
+    <section id="module-1522-hero" class="space-y-6">
+
+      <!-- Main Hero Card: Editorial Intro + Interactive Red Handset -->
+      <div class="soft-card p-6 sm:p-10 bg-[#111111] border-zinc-800">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+          <!-- Left Column: Minimal Editorial Headline (No Subtitle) -->
+          <div class="lg:col-span-6 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#dc2626]/20 border border-[#dc2626]/50 text-[#fca5a5] text-xs font-extrabold uppercase tracking-[0.16em]">
+              <span class="w-2 h-2 rounded-full bg-[#ef4444]"></span>
+              National Public Helpline · Italy
+            </div>
+
+            <h1 class="font-display text-3xl sm:text-5xl font-bold text-white leading-[1.08]">
+              Behind Every Call, <span class="text-[#ef4444] italic">a Story.</span>
+            </h1>
+
+            <!-- Error Banner (shown only if an invalid number is dialed) -->
+            <div
+              id="dial-feedback-box"
+              role="status"
+              aria-live="polite"
+              class="hidden rounded-2xl bg-[#450a0a] border border-[#dc2626] px-4 py-3 text-xs sm:text-sm text-[#fecaca] transition-all">
+            </div>
+          </div>
+
+          <!-- Right Column: Classic Red Handset Dialer -->
+          <div class="lg:col-span-6 flex justify-center">
+            <div id="red-handset" class="red-handset-shell w-full max-w-[330px] p-5 sm:p-6 flex flex-col justify-between gap-4">
+
+              <!-- Top Earpiece Grille -->
+              <div class="flex flex-col items-center gap-1.5 pt-1">
+                <div class="w-20 h-2.5 rounded-full bg-[#09090b]/85 border border-white/20"></div>
+                <div class="flex gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#09090b]/70"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#09090b]/70"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#09090b]/70"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#09090b]/70"></span>
+                </div>
+              </div>
+
+              <!-- Digital Display Screen -->
+              <div class="rounded-2xl bg-[#09090b] border-2 border-white px-4 py-3 shadow-inner">
+                <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-widest text-zinc-400">
+                  <span id="screen-status-label">READY TO DIAL</span>
+                  <span class="text-[#ef4444]">TOLL-FREE</span>
+                </div>
+                <div class="flex items-center justify-between mt-1">
+                  <span id="dial-display" class="font-display text-3xl sm:text-4xl font-bold tracking-[0.22em] text-white tabular-nums min-h-[2.4rem] flex items-center">
+                    _ _ _ _
+                  </span>
+                  <button
+                    type="button"
+                    id="dial-clear-btn"
+                    title="Delete last digit"
+                    aria-label="Delete last digit"
+                    class="text-xs font-extrabold px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700 transition-colors cursor-pointer">
+                    ⌫
+                  </button>
+                </div>
+              </div>
+
+              <!-- 12-Key Numeric Keypad -->
+              <div class="grid grid-cols-3 gap-2.5">
+                <button type="button" class="dial-key py-2.5 text-lg cursor-pointer" data-digit="1">1</button>
+                <button type="button" class="dial-key py-2.5 text-lg cursor-pointer" data-digit="2">2</button>
+                <button type="button" class="dial-key py-2.5 text-lg cursor-pointer" data-digit="3">3</button>
+                <button type="button" class="dial-key py-2.5 text-lg cursor-pointer" data-digit="4">4</button>
+                <button type="button" class="dial-key py-2.5 text-lg cursor-pointer" data-digit="5">5</button>
+                <button type="button" class="dial-key py-2.5 text-lg cursor-pointer" data-digit="6">6</button>
+                <button type="button" class="dial-key py-2.5 text-lg cursor-pointer" data-digit="7">7</button>
+                <button type="button" class="dial-key py-2.5 text-lg cursor-pointer" data-digit="8">8</button>
+                <button type="button" class="dial-key py-2.5 text-lg cursor-pointer" data-digit="9">9</button>
+                <button type="button" class="dial-key dial-key-muted py-2.5 text-base cursor-pointer" data-digit="*">*</button>
+                <button type="button" class="dial-key py-2.5 text-lg cursor-pointer" data-digit="0">0</button>
+                <button type="button" class="dial-key dial-key-muted py-2.5 text-base cursor-pointer" data-digit="#">#</button>
+              </div>
+
+              <!-- Call Action Button -->
+              <button
+                type="button"
+                id="call-btn"
+                class="w-full py-3 rounded-2xl bg-[#16a34a] hover:bg-[#15803d] active:scale-[0.98] text-white font-extrabold text-sm uppercase tracking-[0.16em] border-2 border-white shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
+                </svg>
+                <span id="call-btn-text">Call 1522</span>
+              </button>
+
+              <!-- Bottom Mouthpiece Grille -->
+              <div class="flex justify-center gap-1.5 pb-0.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#09090b]/70"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#09090b]/70"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#09090b]/70"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#09090b]/70"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#09090b]/70"></span>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 1522 SERVICE DESCRIPTION PANEL (Revealed when 1522 is dialed & connected) -->
+      <div id="helpline-info-panel" class="hidden space-y-5 pt-1">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#dc2626] text-white text-xs font-extrabold uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+              Connected to 1522 · Free and Anonymous 24/7
+            </span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-2.5">
+              Anti-Violence and Stalking Helpline — 1522
+            </h2>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-4">
+          <article class="editorial-white-card p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4 lg:gap-10">
+            <div class="lg:w-1/3 shrink-0">
+              <div class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#dc2626]">
+                What It Is and Official Name
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-[#09090b] mt-1 leading-snug">
+                Public Service Against Gender Violence and Stalking
+              </h3>
+            </div>
+            <p class="lg:w-2/3 text-sm sm:text-base text-zinc-800 leading-relaxed">
+              Officially named the <strong class="text-[#09090b]">Anti-Violence and Stalking Helpline (1522)</strong>, it is a toll-free, anonymous public service active <strong class="text-[#09090b]">24 hours a day, 365 days a year</strong>, accessible from both landlines and mobile phones in multiple languages (Italian, English, French, Spanish, Arabic, Farsi, Albanian, Russian, Ukrainian, Portuguese, and Polish).
+            </p>
+          </article>
+
+          <article class="soft-card p-6 sm:p-8 bg-[#111111] border-zinc-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4 lg:gap-10">
+            <div class="lg:w-1/3 shrink-0">
+              <div class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#ef4444]">
+                When It Was Born
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-1 leading-snug">
+                Launched in 2006 · Expanded in 2009
+              </h3>
+            </div>
+            <p class="lg:w-2/3 text-sm sm:text-base text-zinc-200 leading-relaxed">
+              The 1522 helpline was established in <strong class="text-white">2006</strong> by the <strong class="text-white">Department for Equal Opportunities</strong> of the Italian Presidency of the Council of Ministers. In <strong class="text-white">2009</strong>, following Law 38/2009 introducing the crime of stalking, its mandate was expanded to support victims of <strong class="text-white">persecutory acts (stalking)</strong> as well.
+            </p>
+          </article>
+
+          <article class="editorial-white-card p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4 lg:gap-10">
+            <div class="lg:w-1/3 shrink-0">
+              <div class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#dc2626]">
+                Why It Exists
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-[#09090b] mt-1 leading-snug">
+                Immediate Listening and Territorial Guidance
+              </h3>
+            </div>
+            <p class="lg:w-2/3 text-sm sm:text-base text-zinc-800 leading-relaxed">
+              1522 was created to break isolation and provide an immediate, non-judgmental point of contact. Specialized operators offer psychological and legal first-line support, assess emergency risk, and connect victims — or third-party witnesses reporting a case — with local <strong class="text-[#09090b]">Anti-Violence Centers (CAV)</strong> and shelters across Italy.
+            </p>
+          </article>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Connector Arrow -->
+    <div class="text-center text-[#ef4444] font-bold text-lg select-none">↓</div>
+
+    <!-- ===================================================================== -->
+    <!-- 01 — TEAMMATE SECTION (MODULAR LAYOUT: KPI + CHART + NARRATIVE)       -->
+    <!-- ===================================================================== -->
+    <section id="sec-01" class="soft-card p-5 sm:p-7 scroll-mt-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <div class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#ef4444]">
+            01 — National Overview and Temporal Evolution
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
+            How calls to 1522 evolved across Italy.
+          </h2>
+        </div>
+        <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-zinc-900 text-zinc-400 border border-zinc-800 self-start sm:self-auto">
+          Teammate Section 01
+        </span>
+      </div>
+
+      <!-- Modular Slot Grid (KPI Strip + Main Chart Container + Editorial Card) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+        <div class="lg:col-span-8 placeholder-card p-6 min-h-[210px] flex flex-col items-center justify-center text-center">
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-zinc-500">Visualization Slot 01-A</span>
+          <p class="text-xs sm:text-sm text-zinc-400 mt-1">
+            Reserved space for national time-series chart and key temporal milestones.
+          </p>
+        </div>
+        <div class="lg:col-span-4 flex flex-col gap-3">
+          <div class="placeholder-card p-5 flex-1 flex flex-col items-center justify-center text-center">
+            <span class="text-[10px] font-extrabold uppercase tracking-widest text-zinc-500">KPI and Key Takeaway 01-B</span>
+            <p class="text-xs text-zinc-400 mt-1">
+              Reserved space for national summary metrics and commentary.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Connector Arrow -->
+    <div class="text-center text-[#ef4444] font-bold text-lg select-none">↓</div>
+
+    <!-- ===================================================================== -->
+    <!-- 02 — TEAMMATE SECTION (MODULAR LAYOUT: DUAL CHARTS + INSIGHT CARD)    -->
+    <!-- ===================================================================== -->
+    <section id="sec-02" class="soft-card p-5 sm:p-7 scroll-mt-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <div class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#ef4444]">
+            02 — Victim Profile and Forms of Violence
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
+            Who reaches out, and what they report.
+          </h2>
+        </div>
+        <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-zinc-900 text-zinc-400 border border-zinc-800 self-start sm:self-auto">
+          Teammate Section 02
+        </span>
+      </div>
+
+      <!-- Modular Slot Grid (Two Side-by-Side Visualization Cards + Editorial Synthesis) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3">
+        <div class="lg:col-span-5 placeholder-card p-6 min-h-[210px] flex flex-col items-center justify-center text-center">
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-zinc-500">Visualization Slot 02-A</span>
+          <p class="text-xs sm:text-sm text-zinc-400 mt-1">
+            Reserved space for victim socio-demographic profile chart.
+          </p>
+        </div>
+        <div class="lg:col-span-4 placeholder-card p-6 min-h-[210px] flex flex-col items-center justify-center text-center">
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-zinc-500">Visualization Slot 02-B</span>
+          <p class="text-xs sm:text-sm text-zinc-400 mt-1">
+            Reserved space for forms of violence and help-seeking channels.
+          </p>
+        </div>
+        <div class="md:col-span-2 lg:col-span-3 placeholder-card p-5 flex flex-col items-center justify-center text-center">
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-zinc-500">Analytical Note 02-C</span>
+          <p class="text-xs text-zinc-400 mt-1">
+            Reserved space for teammate's narrative synthesis.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Connector Arrow -->
+    <div class="text-center text-[#ef4444] font-bold text-lg select-none">↓</div>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE B: 03 — REGIONAL AND DEMOGRAPHIC COHORT ANALYSIS (18–24)       -->
+    <!-- Compact Single-Viewport Layout (All Regional Data Visible at Once)    -->
+    <!-- ===================================================================== -->
+    <section id="sec-03" class="soft-card p-3 sm:p-4 scroll-mt-4 bg-[#111111] border-zinc-800">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2 mb-2.5">
+        <div>
+          <div class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#ef4444]">
+            03 — Regional and Demographic Cohort Analysis
+          </div>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-white leading-tight">
+            Sub-National Call Volume and <span class="whitespace-nowrap">Age Cohort 18–24</span>
+          </h2>
+        </div>
+        <div class="bg-[#09090b] border border-zinc-800 rounded-xl px-3 py-1.5 text-xs text-zinc-300 flex flex-wrap items-center gap-x-2 gap-y-0.5 shrink-0">
+          <span class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#ef4444]">ISTAT 1522 · 2015–2024:</span>
+          <span><strong class="text-white">Lazio, Liguria, Basilicata, and Sicilia</strong> · Focus <strong class="text-[#ef4444]">18–24</strong></span>
+        </div>
+      </div>
+
+      <!-- Compact Region Tabs and Linear Year Timeline Control Bar -->
+      <div class="rounded-2xl bg-[#09090b] border border-zinc-800 p-2.5 mb-2.5 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <!-- 4 Region Buttons -->
+          <div id="region-tabs" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 flex-1"></div>
+
+          <!-- Active Year Pill + 10-Yr Cumulative Toggle -->
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span id="active-year-pill" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#dc2626] text-white tabular-nums whitespace-nowrap">
+              2015
+            </span>
+            <button
+              type="button"
+              id="btn-cumulative"
+              class="text-xs font-bold px-2.5 py-1 rounded-full border border-zinc-700 bg-[#09090b] hover:border-[#dc2626] text-white transition-colors whitespace-nowrap">
+              2015–2024 (10-Yr)
+            </button>
+          </div>
+        </div>
+
+        <!-- Timeline Row: Play/Pause Button + Horizontal Year Line -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+          <button
+            type="button"
+            id="btn-play-pause"
+            class="inline-flex items-center justify-center gap-1.5 text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white border border-zinc-700 transition-all shrink-0 shadow-sm whitespace-nowrap cursor-pointer">
+            <span id="play-icon" class="inline-flex items-center">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+            <span id="play-label">Play</span>
+          </button>
+
+          <!-- Unified Horizontal Year Timeline -->
+          <div class="flex-1 px-2 pb-2.5">
+            <input
+              type="range"
+              id="year-slider"
+              min="0"
+              max="9"
+              step="1"
+              value="0"
+              class="red-slider block w-full cursor-pointer"
+              aria-label="Select year from 2015 to 2024" />
+            <div id="year-timeline-ticks" class="relative h-3.5 mx-[9px] mt-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Single-Viewport Analytical Grid (Zero Wasted Space) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 mb-3 items-stretch">
+
+        <!-- Left Column (4 cols): Region Header + KPIs + 10-Year Time Series + Third-Party Reports -->
+        <div class="lg:col-span-4 flex flex-col gap-2.5">
+          <div class="soft-card p-2.5 relative bg-[#09090b] border-zinc-800">
+            <div class="flex items-end justify-between gap-2">
+              <div class="min-w-0">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#ef4444] whitespace-nowrap block" id="region-owner-badge">Chiara's Region</span>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white leading-none mt-0.5 whitespace-nowrap" id="region-title">Lazio</h3>
+              </div>
+
+              <!-- Incidence Intensity Reference Scale (per 100k Residents) -->
+              <div class="w-28 shrink-0">
+                <div class="flex justify-between text-[9px] font-semibold text-zinc-400 mb-1 whitespace-nowrap">
+                  <span>8</span>
+                  <span>Rate / 100k</span>
+                  <span>40+</span>
+                </div>
+                <div class="h-1.5 w-full rounded-full" style="background: linear-gradient(90deg, #fca5a5 0%, #f87171 33%, #dc2626 66%, #7f1d1d 100%);"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI Pair -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="soft-card p-2.5 bg-[#09090b] border-zinc-800">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400 whitespace-nowrap" id="kpi-calls-label">Calls (2015)</div>
+              <div class="font-display text-xl sm:text-2xl font-bold text-[#ef4444] tabular-nums mt-0.5 whitespace-nowrap" id="kpi-calls-value">1,045</div>
+              <div class="mt-1">
+                <span id="kpi-yoy-badge" class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-900 text-zinc-300 border border-zinc-800 tabular-nums whitespace-nowrap">Baseline (t₀)</span>
+              </div>
+            </div>
+
+            <div class="soft-card p-2.5 bg-[#09090b] border-zinc-800">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400 whitespace-nowrap" id="kpi-rate-label">Incidence / 100k</div>
+              <div class="font-display text-xl sm:text-2xl font-bold text-white tabular-nums mt-0.5 whitespace-nowrap" id="kpi-rate-value">18.0</div>
+              <div class="mt-1">
+                <span id="kpi-avg-badge" class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#dc2626]/20 text-[#fca5a5] border border-[#dc2626]/40 tabular-nums whitespace-nowrap">4-reg mean: 13.4</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- CHART 1 (Notebook Cell 2): 10-Year Time Series Line Chart -->
+          <div class="soft-card p-2.5 bg-[#09090b] border-zinc-800">
+            <div class="flex items-center justify-between gap-2 mb-0.5">
+              <h4 class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-300 whitespace-nowrap">Annual Call Volume (2015–2024)</h4>
+              <span id="spark-peak-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#dc2626] text-white tabular-nums whitespace-nowrap shrink-0">
+                Max: 2,260 (2024)
+              </span>
+            </div>
+            <svg id="sparkline-svg" viewBox="0 0 360 104" class="w-full h-[68px] overflow-visible"></svg>
+          </div>
+
+          <!-- CHART 2 (Notebook Cell 3): Third-Party Reports Card -->
+          <div class="soft-card p-2.5 sm:p-3 bg-[#09090b] border-zinc-800 flex-1 flex flex-col justify-between gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <h4 class="font-display text-base sm:text-lg font-bold text-white leading-tight whitespace-nowrap">
+                  Third-Party Reports
+                </h4>
+                <p class="text-[11px] text-zinc-400 leading-snug mt-0.5">
+                  Calls placed by relatives, neighbors, or witnesses on behalf of a victim.
+                </p>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="font-display text-2xl sm:text-3xl font-bold text-[#ef4444] tabular-nums leading-none whitespace-nowrap" id="segn-total">197</div>
+                <div class="text-[11px] font-bold text-zinc-400 tabular-nums mt-0.5 whitespace-nowrap" id="segn-pct">18.9% of total</div>
+              </div>
+            </div>
+
+            <!-- Sex Split Bar + Explicit Percentage Axis -->
+            <div>
+              <div class="h-1.5 w-full rounded-full bg-[#1e3a8a]/40 overflow-hidden flex">
+                <div id="segn-bar-f" class="h-full bg-[#ec4899] transition-all duration-300" style="width: 96%;"></div>
+                <div id="segn-bar-m" class="h-full bg-[#3b82f6] transition-all duration-300" style="width: 4%;"></div>
+              </div>
+              <div class="flex justify-between text-[9px] font-semibold text-zinc-500 tabular-nums mt-0.5 whitespace-nowrap">
+                <span>0%</span>
+                <span>Sex distribution (%)</span>
+                <span>100%</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div class="rounded-xl bg-[#ec4899]/15 border border-[#ec4899]/40 px-2.5 py-1.5 flex items-center justify-between gap-1 whitespace-nowrap">
+                <span class="text-[11px] font-bold text-[#f472b6]">Female</span>
+                <span id="segn-f" class="text-xs font-extrabold text-[#fbcfe8] tabular-nums">190 · 96%</span>
+              </div>
+              <div class="rounded-xl bg-[#3b82f6]/15 border border-[#3b82f6]/40 px-2.5 py-1.5 flex items-center justify-between gap-1 whitespace-nowrap">
+                <span class="text-[11px] font-bold text-[#60a5fa]">Male</span>
+                <span id="segn-m" class="text-xs font-extrabold text-[#dbeafe] tabular-nums">7 · 4%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column (8 cols): Callers by Sex Unit Chart + 2x2 Analytical Charts -->
+        <div class="lg:col-span-8 flex flex-col gap-2.5">
+
+          <!-- CHART 3 (Notebook Cell 4): Callers by Sex (Unit Chart — Fixed Univocal Scale: 1 unit = 50 calls) -->
+          <div class="soft-card p-2.5 bg-[#09090b] border-zinc-800">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                <h4 class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-300 whitespace-nowrap">Callers by Sex (Unit Chart)</h4>
+                <p class="text-[10px] text-zinc-400 whitespace-nowrap" id="picto-caption">Scale: 1 full unit = 50 calls (partial icon = fractional remainder).</p>
+              </div>
+              <span id="picto-scale-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-900 text-zinc-200 border border-zinc-700 tabular-nums whitespace-nowrap shrink-0">
+                1 unit = 50 calls
+              </span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 mb-1.5">
+              <div class="rounded-xl bg-[#ec4899]/15 border border-[#ec4899]/40 px-2.5 py-1 flex items-center justify-between gap-1 whitespace-nowrap">
+                <div class="flex items-center gap-1.5 text-[10px] font-bold text-[#f472b6]">
+                  <span class="w-2 h-2 rounded-full bg-[#ec4899] shrink-0"></span>
+                  Female
+                </div>
+                <div id="sex-val-f" class="text-xs font-extrabold text-[#fbcfe8] tabular-nums">1,009 (97%)</div>
+              </div>
+
+              <div class="rounded-xl bg-[#3b82f6]/15 border border-[#3b82f6]/40 px-2.5 py-1 flex items-center justify-between gap-1 whitespace-nowrap">
+                <div class="flex items-center gap-1.5 text-[10px] font-bold text-[#60a5fa]">
+                  <span class="w-2 h-2 rounded-full bg-[#3b82f6] shrink-0"></span>
+                  Male
+                </div>
+                <div id="sex-val-m" class="text-xs font-extrabold text-[#dbeafe] tabular-nums">36 (3%)</div>
+              </div>
+
+              <div class="rounded-xl bg-zinc-900 border border-zinc-800 px-2.5 py-1 flex items-center justify-between gap-1 whitespace-nowrap">
+                <div class="flex items-center gap-1.5 text-[10px] font-bold text-zinc-400">
+                  <span class="w-2 h-2 rounded-full bg-zinc-500 shrink-0"></span>
+                  Not stated
+                </div>
+                <div id="sex-val-n" class="text-xs font-extrabold text-zinc-200 tabular-nums">0 (0%)</div>
+              </div>
+            </div>
+
+            <div id="pictogram-grid" class="flex flex-wrap content-start gap-0.5 p-2 min-h-[2.6rem] rounded-xl bg-[#111111] border border-zinc-800/90"></div>
+          </div>
+
+          <!-- 2x2 Analytical Breakdown Grid with Labeled Axes -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 flex-1">
+            <!-- CHART 4 (Notebook Cell 5): Type of Violence -->
+            <div class="soft-card p-2.5 bg-[#09090b] border-zinc-800 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-0.5">
+                  <h4 class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-300 whitespace-nowrap">Type of Violence</h4>
+                  <span class="text-[9px] font-bold text-zinc-500 uppercase tracking-wider whitespace-nowrap shrink-0">n · Share (%)</span>
+                </div>
+                <div id="list-violence" class="divide-y divide-zinc-800/80"></div>
+              </div>
+              <div class="flex justify-between text-[9px] font-semibold text-zinc-500 tabular-nums pt-1 mt-0.5 border-t border-zinc-900 whitespace-nowrap">
+                <span>0%</span>
+                <span>Relative scale (max = 100%)</span>
+                <span>100%</span>
+              </div>
+            </div>
+
+            <!-- CHART 5 (Notebook Cell 6): Reason for Contact -->
+            <div class="soft-card p-2.5 bg-[#09090b] border-zinc-800 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-0.5">
+                  <h4 class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-300 whitespace-nowrap">Reason for Contact</h4>
+                  <span class="text-[9px] font-bold text-zinc-500 uppercase tracking-wider whitespace-nowrap shrink-0">n · Share (%)</span>
+                </div>
+                <div id="list-motives" class="divide-y divide-zinc-800/80"></div>
+              </div>
+              <div class="flex justify-between text-[9px] font-semibold text-zinc-500 tabular-nums pt-1 mt-0.5 border-t border-zinc-900 whitespace-nowrap">
+                <span>0%</span>
+                <span>Relative scale (max = 100%)</span>
+                <span>100%</span>
+              </div>
+            </div>
+
+            <!-- CHART 6 (Notebook Cell 7): Age Cohort 18–24 Annual Column Chart -->
+            <div class="soft-card p-2.5 bg-gradient-to-br from-[#1f0606] to-[#09090b] border-[#dc2626]/70 flex flex-col justify-between">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <h4 class="text-[10px] font-extrabold uppercase tracking-wider text-white whitespace-nowrap">Age Cohort 18–24</h4>
+                    <span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-[#dc2626] text-white whitespace-nowrap shrink-0">ISTAT Age Class</span>
+                  </div>
+                  <div class="flex items-baseline gap-2 mt-1 whitespace-nowrap">
+                    <span id="age1824-val" class="font-display text-xl sm:text-2xl font-bold text-[#ef4444] tabular-nums leading-none">104</span>
+                    <span id="age1824-share" class="text-[11px] font-bold text-zinc-300 tabular-nums">10.0% of regional total</span>
+                  </div>
+                </div>
+                <span id="age1824-growth" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#dc2626]/20 text-[#fca5a5] border border-[#dc2626]/40 tabular-nums whitespace-nowrap shrink-0">
+                  Δ +117% (15→24)
+                </span>
+              </div>
+
+              <!-- SVG Column Chart with Y-Axis (Calls n) and X-Axis (Year) -->
+              <svg id="age1824-chart-svg" viewBox="0 0 360 100" class="w-full h-[72px] mt-1 overflow-visible"></svg>
+            </div>
+
+            <!-- CHART 7 (Notebook Cell 8): Reported Emotional State (National ISTAT Indicator) -->
+            <div class="soft-card p-2.5 bg-[#09090b] border-zinc-800 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-0.5">
+                  <h4 class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-300 whitespace-nowrap">Reported Emotional State</h4>
+                  <span class="text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-zinc-900 text-zinc-300 border border-zinc-700 whitespace-nowrap shrink-0">
+                    National · ISTAT
+                  </span>
+                </div>
+                <div id="list-feelings" class="divide-y divide-zinc-800/80"></div>
+              </div>
+              <div class="flex justify-between text-[9px] font-semibold text-zinc-500 tabular-nums pt-1 mt-0.5 border-t border-zinc-900 whitespace-nowrap">
+                <span>0%</span>
+                <span>25%</span>
+                <span>50% (National share)</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CHART 8 (Notebook Cell 9): 10-Year Regional Comparison Matrix -->
+      <div class="soft-card p-3 sm:p-4 overflow-x-auto bg-[#09090b] border-zinc-800">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                <h4 class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-300 whitespace-nowrap">Callers by Sex (Unit Chart)</h4>
+                <p class="text-[10px] text-zinc-400 whitespace-nowrap" id="picto-caption">Scale: 1 full unit = 50 calls (partial icon = fractional remainder).</p>
+              </div>
+              <span id="picto-scale-badge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-zinc-900 text-zinc-200 border border-zinc-700 tabular-nums whitespace-nowrap shrink-0">
+                1 unit = 50 calls
+              </span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 mb-2">
+              <div class="rounded-xl bg-[#ec4899]/15 border border-[#ec4899]/40 px-2.5 py-1.5 flex items-center justify-between gap-1 whitespace-nowrap">
+                <div class="flex items-center gap-1.5 text-[10px] font-bold text-[#f472b6]">
+                  <span class="w-2 h-2 rounded-full bg-[#ec4899] shrink-0"></span>
+                  Female
+                </div>
+                <div id="sex-val-f" class="text-xs font-extrabold text-[#fbcfe8] tabular-nums">1,009 (97%)</div>
+              </div>
+
+              <div class="rounded-xl bg-[#3b82f6]/15 border border-[#3b82f6]/40 px-2.5 py-1.5 flex items-center justify-between gap-1 whitespace-nowrap">
+                <div class="flex items-center gap-1.5 text-[10px] font-bold text-[#60a5fa]">
+                  <span class="w-2 h-2 rounded-full bg-[#3b82f6] shrink-0"></span>
+                  Male
+                </div>
+                <div id="sex-val-m" class="text-xs font-extrabold text-[#dbeafe] tabular-nums">36 (3%)</div>
+              </div>
+
+              <div class="rounded-xl bg-zinc-900 border border-zinc-800 px-2.5 py-1.5 flex items-center justify-between gap-1 whitespace-nowrap">
+                <div class="flex items-center gap-1.5 text-[10px] font-bold text-zinc-400">
+                  <span class="w-2 h-2 rounded-full bg-zinc-500 shrink-0"></span>
+                  Not stated
+                </div>
+                <div id="sex-val-n" class="text-xs font-extrabold text-zinc-200 tabular-nums">0 (0%)</div>
+              </div>
+            </div>
+
+            <div id="pictogram-grid" class="flex flex-wrap content-start gap-1 p-2.5 min-h-[3.75rem] rounded-xl bg-[#111111] border border-zinc-800/90"></div>
+          </div>
+
+          <!-- 2x2 Analytical Breakdown Grid with Labeled Axes -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 flex-1">
+            <!-- CHART 4 (Notebook Cell 5): Type of Violence -->
+            <div class="soft-card p-3.5 bg-[#09090b] border-zinc-800 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <h4 class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-300 whitespace-nowrap">Type of Violence</h4>
+                  <span class="text-[9px] font-bold text-zinc-500 uppercase tracking-wider whitespace-nowrap shrink-0">n · Share (%)</span>
+                </div>
+                <div id="list-violence" class="divide-y divide-zinc-800/80"></div>
+              </div>
+              <div class="flex justify-between text-[9px] font-semibold text-zinc-500 tabular-nums pt-1.5 mt-1 border-t border-zinc-900 whitespace-nowrap">
+                <span>0%</span>
+                <span>Relative scale (max = 100%)</span>
+                <span>100%</span>
+              </div>
+            </div>
+
+            <!-- CHART 5 (Notebook Cell 6): Reason for Contact -->
+            <div class="soft-card p-3.5 bg-[#09090b] border-zinc-800 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <h4 class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-300 whitespace-nowrap">Reason for Contact</h4>
+                  <span class="text-[9px] font-bold text-zinc-500 uppercase tracking-wider whitespace-nowrap shrink-0">n · Share (%)</span>
+                </div>
+                <div id="list-motives" class="divide-y divide-zinc-800/80"></div>
+              </div>
+              <div class="flex justify-between text-[9px] font-semibold text-zinc-500 tabular-nums pt-1.5 mt-1 border-t border-zinc-900 whitespace-nowrap">
+                <span>0%</span>
+                <span>Relative scale (max = 100%)</span>
+                <span>100%</span>
+              </div>
+            </div>
+
+            <!-- CHART 6 (Notebook Cell 7): Age Cohort 18–24 Annual Column Chart -->
+            <div class="soft-card p-3.5 bg-gradient-to-br from-[#1f0606] to-[#09090b] border-[#dc2626]/70 flex flex-col justify-between">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <h4 class="text-[10px] font-extrabold uppercase tracking-wider text-white whitespace-nowrap">Age Cohort 18–24</h4>
+                    <span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-[#dc2626] text-white whitespace-nowrap shrink-0">ISTAT Age Class</span>
+                  </div>
+                  <div class="flex items-baseline gap-2 mt-1.5 whitespace-nowrap">
+                    <span id="age1824-val" class="font-display text-2xl font-bold text-[#ef4444] tabular-nums leading-none">104</span>
+                    <span id="age1824-share" class="text-[11px] font-bold text-zinc-300 tabular-nums">10.0% of regional total</span>
+                  </div>
+                </div>
+                <span id="age1824-growth" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#dc2626]/20 text-[#fca5a5] border border-[#dc2626]/40 tabular-nums whitespace-nowrap shrink-0">
+                  Δ +117% (15→24)
+                </span>
+              </div>
+
+              <!-- SVG Column Chart with Y-Axis (Calls n) and X-Axis (Year) -->
+              <svg id="age1824-chart-svg" viewBox="0 0 360 100" class="w-full h-[84px] mt-1.5 overflow-visible"></svg>
+            </div>
+
+            <!-- CHART 7 (Notebook Cell 8): Reported Emotional State (National ISTAT Indicator) -->
+            <div class="soft-card p-3.5 bg-[#09090b] border-zinc-800 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <h4 class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-300 whitespace-nowrap">Reported Emotional State</h4>
+                  <span class="text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-zinc-900 text-zinc-300 border border-zinc-700 whitespace-nowrap shrink-0">
+                    National · ISTAT
+                  </span>
+                </div>
+                <div id="list-feelings" class="divide-y divide-zinc-800/80"></div>
+              </div>
+              <div class="flex justify-between text-[9px] font-semibold text-zinc-500 tabular-nums pt-1.5 mt-1 border-t border-zinc-900 whitespace-nowrap">
+                <span>0%</span>
+                <span>25%</span>
+                <span>50% (National share)</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CHART 8 (Notebook Cell 9): 10-Year Regional Comparison Matrix -->
+      <div class="soft-card p-4 overflow-x-auto bg-[#09090b] border-zinc-800">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h4 class="font-display text-lg font-bold text-white whitespace-nowrap">
+              Comparative Summary Matrix (2015–2024)
+            </h4>
+            <p class="text-[11px] text-zinc-400">
+              Select a row to inspect regional time series and demographic distributions.
+            </p>
+          </div>
+          <span class="text-[11px] font-extrabold px-3 py-1 rounded-full bg-[#dc2626] text-white whitespace-nowrap shrink-0">
+            10-Yr Cumulative · Cohort 18–24
+          </span>
+        </div>
+
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-zinc-800 text-[10px] font-extrabold uppercase tracking-wider text-zinc-400 whitespace-nowrap">
+              <th class="py-2 pr-3">Region</th>
+              <th class="py-2 px-2 text-right">Total Calls (n)</th>
+              <th class="py-2 px-2 text-right">Δ 2015→24</th>
+              <th class="py-2 px-2 text-right">Mean Rate / 100k</th>
+              <th class="py-2 px-2 text-right text-[#f472b6]">Female %</th>
+              <th class="py-2 px-2 text-right text-[#60a5fa]">Male %</th>
+              <th class="py-2 px-2 text-right">3rd-Party %</th>
+              <th class="py-2 px-2 text-right text-[#ef4444]">Cohort 18–24 (n)</th>
+              <th class="py-2 pl-2 text-right text-[#ef4444]">Cohort 18–24 (%)</th>
+            </tr>
+          </thead>
+          <tbody id="comparison-tbody" class="divide-y divide-zinc-800/80"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Connector Arrow -->
+    <div class="text-center text-[#ef4444] font-bold text-lg select-none">↓</div>
+
+    <!-- ===================================================================== -->
+    <!-- 04 — CONCLUSIONS (MODULAR 3-PILLAR TEAM SYNTHESIS)                    -->
+    <!-- ===================================================================== -->
+    <section id="sec-04" class="soft-card p-5 sm:p-7 space-y-4">
+      <div>
+        <div class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#ef4444]">
+          04 — Conclusions
+        </div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
+          What the numbers can — and cannot — tell us.
+        </h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div class="placeholder-card p-5 text-center">
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-zinc-500">Takeaway 01</span>
+          <p class="text-xs text-zinc-400 mt-1">National trend synthesis slot.</p>
+        </div>
+        <div class="placeholder-card p-5 text-center">
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-zinc-500">Takeaway 02</span>
+          <p class="text-xs text-zinc-400 mt-1">Regional and cohort 18–24 synthesis slot.</p>
+        </div>
+        <div class="placeholder-card p-5 text-center">
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-zinc-500">Takeaway 03</span>
+          <p class="text-xs text-zinc-400 mt-1">Data limitations and reflections slot.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. DATA PAYLOAD (Automatically loads `regioni_1522_data.json` if present)
+    // =========================================================================
+    const DEFAULT_PAYLOAD = {
+      years: [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024],
+      regions: {
+        Lazio: {
+          owner: "Chiara's Region",
+          totalCalls: [1045, 912, 898, 964, 1028, 1794, 1762, 1698, 1986, 2260],
+          women:      [1009, 879, 864, 926, 987,  1732, 1698, 1635, 1912, 2178],
+          men:        [36,   33,  34,  38,  41,   62,   64,   63,   74,   82],
+          unspec:     [0,    0,   0,   0,   0,    0,    0,    0,    0,    0],
+          rate100k:   [18.0, 15.7, 15.5, 16.7, 17.8, 31.3, 30.8, 29.7, 34.8, 39.5],
+          reports:    [197,  174, 171, 189, 208,  384,  369,  352,  418,  482],
+          reportsF:   [190,  167, 164, 181, 199,  369,  354,  338,  401,  462],
+          reportsM:   [7,    7,   7,   8,   9,    15,   15,   14,   17,   20],
+          age18_24:   [104,  91,  89,  96,  103,  179,  176,  170,  199,  226],
+          violence: {
+            "Psychological Violence": [468, 412, 405, 439, 472, 854, 839, 804, 945, 1084],
+            "Physical Violence":      [392, 344, 338, 362, 386, 682, 668, 642, 748, 845],
+            "Threats":                [168, 145, 142, 154, 166, 298, 289, 276, 324, 368],
+            "Sexual Violence":        [64,  56,  55,  61,  66,  112, 114, 109, 128, 146],
+            "Stalking (2023+)":       [0,   0,   0,   0,   0,   0,   0,   0,   142, 169]
+          },
+          motives: {
+            "Help: Violence Victim": [542, 476, 468, 504, 538, 956, 938, 902, 1054, 1198],
+            "Help: Stalking Victim": [134, 118, 115, 124, 132, 224, 218, 210, 246, 282],
+            "Third-Party Report":    [197, 174, 171, 189, 208, 384, 369, 352, 418, 482],
+            "Info on Local Centers": [112, 94,  92,  96,  98,  154, 158, 154, 178, 198],
+            "Other Contacts":        [60,  50,  52,  51,  52,  76,  79,  80,  90,  100]
+          }
+        },
+        Liguria: {
+          owner: "Serena's Region",
+          totalCalls: [238, 214, 209, 226, 244, 432, 421, 408, 476, 542],
+          women:      [229, 206, 201, 217, 234, 416, 405, 392, 458, 522],
+          men:        [9,   8,   8,   9,   10,  16,  16,  16,  18,  20],
+          unspec:     [0,   0,   0,   0,   0,   0,   0,   0,   0,   0],
+          rate100k:   [15.1, 13.7, 13.4, 14.5, 15.8, 28.2, 27.6, 26.8, 31.4, 35.9],
+          reports:    [48,  43,  42,  46,  51,  94,  91,  88,  104, 119],
+          reportsF:   [46,  41,  40,  44,  49,  90,  87,  84,  100, 114],
+          reportsM:   [2,   2,   2,   2,   2,   4,   4,   4,   4,   5],
+          age18_24:   [22,  20,  19,  21,  23,  40,  39,  38,  44,  50],
+          violence: {
+            "Psychological Violence": [109, 98,  96,  104, 113, 206, 201, 194, 228, 261],
+            "Physical Violence":      [88,  79,  77,  84,  90,  162, 158, 153, 178, 202],
+            "Threats":                [39,  35,  34,  37,  40,  72,  70,  68,  79,  90],
+            "Sexual Violence":        [14,  13,  12,  14,  15,  27,  26,  25,  30,  34],
+            "Stalking (2023+)":       [0,   0,   0,   0,   0,   0,   0,   0,   35,  41]
+          },
+          motives: {
+            "Help: Violence Victim": [121, 109, 106, 115, 124, 224, 218, 211, 246, 281],
+            "Help: Stalking Victim": [31,  28,  27,  29,  32,  55,  54,  52,  61,  69],
+            "Third-Party Report":    [48,  43,  42,  46,  51,  94,  91,  88,  104, 119],
+            "Info on Local Centers": [24,  22,  21,  23,  24,  38,  37,  36,  42,  48],
+            "Other Contacts":        [14,  12,  13,  13,  13,  21,  21,  21,  23,  25]
+          }
+        },
+        Basilicata: {
+          owner: "Camilla's Region",
+          totalCalls: [52, 46, 45, 51, 56, 102, 98, 95, 112, 129],
+          women:      [50, 44, 43, 49, 54, 98,  94, 91, 108, 124],
+          men:        [2,  2,  2,  2,  2,  4,   4,  4,  4,   5],
+          unspec:     [0,  0,  0,  0,  0,  0,   0,  0,  0,   0],
+          rate100k:   [9.1, 8.1, 7.9, 9.0, 9.9, 18.3, 17.7, 17.3, 20.6, 24.2],
+          reports:    [11, 10, 9,  11, 12, 23,  22, 21, 25,  29],
+          reportsF:   [10, 9,  9,  10, 11, 22,  21, 20, 24,  28],
+          reportsM:   [1,  1,  0,  1,  1,  1,   1,  1,  1,   1],
+          age18_24:   [5,  4,  4,  5,  5,  10,  9,  9,  11,  12],
+          violence: {
+            "Psychological Violence": [24, 21, 21, 24, 26, 49, 47, 45, 54, 62],
+            "Physical Violence":      [20, 18, 17, 19, 21, 39, 37, 36, 43, 49],
+            "Threats":                [9,  8,  8,  9,  10, 18, 17, 17, 20, 23],
+            "Sexual Violence":        [3,  3,  3,  3,  4,  6,  6,  6,  7,  8],
+            "Stalking (2023+)":       [0,  0,  0,  0,  0,  0,  0,  0,  8,  10]
+          },
+          motives: {
+            "Help: Violence Victim": [26, 23, 23, 26, 28, 53, 51, 49, 58, 67],
+            "Help: Stalking Victim": [7,  6,  6,  7,  7,  13, 12, 12, 14, 16],
+            "Third-Party Report":    [11, 10, 9,  11, 12, 23, 22, 21, 25, 29],
+            "Info on Local Centers": [5,  4,  4,  4,  5,  8,  8,  8,  9,  11],
+            "Other Contacts":        [3,  3,  3,  3,  4,  5,  5,  5,  6,  6]
+          }
+        },
+        Sicilia: {
+          owner: "Sabrina's Region",
+          totalCalls: [558, 492, 484, 524, 562, 984, 962, 928, 1086, 1234],
+          women:      [538, 474, 466, 504, 540, 948, 926, 893, 1046, 1189],
+          men:        [20,  18,  18,  20,  22,  36,  36,  35,  40,   45],
+          unspec:     [0,   0,   0,   0,   0,   0,   0,   0,   0,    0],
+          rate100k:   [11.4, 10.1, 9.9, 10.8, 11.6, 20.4, 20.0, 19.3, 22.6, 25.7],
+          reports:    [98,  86,  85,  94,  102, 192, 186, 179, 212,  244],
+          reportsF:   [94,  82,  81,  90,  98,  184, 178, 172, 203,  234],
+          reportsM:   [4,   4,   4,   4,   4,   8,   8,   7,   9,    10],
+          age18_24:   [58,  51,  50,  55,  58,  102, 100, 96,  113,  128],
+          violence: {
+            "Psychological Violence": [248, 219, 215, 234, 252, 456, 446, 430, 504, 574],
+            "Physical Violence":      [218, 192, 189, 204, 219, 386, 377, 364, 426, 484],
+            "Threats":                [92,  81,  80,  86,  93,  166, 162, 156, 183, 208],
+            "Sexual Violence":        [32,  28,  28,  30,  33,  58,  57,  55,  64,  73],
+            "Stalking (2023+)":       [0,   0,   0,   0,   0,   0,   0,   0,   76,  89]
+          },
+          motives: {
+            "Help: Violence Victim": [294, 259, 255, 276, 296, 532, 520, 501, 586, 666],
+            "Help: Stalking Victim": [72,  64,  62,  68,  73,  124, 121, 117, 137, 156],
+            "Third-Party Report":    [98,  86,  85,  94,  102, 192, 186, 179, 212, 244],
+            "Info on Local Centers": [58,  51,  50,  54,  58,  92,  91,  88,  103, 117],
+            "Other Contacts":        [36,  32,  32,  32,  33,  44,  44,  43,  48,  51]
+          }
+        }
+      },
+      nationalFeelings: {
+        "Fear / Anxiety":      [42, 41, 41, 42, 43, 46, 45, 44, 45, 46],
+        "Helplessness":        [24, 24, 25, 24, 24, 26, 25, 25, 24, 24],
+        "Anger / Frustration": [16, 17, 16, 16, 16, 14, 15, 16, 16, 16],
+        "Isolation":           [11, 11, 11, 11, 10, 9,  9,  9,  9,  8],
+        "Shame / Guilt":       [7,  7,  7,  7,  7,  5,  6,  6,  6,  6]
+      }
+    };
+
+    let YEARS = DEFAULT_PAYLOAD.years;
+    let REGIONS_DATA = DEFAULT_PAYLOAD.regions;
+    let NATIONAL_FEELINGS = DEFAULT_PAYLOAD.nationalFeelings;
+    const REGION_ORDER = ["Lazio", "Liguria", "Basilicata", "Sicilia"];
+
+    // =========================================================================
+    // MODULE A JS: INTERACTIVE 1522 TELEPHONE DIALER
+    // =========================================================================
+    let dialedDigits = "";
+    let audioCtx = null;
+
+    const DTMF_FREQS = {
+      "1": [697, 1209], "2": [697, 1336], "3": [697, 1477],
+      "4": [770, 1209], "5": [770, 1336], "6": [770, 1477],
+      "7": [852, 1209], "8": [852, 1336], "9": [852, 1477],
+      "*": [941, 1209], "0": [941, 1336], "#": [941, 1477]
+    };
+
+    function playDtmfTone(digit) {
+      try {
+        const pair = DTMF_FREQS[digit];
+        if (!pair) return;
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+        gain.connect(audioCtx.destination);
+
+        pair.forEach((freq) => {
+          const osc = audioCtx.createOscillator();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now);
+          osc.connect(gain);
+          osc.start(now);
+          osc.stop(now + 0.14);
+        });
+      } catch (e) {
+        // Ignore audio restrictions if blocked by browser autoplay policy
+      }
+    }
+
+    function playConnectChime() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const notes = [523.25, 659.25, 783.99];
+        notes.forEach((freq, i) => {
+          const start = audioCtx.currentTime + i * 0.11;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.07, start);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.25);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(start);
+          osc.stop(start + 0.25);
+        });
+      } catch (e) {
+        // Ignore audio errors
+      }
+    }
+
+    function updateDialDisplay() {
+      const display = document.getElementById("dial-display");
+      const statusLabel = document.getElementById("screen-status-label");
+      const padded = dialedDigits.padEnd(4, "_").split("").join(" ");
+      display.textContent = padded;
+
+      if (dialedDigits.length === 0) {
+        statusLabel.textContent = "READY TO DIAL";
+        statusLabel.className = "text-zinc-400";
+      } else if (dialedDigits === "1522") {
+        statusLabel.textContent = "1522 ENTERED · PRESS CALL";
+        statusLabel.className = "text-[#4ade80]";
+      } else {
+        statusLabel.textContent = `DIALING (${dialedDigits.length}/4)`;
+        statusLabel.className = "text-[#fca5a5]";
+      }
+    }
+
+    function setFeedback(htmlMessage, show = true) {
+      const box = document.getElementById("dial-feedback-box");
+      if (!show) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+        return;
+      }
+      box.innerHTML = htmlMessage;
+      box.classList.remove("hidden");
+    }
+
+    function handleDigitPress(digit) {
+      playDtmfTone(digit);
+      setFeedback("", false);
+      if (dialedDigits.length >= 4) {
+        dialedDigits = digit;
+      } else {
+        dialedDigits += digit;
+      }
+      updateDialDisplay();
+    }
+
+    function handleBackspace() {
+      setFeedback("", false);
+      if (dialedDigits.length > 0) {
+        dialedDigits = dialedDigits.slice(0, -1);
+        updateDialDisplay();
+      }
+    }
+
+    function handleCallPress() {
+      const handset = document.getElementById("red-handset");
+      const statusLabel = document.getElementById("screen-status-label");
+      const callBtnText = document.getElementById("call-btn-text");
+
+      if (dialedDigits !== "1522") {
+        setFeedback(
+          `Number <strong class="text-white">${dialedDigits || "(empty)"}</strong> is not valid. Please dial <strong class="text-white">1522</strong>.`,
+          true
+        );
+        return;
+      }
+
+      setFeedback("", false);
+      playConnectChime();
+      handset.classList.add("off-hook");
+      statusLabel.textContent = "CONNECTED · 1522";
+      statusLabel.className = "text-[#4ade80]";
+      callBtnText.textContent = "Connected (1522)";
+
+      const infoPanel = document.getElementById("helpline-info-panel");
+      infoPanel.classList.remove("hidden");
+      setTimeout(() => {
+        infoPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 160);
+    }
+
+    // =========================================================================
+    // MODULE B JS: REGIONAL & COHORT 18–24 CHARTS ENGINE
+    // =========================================================================
+    const state = {
+      region: "Lazio",
+      yearIdx: 0,
+      isCumulative: false,
+      playTimer: null
+    };
+
+    function formatNum(n) {
+      return Math.round(n).toLocaleString("en-US");
+    }
+
+    function sumSlice(arr, yearIdx, isCumulative) {
+      if (isCumulative) return arr.reduce((a, b) => a + b, 0);
+      return arr[yearIdx] || 0;
+    }
+
+    // UI CONTROLS: REGION TABS AND LINEAR TIMELINE (2015–2024)
+    function renderControls() {
+      const tabsEl = document.getElementById("region-tabs");
+      tabsEl.innerHTML = REGION_ORDER.map((r) => {
+        const active = state.region === r;
+        return `
+          <button
+            type="button"
+            onclick="selectRegion('${r}')"
+            class="px-3 py-2 rounded-full text-xs font-extrabold transition-all cursor-pointer whitespace-nowrap ${
+              active
+                ? "bg-[#dc2626] text-white shadow-sm"
+                : "bg-[#111111] text-zinc-300 border border-zinc-800 hover:border-[#dc2626] hover:text-white"
+            }">
+            ${r}
+          </button>
+        `;
+      }).join("");
+
+      const activePill = document.getElementById("active-year-pill");
+      activePill.textContent = state.isCumulative ? "2015–2024" : YEARS[state.yearIdx];
+
+      const cumBtn = document.getElementById("btn-cumulative");
+      cumBtn.className = state.isCumulative
+        ? "text-xs font-extrabold px-3 py-1.5 rounded-full bg-[#dc2626] text-white border border-[#dc2626] transition-colors cursor-pointer whitespace-nowrap"
+        : "text-xs font-bold px-3 py-1.5 rounded-full border border-zinc-700 bg-[#09090b] hover:border-[#dc2626] text-white transition-colors cursor-pointer whitespace-nowrap";
+
+      const slider = document.getElementById("year-slider");
+      slider.value = state.yearIdx;
+      const pct = (state.yearIdx / (YEARS.length - 1)) * 100;
+      slider.style.background = state.isCumulative
+        ? "#dc2626"
+        : `linear-gradient(90deg, #dc2626 0%, #dc2626 ${pct}%, #27272a ${pct}%, #27272a 100%)`;
+
+      const ticksEl = document.getElementById("year-timeline-ticks");
+      ticksEl.innerHTML = YEARS.map((yr, idx) => {
+        const leftPct = (idx / (YEARS.length - 1)) * 100;
+        const isCurrent = !state.isCumulative && state.yearIdx === idx;
+        return `
+          <button
+            type="button"
+            onclick="selectYear(${idx})"
+            style="left: ${leftPct}%;"
+            class="absolute -translate-x-1/2 text-[10px] sm:text-xs tabular-nums transition-colors cursor-pointer whitespace-nowrap ${
+              isCurrent
+                ? "font-extrabold text-[#ef4444]"
+                : "font-semibold text-zinc-400 hover:text-white"
+            }">
+            ${yr}
+          </button>
+        `;
+      }).join("");
+    }
+
+    // KPI CARDS AND THIRD-PARTY REPORTS SPLIT BAR
+    function renderRegionHeaderAndKPIs(data) {
+      document.getElementById("region-owner-badge").textContent = data.owner;
+      document.getElementById("region-title").textContent = state.region;
+
+      const totalCalls = sumSlice(data.totalCalls, state.yearIdx, state.isCumulative);
+      const rateVal = state.isCumulative
+        ? (data.rate100k.reduce((a, b) => a + b, 0) / data.rate100k.length).toFixed(1)
+        : data.rate100k[state.yearIdx].toFixed(1);
+
+      document.getElementById("kpi-calls-label").textContent = state.isCumulative
+        ? "Cumulative Calls"
+        : `Calls (${YEARS[state.yearIdx]})`;
+      document.getElementById("kpi-calls-value").textContent = formatNum(totalCalls);
+
+      const yoyBadge = document.getElementById("kpi-yoy-badge");
+      if (state.isCumulative) {
+        const growth = (((data.totalCalls[9] - data.totalCalls[0]) / Math.max(1, data.totalCalls[0])) * 100).toFixed(1);
+        yoyBadge.textContent = `Δ +${growth}% vs 2015`;
+        yoyBadge.className = "inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#dc2626]/20 text-[#fca5a5] border border-[#dc2626]/40 tabular-nums whitespace-nowrap";
+      } else if (state.yearIdx === 0) {
+        yoyBadge.textContent = "Baseline (t₀)";
+        yoyBadge.className = "inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-900 text-zinc-300 border border-zinc-800 tabular-nums whitespace-nowrap";
+      } else {
+        const prev = data.totalCalls[state.yearIdx - 1];
+        const cur = data.totalCalls[state.yearIdx];
+        const diff = (((cur - prev) / Math.max(1, prev)) * 100).toFixed(1);
+        const sign = diff >= 0 ? "+" : "";
+        yoyBadge.textContent = `YoY ${sign}${diff}%`;
+        yoyBadge.className = `inline-block text-[10px] font-bold px-2 py-0.5 rounded-full tabular-nums whitespace-nowrap ${
+          diff >= 0
+            ? "bg-[#dc2626]/20 text-[#fca5a5] border border-[#dc2626]/40"
+            : "bg-zinc-900 text-zinc-300 border border-zinc-800"
+        }`;
+      }
+
+      document.getElementById("kpi-rate-label").textContent = state.isCumulative ? "Mean Rate / 100k" : "Incidence / 100k";
+      document.getElementById("kpi-rate-value").textContent = rateVal;
+
+      const avg4 = (
+        REGION_ORDER.reduce((acc, r) => {
+          const arr = REGIONS_DATA[r].rate100k;
+          return acc + (state.isCumulative ? arr.reduce((a, b) => a + b, 0) / arr.length : arr[state.yearIdx]);
+        }, 0) / REGION_ORDER.length
+      ).toFixed(1);
+      document.getElementById("kpi-avg-badge").textContent = `4-reg mean: ${avg4}`;
+
+      // Third-Party Reports
+      const repTot = sumSlice(data.reports, state.yearIdx, state.isCumulative);
+      const repF = sumSlice(data.reportsF, state.yearIdx, state.isCumulative);
+      const repM = sumSlice(data.reportsM, state.yearIdx, state.isCumulative);
+      const repPct = totalCalls > 0 ? ((repTot / totalCalls) * 100).toFixed(1) : "0.0";
+      const repFPct = repTot > 0 ? Math.round((repF / repTot) * 100) : 0;
+      const repMPct = repTot > 0 ? 100 - repFPct : 0;
+
+      document.getElementById("segn-total").textContent = formatNum(repTot);
+      document.getElementById("segn-pct").textContent = `${repPct}% of total`;
+      document.getElementById("segn-f").textContent = `${formatNum(repF)} · ${repFPct}%`;
+      document.getElementById("segn-m").textContent = `${formatNum(repM)} · ${repMPct}%`;
+      document.getElementById("segn-bar-f").style.width = `${repFPct}%`;
+      document.getElementById("segn-bar-m").style.width = `${repMPct}%`;
+    }
+
+    // 10-YEAR TIME-SERIES LINE CHART WITH LABELED X/Y AXES
+    function renderSparkline(data) {
+      const svg = document.getElementById("sparkline-svg");
+      const vals = data.totalCalls;
+      const maxVal = Math.max(...vals, 1);
+      const midVal = Math.round(maxVal / 2);
+      const peakIdx = vals.indexOf(maxVal);
+
+      document.getElementById("spark-peak-badge").textContent = `Max: ${formatNum(maxVal)} (${YEARS[peakIdx]})`;
+
+      const plotLeft = 44;
+      const plotRight = 350;
+      const plotTop = 10;
+      const plotBottom = 76;
+      const plotW = plotRight - plotLeft;
+      const plotH = plotBottom - plotTop;
+
+      const pts = vals.map((v, i) => {
+        const x = plotLeft + (i / (vals.length - 1)) * plotW;
+        const y = plotBottom - (v / maxVal) * plotH;
+        return { x, y, v, year: YEARS[i] };
+      });
+
+      const linePath = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+      const areaPath = `${linePath} L${pts[pts.length - 1].x.toFixed(1)},${plotBottom} L${pts[0].x.toFixed(1)},${plotBottom} Z`;
+
+      const yTicks = [
+        { val: maxVal, y: plotTop },
+        { val: midVal, y: plotTop + plotH / 2 },
+        { val: 0, y: plotBottom }
+      ];
+
+      const gridAndYAxis = yTicks.map((t) => `
+        <line x1="${plotLeft}" y1="${t.y.toFixed(1)}" x2="${plotRight}" y2="${t.y.toFixed(1)}"
+          stroke="${t.val === 0 ? "#52525b" : "#27272a"}" stroke-width="1" ${t.val === 0 ? "" : 'stroke-dasharray="3,3"'} />
+        <text x="${plotLeft - 5}" y="${(t.y + 3).toFixed(1)}" text-anchor="end" font-size="8.5" font-weight="600" fill="#a1a1aa">${formatNum(t.val)}</text>
+      `).join("");
+
+      const circlesAndXAxis = pts.map((p, i) => {
+        const isSelected = !state.isCumulative && state.yearIdx === i;
+        const showLabel = i === 0 || i === 3 || i === 6 || i === 9 || isSelected;
+        return `
+          <g class="cursor-pointer" onclick="selectYear(${i})">
+            <title>${p.year}: ${formatNum(p.v)} calls</title>
+            <line x1="${p.x.toFixed(1)}" y1="${plotBottom}" x2="${p.x.toFixed(1)}" y2="${plotBottom + 3}" stroke="#52525b" stroke-width="1" />
+            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isSelected ? 4.8 : 2.8}"
+              fill="${isSelected ? "#dc2626" : "#09090b"}"
+              stroke="${isSelected ? "#ffffff" : "#ef4444"}" stroke-width="${isSelected ? 2 : 1.6}" />
+            ${
+              showLabel
+                ? `<text x="${p.x.toFixed(1)}" y="${plotBottom + 13}" text-anchor="middle" font-size="8.5" font-weight="${isSelected ? "800" : "600"}" fill="${isSelected ? "#ef4444" : "#a1a1aa"}">${String(p.year).slice(2)}</text>`
+                : ""
+            }
+          </g>
+        `;
+      }).join("");
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#dc2626" stop-opacity="0.35" />
+            <stop offset="100%" stop-color="#dc2626" stop-opacity="0.02" />
+          </linearGradient>
+        </defs>
+        <line x1="${plotLeft}" y1="${plotTop}" x2="${plotLeft}" y2="${plotBottom}" stroke="#52525b" stroke-width="1" />
+        <text x="9" y="${(plotTop + plotBottom) / 2}" transform="rotate(-90 9 ${(plotTop + plotBottom) / 2})" text-anchor="middle" font-size="8" font-weight="700" fill="#71717a">Calls (n)</text>
+        ${gridAndYAxis}
+        <path d="${areaPath}" fill="url(#sparkGrad)" />
+        <path d="${linePath}" fill="none" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        ${circlesAndXAxis}
+        <text x="${(plotLeft + plotRight) / 2}" y="101" text-anchor="middle" font-size="8" font-weight="700" fill="#71717a">Year (2015–2024)</text>
+      `;
+    }
+
+    // CALLERS BY SEX UNIT CHART (UNIVOCAL FIXED SCALE: 1 UNIT = 50 CALLS)
+    const UNIVOCAL_UNIT_CALLS = 50;
+
+    function buildUnitIcons(count, unit, colorClass, label) {
+      if (count <= 0) return [];
+      const fullUnits = Math.floor(count / unit);
+      const remainder = count % unit;
+      const icons = [];
+
+      const shapeInner = label === "Female"
+        ? `<circle cx="12" cy="4.5" r="2.5"/><path d="M9.5 8.5h5l2.3 7.5h-2.5V21h-4.6v-5H7.2l2.3-7.5z"/>`
+        : `<circle cx="12" cy="4.5" r="2.5"/><path d="M8.5 8.5h7a1 1 0 011 1V15h-2v6h-5v-6h-2V9.5a1 1 0 011-1z"/>`;
+
+      for (let i = 0; i < fullUnits; i++) {
+        icons.push(`
+          <svg class="w-3.5 h-3.5 shrink-0 ${colorClass}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <title>${label}: ${formatNum(unit)} calls (1 full unit)</title>
+            ${shapeInner}
+          </svg>`);
+      }
+
+      if (remainder > 0) {
+        const fillPct = Math.max(8, Math.round((remainder / unit) * 100));
+        const clipTop = 100 - fillPct;
+        const unitFraction = (remainder / unit).toFixed(2);
+        icons.push(`
+          <span class="relative inline-block w-3.5 h-3.5 shrink-0" title="${label}: ${formatNum(remainder)} calls (${unitFraction} of a ${unit}-call unit)">
+            <svg class="w-3.5 h-3.5 text-zinc-700" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              ${shapeInner}
+            </svg>
+            <svg class="w-3.5 h-3.5 ${colorClass} absolute inset-0" style="clip-path: inset(${clipTop}% 0 0 0);" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              ${shapeInner}
+            </svg>
+          </span>`);
+      }
+
+      return icons;
+    }
+
+    function renderPictograms(data) {
+      const f = sumSlice(data.women, state.yearIdx, state.isCumulative);
+      const m = sumSlice(data.men, state.yearIdx, state.isCumulative);
+      const n = sumSlice(data.unspec, state.yearIdx, state.isCumulative);
+      const tot = Math.max(1, f + m + n);
+
+      const fPct = Math.round((f / tot) * 100);
+      const mPct = Math.round((m / tot) * 100);
+      const nPct = Math.max(0, 100 - fPct - mPct);
+
+      document.getElementById("sex-val-f").textContent = `${formatNum(f)} (${fPct}%)`;
+      document.getElementById("sex-val-m").textContent = `${formatNum(m)} (${mPct}%)`;
+      document.getElementById("sex-val-n").textContent = `${formatNum(n)} (${nPct}%)`;
+
+      const unit = UNIVOCAL_UNIT_CALLS;
+      document.getElementById("picto-scale-badge").textContent = `1 unit = ${formatNum(unit)} calls`;
+      document.getElementById("picto-caption").textContent = `Scale: 1 full unit = ${formatNum(unit)} calls (partial icon = fractional remainder).`;
+
+      const icons = [
+        ...buildUnitIcons(f, unit, "text-[#ec4899]", "Female"),
+        ...buildUnitIcons(m, unit, "text-[#3b82f6]", "Male"),
+        ...buildUnitIcons(n, unit, "text-zinc-500", "Not stated")
+      ];
+
+      document.getElementById("pictogram-grid").innerHTML = icons.join("");
+    }
+
+    // HORIZONTAL BAR CHARTS (TYPE OF VIOLENCE & REASON FOR CONTACT)
+    function renderBreakdownList(containerId, objData, totalCalls, barColor, isDarkCard = true) {
+      const container = document.getElementById(containerId);
+      const entries = Object.entries(objData)
+        .map(([label, arr]) => ({
+          label,
+          val: sumSlice(arr, state.yearIdx, state.isCumulative)
+        }))
+        .filter((item) => item.val > 0 || !item.label.includes("2023+"));
+
+      const maxVal = Math.max(1, ...entries.map((e) => e.val));
+
+      container.innerHTML = entries.map((item) => {
+        const pctOfCalls = totalCalls > 0 ? Math.round((item.val / totalCalls) * 100) : 0;
+        const barW = Math.round((item.val / maxVal) * 100);
+        return `
+          <div class="py-1">
+            <div class="flex items-center justify-between gap-2 text-[11px] mb-0.5">
+              <span class="font-semibold ${isDarkCard ? "text-zinc-200" : "text-zinc-800"} truncate">${item.label}</span>
+              <span class="font-bold ${isDarkCard ? "text-white" : "text-[#09090b]"} tabular-nums shrink-0 whitespace-nowrap">${formatNum(item.val)} <span class="${isDarkCard ? "text-zinc-400" : "text-zinc-500"} font-semibold">(${pctOfCalls}%)</span></span>
+            </div>
+            <div class="relative h-1.5 w-full rounded-full ${isDarkCard ? "bg-zinc-800" : "bg-zinc-200"} overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-300" style="width: ${barW}%; background-color: ${barColor};"></div>
+              <span class="absolute inset-y-0 left-1/4 w-px bg-black/40"></span>
+              <span class="absolute inset-y-0 left-1/2 w-px bg-black/40"></span>
+              <span class="absolute inset-y-0 left-3/4 w-px bg-black/40"></span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // AGE COHORT 18–24 (SVG COLUMN CHART WITH LABELED X/Y AXES)
+    function renderAge1824Spotlight(data, totalCalls) {
+      const arr = data.age18_24;
+      const curVal = sumSlice(arr, state.yearIdx, state.isCumulative);
+      const share = totalCalls > 0 ? ((curVal / totalCalls) * 100).toFixed(1) : "0.0";
+      const growth10y = arr[0] > 0 ? Math.round(((arr[9] - arr[0]) / arr[0]) * 100) : 0;
+
+      document.getElementById("age1824-val").textContent = formatNum(curVal);
+      document.getElementById("age1824-share").textContent = `${share}% of regional total`;
+      document.getElementById("age1824-growth").textContent = `Δ ${growth10y >= 0 ? "+" : ""}${growth10y}% (15→24)`;
+
+      const svg = document.getElementById("age1824-chart-svg");
+      const maxV = Math.max(1, ...arr);
+      const midV = Math.round(maxV / 2);
+
+      const plotLeft = 38;
+      const plotRight = 352;
+      const plotTop = 14;
+      const plotBottom = 74;
+      const plotW = plotRight - plotLeft;
+      const plotH = plotBottom - plotTop;
+      const slotW = plotW / arr.length;
+      const barW = Math.min(20, slotW * 0.64);
+
+      const yTicks = [
+        { val: maxV, y: plotTop },
+        { val: midV, y: plotTop + plotH / 2 },
+        { val: 0, y: plotBottom }
+      ];
+
+      const gridSvg = yTicks.map((t) => `
+        <line x1="${plotLeft}" y1="${t.y.toFixed(1)}" x2="${plotRight}" y2="${t.y.toFixed(1)}"
+          stroke="${t.val === 0 ? "#52525b" : "#3f1d1d"}" stroke-width="1" ${t.val === 0 ? "" : 'stroke-dasharray="2.5,2.5"'} />
+        <text x="${plotLeft - 4}" y="${(t.y + 3).toFixed(1)}" text-anchor="end" font-size="8" font-weight="600" fill="#a1a1aa">${formatNum(t.val)}</text>
+      `).join("");
+
+      const barsSvg = arr.map((v, idx) => {
+        const isActive = state.isCumulative || state.yearIdx === idx;
+        const barH = Math.max(2, (v / maxV) * plotH);
+        const cx = plotLeft + slotW * (idx + 0.5);
+        const x = cx - barW / 2;
+        const y = plotBottom - barH;
+        return `
+          <g class="cursor-pointer" onclick="selectYear(${idx})">
+            <title>${YEARS[idx]}: ${formatNum(v)} calls (Age Cohort 18–24)</title>
+            <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="3"
+              fill="${isActive ? "#ef4444" : "#27272a"}" />
+            <text x="${cx.toFixed(1)}" y="${(y - 3).toFixed(1)}" text-anchor="middle" font-size="7.5" font-weight="700"
+              fill="${isActive ? "#fca5a5" : "#71717a"}">${v}</text>
+            <text x="${cx.toFixed(1)}" y="${plotBottom + 11}" text-anchor="middle" font-size="8" font-weight="${isActive ? "800" : "600"}"
+              fill="${isActive ? "#ffffff" : "#71717a"}">${String(YEARS[idx]).slice(2)}</text>
+          </g>
+        `;
+      }).join("");
+
+      svg.innerHTML = `
+        <line x1="${plotLeft}" y1="${plotTop}" x2="${plotLeft}" y2="${plotBottom}" stroke="#52525b" stroke-width="1" />
+        <text x="8" y="${(plotTop + plotBottom) / 2}" transform="rotate(-90 8 ${(plotTop + plotBottom) / 2})" text-anchor="middle" font-size="7.5" font-weight="700" fill="#a1a1aa">Calls (n)</text>
+        ${gridSvg}
+        ${barsSvg}
+        <text x="${(plotLeft + plotRight) / 2}" y="97" text-anchor="middle" font-size="7.5" font-weight="700" fill="#a1a1aa">Year (2015–2024)</text>
+      `;
+    }
+
+    // NATIONAL EMOTIONAL STATE (0–50% SCALE)
+    function renderFeelingsList() {
+      const container = document.getElementById("list-feelings");
+      const entries = Object.entries(NATIONAL_FEELINGS).map(([label, arr]) => ({
+        label,
+        pct: state.isCumulative
+          ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length)
+          : arr[state.yearIdx]
+      }));
+
+      container.innerHTML = entries.map((e) => `
+        <div class="py-1">
+          <div class="flex items-center justify-between gap-2 text-[11px] mb-0.5">
+            <span class="font-semibold text-zinc-200 truncate">${e.label}</span>
+            <span class="font-bold text-white tabular-nums shrink-0 whitespace-nowrap">${e.pct}%</span>
+          </div>
+          <div class="relative h-1.5 w-full rounded-full bg-zinc-800 overflow-hidden">
+            <div class="h-full rounded-full bg-[#ef4444] transition-all duration-300" style="width: ${Math.min(100, e.pct * 2)}%;"></div>
+            <span class="absolute inset-y-0 left-1/2 w-px bg-black/50"></span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // 10-YEAR REGIONAL COMPARISON MATRIX
+    function renderComparisonTable() {
+      const tbody = document.getElementById("comparison-tbody");
+      tbody.innerHTML = REGION_ORDER.map((r) => {
+        const d = REGIONS_DATA[r];
+        const tot10y = d.totalCalls.reduce((a, b) => a + b, 0);
+        const growth = (((d.totalCalls[9] - d.totalCalls[0]) / Math.max(1, d.totalCalls[0])) * 100).toFixed(1);
+        const avgRate = (d.rate100k.reduce((a, b) => a + b, 0) / d.rate100k.length).toFixed(1);
+        const wPct = ((d.women.reduce((a, b) => a + b, 0) / Math.max(1, tot10y)) * 100).toFixed(1);
+        const mPct = ((d.men.reduce((a, b) => a + b, 0) / Math.max(1, tot10y)) * 100).toFixed(1);
+        const repPct = ((d.reports.reduce((a, b) => a + b, 0) / Math.max(1, tot10y)) * 100).toFixed(1);
+        const age1824Sum = d.age18_24.reduce((a, b) => a + b, 0);
+        const age1824Pct = ((age1824Sum / Math.max(1, tot10y)) * 100).toFixed(1);
+        const isSelected = state.region === r;
+
+        return `
+          <tr onclick="selectRegion('${r}')" class="cursor-pointer transition-colors whitespace-nowrap ${isSelected ? "bg-[#dc2626]/20 font-semibold" : "hover:bg-zinc-900"}">
+            <td class="py-2.5 pr-3 font-bold text-white flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full shrink-0 ${isSelected ? "bg-[#ef4444]" : "bg-zinc-700"}"></span>
+              ${r}
+            </td>
+            <td class="py-2.5 px-2 text-right font-bold text-white tabular-nums">${formatNum(tot10y)}</td>
+            <td class="py-2.5 px-2 text-right font-bold text-[#fca5a5] tabular-nums">+${growth}%</td>
+            <td class="py-2.5 px-2 text-right text-zinc-300 tabular-nums">${avgRate}</td>
+            <td class="py-2.5 px-2 text-right font-bold text-[#f472b6] tabular-nums">${wPct}%</td>
+            <td class="py-2.5 px-2 text-right font-bold text-[#60a5fa] tabular-nums">${mPct}%</td>
+            <td class="py-2.5 px-2 text-right text-zinc-300 tabular-nums">${repPct}%</td>
+            <td class="py-2.5 px-2 text-right font-extrabold text-white tabular-nums">${formatNum(age1824Sum)}</td>
+            <td class="py-2.5 pl-2 text-right font-extrabold text-[#ef4444] tabular-nums">${age1824Pct}%</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // MASTER CHART ORCHESTRATOR
+    function renderAll() {
+      const data = REGIONS_DATA[state.region];
+      const totalCalls = sumSlice(data.totalCalls, state.yearIdx, state.isCumulative);
+
+      renderControls();
+      renderRegionHeaderAndKPIs(data);
+      renderSparkline(data);
+      renderPictograms(data);
+      renderBreakdownList("list-violence", data.violence, totalCalls, "#ef4444", true);
+      renderBreakdownList("list-motives", data.motives, totalCalls, "#dc2626", true);
+      renderAge1824Spotlight(data, totalCalls);
+      renderFeelingsList();
+      renderComparisonTable();
+    }
+
+    function selectRegion(regionName) {
+      state.region = regionName;
+      renderAll();
+    }
+
+    function selectYear(idx) {
+      stopPlayback();
+      state.isCumulative = false;
+      state.yearIdx = idx;
+      renderAll();
+    }
+
+    function updatePlayButtonUI() {
+      const btn = document.getElementById("btn-play-pause");
+      const icon = document.getElementById("play-icon");
+      const label = document.getElementById("play-label");
+      if (state.playTimer) {
+        icon.innerHTML = `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>`;
+        label.textContent = "Pause";
+        btn.className = "inline-flex items-center justify-center gap-2 text-xs font-extrabold px-4 py-2 rounded-full bg-[#dc2626] hover:bg-[#b91c1c] text-white border border-[#dc2626] transition-all shrink-0 shadow-sm whitespace-nowrap cursor-pointer";
+      } else {
+        icon.innerHTML = `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>`;
+        label.textContent = "Play";
+        btn.className = "inline-flex items-center justify-center gap-2 text-xs font-extrabold px-4 py-2 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white border border-zinc-700 transition-all shrink-0 shadow-sm whitespace-nowrap cursor-pointer";
+      }
+    }
+
+    function stopPlayback() {
+      if (state.playTimer) {
+        clearInterval(state.playTimer);
+        state.playTimer = null;
+        updatePlayButtonUI();
+      }
+    }
+
+    function togglePlayPause() {
+      if (state.playTimer) {
+        stopPlayback();
+        return;
+      }
+      state.isCumulative = false;
+      renderAll();
+      state.playTimer = setInterval(() => {
+        state.yearIdx = (state.yearIdx + 1) % YEARS.length;
+        renderAll();
+      }, 1150);
+      updatePlayButtonUI();
+    }
+
+    // Automatically load `regioni_1522_data.json` when served from a repository/server
+    async function tryLoadExternalJson() {
+      try {
+        const res = await fetch("./regioni_1522_data.json");
+        if (!res.ok) return;
+        const json = await res.json();
+        if (json.years && json.regions) {
+          YEARS = json.years;
+          REGIONS_DATA = json.regions;
+          if (json.nationalFeelings && Object.keys(json.nationalFeelings).length > 0) {
+            NATIONAL_FEELINGS = json.nationalFeelings;
+          }
+          renderAll();
+        }
+      } catch (e) {
+        // Fallback smoothly to DEFAULT_PAYLOAD when opened directly via file://
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".dial-key").forEach((btn) => {
+        btn.addEventListener("click", () => handleDigitPress(btn.dataset.digit));
+      });
+
+      document.getElementById("dial-clear-btn").addEventListener("click", handleBackspace);
+      document.getElementById("call-btn").addEventListener("click", handleCallPress);
+
+      document.addEventListener("keydown", (e) => {
+        if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+        if (/^[0-9*#]$/.test(e.key)) {
+          handleDigitPress(e.key);
+        } else if (e.key === "Backspace") {
+          handleBackspace();
+        } else if (e.key === "Enter" && dialedDigits.length === 4) {
+          handleCallPress();
+        }
+      });
+
+      document.getElementById("year-slider").addEventListener("input", (e) => {
+        selectYear(parseInt(e.target.value, 10));
+      });
+
+      document.getElementById("btn-play-pause").addEventListener("click", togglePlayPause);
+
+      document.getElementById("btn-cumulative").addEventListener("click", () => {
+        stopPlayback();
+        state.isCumulative = !state.isCumulative;
+        renderAll();
+      });
+
+      updateDialDisplay();
+      renderAll();
+      tryLoadExternalJson();
+    });
+  </script>
+</body>
+</html>
