@@ -529,7 +529,7 @@
         </div>
         <div class="bg-[#09090b] border border-zinc-800 rounded-xl px-3.5 py-2 text-xs text-zinc-300 flex flex-wrap items-center gap-x-2 gap-y-0.5 shrink-0">
           <span class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#ef4444]">ISTAT 1522 · 2015–2024:</span>
-          <span><strong class="text-white">Lazio, Liguria, Basilicata, and Sicilia</strong> · Focus <strong class="text-[#ef4444]">18–24</strong></span>
+          <span><strong class="text-white">Lazio, Liguria, Basilicata, and Sicilia</strong> · Focus <strong class="text-[#38bdf8]">18–24</strong></span>
         </div>
       </div>
 
@@ -626,11 +626,11 @@
             </div>
 
             <!-- KPI 3: Age Cohort 18–24 -->
-            <div class="soft-card p-3.5 bg-gradient-to-br from-[#1f0606] to-[#09090b] border-[#dc2626]/60 flex flex-col justify-between">
-              <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#fca5a5] whitespace-nowrap">Cohort 18–24</div>
+            <div class="soft-card p-3.5 bg-gradient-to-br from-[#082f49] to-[#09090b] border-[#0284c7]/60 flex flex-col justify-between">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#7dd3fc] whitespace-nowrap">Cohort 18–24</div>
               <div class="font-display text-2xl sm:text-3xl font-bold text-white tabular-nums my-1 whitespace-nowrap" id="kpi-age-value">73</div>
               <div>
-                <span id="kpi-age-share-badge" class="inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#dc2626] text-white tabular-nums whitespace-nowrap">7.0% of total</span>
+                <span id="kpi-age-share-badge" class="inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#0284c7] text-white tabular-nums whitespace-nowrap">7.0% of total</span>
               </div>
             </div>
 
@@ -669,19 +669,19 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
 
         <!-- CHART 2 (5 cols): Compact Age Cohort 18–24 Column Chart -->
-        <div class="lg:col-span-5 soft-card p-4 sm:p-5 bg-gradient-to-br from-[#1f0606] to-[#09090b] border-[#dc2626]/70 flex flex-col justify-between">
+        <div class="lg:col-span-5 soft-card p-4 sm:p-5 bg-gradient-to-br from-[#082f49] to-[#09090b] border-[#0284c7]/70 flex flex-col justify-between">
           <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
             <div>
               <div class="flex items-center gap-2">
                 <h4 class="font-display text-lg sm:text-xl font-bold text-white whitespace-nowrap">Age Cohort 18–24</h4>
-                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#dc2626] text-white whitespace-nowrap shrink-0">ISTAT Age Class</span>
+                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#0284c7] text-white whitespace-nowrap shrink-0">ISTAT Age Class</span>
               </div>
               <div class="flex items-baseline gap-2.5 mt-1.5 whitespace-nowrap">
-                <span id="age1824-val" class="font-display text-3xl sm:text-4xl font-bold text-[#ef4444] tabular-nums leading-none">73</span>
+                <span id="age1824-val" class="font-display text-3xl sm:text-4xl font-bold text-[#38bdf8] tabular-nums leading-none">73</span>
                 <span id="age1824-share" class="text-xs sm:text-sm font-bold text-zinc-200 tabular-nums">7.0% of regional total</span>
               </div>
             </div>
-            <span id="age1824-growth" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#dc2626]/20 text-[#fca5a5] border border-[#dc2626]/40 tabular-nums whitespace-nowrap shrink-0">
+            <span id="age1824-growth" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#0284c7]/20 text-[#7dd3fc] border border-[#0284c7]/40 tabular-nums whitespace-nowrap shrink-0">
               Δ +75% (15→24)
             </span>
           </div>
@@ -774,8 +774,8 @@
               <th class="py-2.5 px-2.5 text-right">Mean Rate / 100k</th>
               <th class="py-2.5 px-2.5 text-right text-[#f472b6]">Female %</th>
               <th class="py-2.5 px-2.5 text-right text-[#60a5fa]">Male %</th>
-              <th class="py-2.5 px-2.5 text-right text-[#ef4444]">Cohort 18–24 (n)</th>
-              <th class="py-2.5 pl-2.5 text-right text-[#ef4444]">Cohort 18–24 (%)</th>
+              <th class="py-2.5 px-2.5 text-right text-[#38bdf8]">Cohort 18–24 (n)</th>
+              <th class="py-2.5 pl-2.5 text-right text-[#38bdf8]">Cohort 18–24 (%)</th>
             </tr>
           </thead>
           <tbody id="comparison-tbody" class="divide-y divide-zinc-800/80"></tbody>
@@ -1324,9 +1324,11 @@
 
       const gridSvg = yTicks.map((t) => `
         <line x1="${plotLeft}" y1="${t.y.toFixed(1)}" x2="${plotRight}" y2="${t.y.toFixed(1)}"
-          stroke="${t.val === 0 ? "#52525b" : "#3f1d1d"}" stroke-width="1" ${t.val === 0 ? "" : 'stroke-dasharray="3.5,3.5"'} />
+          stroke="${t.val === 0 ? "#52525b" : "#0c4a6e"}" stroke-width="1" ${t.val === 0 ? "" : 'stroke-dasharray="3.5,3.5"'} />
         <text x="${plotLeft - 7}" y="${(t.y + 4).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="600" fill="#a1a1aa">${formatNum(t.val)}</text>
       `).join("");
+
+      const skyScale = ["#7dd3fc", "#38bdf8", "#0ea5e9", "#0284c7"];
 
       const barsSvg = arr.map((v, idx) => {
         const isActive = state.isCumulative || state.yearIdx === idx;
@@ -1334,13 +1336,16 @@
         const cx = plotLeft + slotW * (idx + 0.5);
         const x = cx - barW / 2;
         const y = plotBottom - barH;
+        const skyIdx = Math.min(skyScale.length - 1, Math.floor((v / maxV) * skyScale.length));
+        const barFill = isActive ? skyScale[skyIdx] : "#27272a";
+
         return `
           <g class="cursor-pointer" onclick="selectYear(${idx})">
             <title>${YEARS[idx]}: ${formatNum(v)} calls (Age Cohort 18–24)</title>
             <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="5"
-              fill="${isActive ? "#ef4444" : "#27272a"}" />
+              fill="${barFill}" />
             <text x="${cx.toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700"
-              fill="${isActive ? "#fca5a5" : "#a1a1aa"}">${v}</text>
+              fill="${isActive ? "#bae6fd" : "#a1a1aa"}">${v}</text>
             <text x="${cx.toFixed(1)}" y="${plotBottom + 17}" text-anchor="middle" font-size="10.5" font-weight="${isActive ? "800" : "600"}"
               fill="${isActive ? "#ffffff" : "#a1a1aa"}">${YEARS[idx]}</text>
           </g>
@@ -1459,7 +1464,7 @@
             <td class="py-3 px-2.5 text-right font-bold text-[#f472b6] tabular-nums">${wPct}%</td>
             <td class="py-3 px-2.5 text-right font-bold text-[#60a5fa] tabular-nums">${mPct}%</td>
             <td class="py-3 px-2.5 text-right font-extrabold text-white tabular-nums">${formatNum(age1824Sum)}</td>
-            <td class="py-3 pl-2.5 text-right font-extrabold text-[#ef4444] tabular-nums">${age1824Pct}%</td>
+            <td class="py-3 pl-2.5 text-right font-extrabold text-[#38bdf8] tabular-nums">${age1824Pct}%</td>
           </tr>
         `;
       }).join("");
