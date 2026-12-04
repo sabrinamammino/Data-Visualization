@@ -353,7 +353,7 @@
       </div>
 
       <!-- 01-A: Tableau Public maps with page-styled switcher -->
-      <div class="max-w-[704px] mx-auto space-y-3">
+      <div class="max-w-[1102px] mx-auto space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div id="map-switch" class="inline-flex p-1 rounded-full bg-[#09090b] border border-zinc-800 gap-1" role="tablist" aria-label="Choose map">
             <button type="button" role="tab" data-map="map-calls" aria-selected="true"
@@ -368,16 +368,16 @@
           <span id="map-caption" class="text-xs text-zinc-400">Move the year slider inside the map. Hover a region for details.</span>
         </div>
 
-        <div class="rounded-2xl overflow-hidden bg-[#111111] border border-zinc-800" style="height:435px;">
+        <div class="rounded-2xl overflow-hidden bg-[#111111] border border-zinc-800" style="height:662px; position:relative;">
           <iframe id="map-calls"
-            src="https://public.tableau.com/views/CALLSMAPtwbx/1_Victimsper100kresidents?:showVizHome=no&:embed=true&:tabs=no&:toolbar=no"
+            src="https://public.tableau.com/views/CALLSMAPtwbx/1_Victimsper100kresidents?:showVizHome=no&:embed=true&:tabs=no&:toolbar=no&:refresh=yes&:device=desktop"
             title="Victims who contacted 1522 per 100,000 residents, by region (Tableau Public)"
-            width="100%" height="462" style="border:0; display:block;" allowfullscreen>
+            width="100%" height="690" scrolling="no" style="border:0; display:block; position:absolute; top:0; left:0; visibility:visible;" allowfullscreen>
           </iframe>
           <iframe id="map-age"
-            src="https://public.tableau.com/views/CALLSMAPtwbx/2_Ageofvictims?:showVizHome=no&:embed=true&:tabs=no&:toolbar=no"
+            src="https://public.tableau.com/views/CALLSMAPtwbx/2_Ageofvictims?:showVizHome=no&:embed=true&:tabs=no&:toolbar=no&:refresh=yes&:device=desktop"
             title="Age of victims who contacted 1522, by region (Tableau Public)"
-            width="100%" height="462" style="border:0; display:none;" allowfullscreen>
+            width="100%" height="690" scrolling="no" style="border:0; display:block; position:absolute; top:0; left:0; visibility:hidden;" allowfullscreen>
           </iframe>
         </div>
       </div>
@@ -392,7 +392,7 @@
             btn.addEventListener("click", function () {
               var target = btn.getAttribute("data-map");
               ["map-calls", "map-age"].forEach(function (id) {
-                document.getElementById(id).style.display = id === target ? "block" : "none";
+                document.getElementById(id).style.visibility = id === target ? "visible" : "hidden";
               });
               tabs.forEach(function (b) {
                 var on = b === btn;
