@@ -351,23 +351,84 @@
         </span>
       </div>
 
-      <!-- Modular Slot Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
-        <div class="lg:col-span-8 placeholder-card p-6 min-h-[210px] flex flex-col items-center justify-center text-center">
-          <span class="text-[10px] font-extrabold uppercase tracking-widest text-zinc-500">Visualization Slot 01-A</span>
-          <p class="text-xs sm:text-sm text-zinc-400 mt-1">
-            Reserved space for national time-series chart and key temporal milestones.
-          </p>
+      <!-- 01-A: Tableau Public maps with page-styled switcher -->
+      <div class="max-w-[704px] mx-auto space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="map-switch" class="inline-flex p-1 rounded-full bg-[#09090b] border border-zinc-800 gap-1" role="tablist" aria-label="Choose map">
+            <button type="button" role="tab" data-map="map-calls" aria-selected="true"
+              class="map-tab px-4 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap cursor-pointer transition-colors bg-[#dc2626] text-white">
+              How much &middot; Calls per 100k
+            </button>
+            <button type="button" role="tab" data-map="map-age" aria-selected="false"
+              class="map-tab px-4 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap cursor-pointer transition-colors text-zinc-300 hover:text-white">
+              Who &middot; Age of victims
+            </button>
+          </div>
+          <span id="map-caption" class="text-xs text-zinc-400">Move the year slider inside the map. Hover a region for details.</span>
         </div>
-        <div class="lg:col-span-4 flex flex-col gap-3">
-          <div class="placeholder-card p-5 flex-1 flex flex-col items-center justify-center text-center">
-            <span class="text-[10px] font-extrabold uppercase tracking-widest text-zinc-500">KPI and Key Takeaway 01-B</span>
-            <p class="text-xs text-zinc-400 mt-1">
-              Reserved space for national summary metrics and commentary.
-            </p>
+
+        <div class="rounded-2xl overflow-hidden bg-[#111111] border border-zinc-800" style="height:435px;">
+          <iframe id="map-calls"
+            src="https://public.tableau.com/views/CALLSMAPtwbx/1_Victimsper100kresidents?:showVizHome=no&:embed=true&:tabs=no&:toolbar=no"
+            title="Victims who contacted 1522 per 100,000 residents, by region (Tableau Public)"
+            width="100%" height="462" style="border:0; display:block;" allowfullscreen>
+          </iframe>
+          <iframe id="map-age"
+            src="https://public.tableau.com/views/CALLSMAPtwbx/2_Ageofvictims?:showVizHome=no&:embed=true&:tabs=no&:toolbar=no"
+            title="Age of victims who contacted 1522, by region (Tableau Public)"
+            width="100%" height="462" style="border:0; display:none;" allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+      <script>
+        (function () {
+          var captions = {
+            "map-calls": "Move the year slider inside the map. Hover a region for details.",
+            "map-age": "Pick an age group inside the map. Hover a region for its age profile."
+          };
+          var tabs = document.querySelectorAll("#map-switch .map-tab");
+          tabs.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              var target = btn.getAttribute("data-map");
+              ["map-calls", "map-age"].forEach(function (id) {
+                document.getElementById(id).style.display = id === target ? "block" : "none";
+              });
+              tabs.forEach(function (b) {
+                var on = b === btn;
+                b.setAttribute("aria-selected", on ? "true" : "false");
+                b.classList.toggle("bg-[#dc2626]", on);
+                b.classList.toggle("text-white", on);
+                b.classList.toggle("text-zinc-300", !on);
+              });
+              document.getElementById("map-caption").textContent = captions[target];
+            });
+          });
+        })();
+      </script>
+
+      <!-- 01-B: Key figures (ISTAT, victims who contacted 1522) -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="soft-card p-4 bg-[#09090b] border-zinc-800">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400">Victims, Italy</div>
+          <div class="font-display text-2xl font-bold text-[#ef4444] tabular-nums mt-1">8,082 &rarr; 17,631</div>
+          <div class="text-xs text-zinc-400 mt-1">2015 &rarr; 2024: more than doubled</div>
+        </div>
+        <div class="soft-card p-4 bg-[#09090b] border-zinc-800">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400">Per 100,000 residents</div>
+          <div class="font-display text-2xl font-bold text-white tabular-nums mt-1">12.7 &rarr; 26.1</div>
+          <div class="text-xs text-zinc-400 mt-1">Biggest jump in 2020 (13.5 &rarr; 22.1)</div>
+        </div>
+        <div class="soft-card p-4 bg-[#09090b] border-zinc-800">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400">Key takeaway</div>
+          <div class="text-sm text-zinc-200 mt-1 leading-snug">
+            Help requests grew everywhere, but far more in the Centre-North: Lazio leads, while the South stays well below the national rate.
           </div>
         </div>
       </div>
+
+      <p class="text-[11px] text-zinc-500">
+        Source: ISTAT, 1522 helpline (victims who contacted the service); ISTAT resident population. Rates exclude victims with unspecified region.
+      </p>
     </section>
 
     <!-- Connector Arrow -->
