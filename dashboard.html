@@ -439,6 +439,7 @@
     <!-- 01B — A SPIKE OR A NEW NORMAL? (Chiara)                               -->
     <!-- ===================================================================== -->
     <section id="sec-covid" class="soft-card p-5 sm:p-7 scroll-mt-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3"></div>
       <div>
         <div class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#ef4444]">
           01B — Temporal Evolution
@@ -451,9 +452,17 @@
           or the start of a lasting change? We follow ten years of data, with a focus on our generation (18–24).
         </p>
       </div>
+        <div class="flex gap-2 shrink-0">
+          <button id="mode-guided">Guided exploration</button>
+          <button id="mode-free">Free exploration</button>
+        </div>
+      </div>
 
-      <div class="rounded-2xl bg-[#09090b] border border-zinc-800 p-2">
-        <div id="covid-chart"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+        <div class="lg:col-span-8 rounded-2xl bg-[#09090b] border border-zinc-800 p-2">
+          <div id="covid-chart"></div>
+        </div>
+        <div id="covid-panel" class="lg:col-span-4 rounded-2xl bg-[#09090b] border border-zinc-800 p-5"></div>
       </div>
     </section>
     
@@ -1571,13 +1580,7 @@
     });
   </script>
   <script src="Codici%20visualizzazioni/covid_data.js"></script>
-  <script>
-    const covidFig = COVID_DATA.figure;
-    covidFig.layout.paper_bgcolor = "rgba(0,0,0,0)";
-    covidFig.layout.font.family = "'Plus Jakarta Sans', sans-serif";
-    covidFig.layout.margin.t = 250;
-    Plotly.newPlot("covid-chart", covidFig.data, covidFig.layout, { displayModeBar: false, responsive: true });
-
-  </script>
+  <script src="Codici%20visualizzazioni/covid_data.js"></script>
+  <script src="Codici%20visualizzazioni/covid_section.js"></script>
 </body>
 </html>
