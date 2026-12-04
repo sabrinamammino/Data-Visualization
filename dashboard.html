@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Behind Every Call, a Story — 1522 Helpline Data Visualization</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -431,6 +432,31 @@
       </p>
     </section>
 
+    <!-- Connector Arrow -->
+    <div class="text-center text-[#ef4444] font-bold text-lg select-none">↓</div>
+
+    <!-- ===================================================================== -->
+    <!-- 01B — A SPIKE OR A NEW NORMAL? (Chiara)                               -->
+    <!-- ===================================================================== -->
+    <section id="sec-covid" class="soft-card p-5 sm:p-7 scroll-mt-6 space-y-4">
+      <div>
+        <div class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#ef4444]">
+          01B — Temporal Evolution
+        </div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
+          A spike or a new normal?
+        </h2>
+        <p class="text-sm text-zinc-400 mt-2 max-w-3xl leading-relaxed">
+          During COVID-19 the number of victims contacting 1522 almost doubled. Was it a temporary peak,
+          or the start of a lasting change? We follow ten years of data, with a focus on our generation (18–24).
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-[#09090b] border border-zinc-800 p-2">
+        <div id="covid-chart"></div>
+      </div>
+    </section>
+    
     <!-- Connector Arrow -->
     <div class="text-center text-[#ef4444] font-bold text-lg select-none">↓</div>
 
@@ -1543,6 +1569,15 @@
       renderAll();
       tryLoadExternalJson();
     });
+  </script>
+  <script src="Codici%20visualizzazioni/covid_data.js"></script>
+  <script>
+    const covidFig = COVID_DATA.figure;
+    covidFig.layout.paper_bgcolor = "rgba(0,0,0,0)";
+    covidFig.layout.font.family = "'Plus Jakarta Sans', sans-serif";
+    covidFig.layout.margin.t = 250;
+    Plotly.newPlot("covid-chart", covidFig.data, covidFig.layout, { displayModeBar: false, responsive: true });
+
   </script>
 </body>
 </html>

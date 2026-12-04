@@ -1353,8 +1353,8 @@ const COVID_DATA = {
           "text": "Pandemic shock",
           "x": 2020.5,
           "xref": "x",
-          "y": 0.98,
-          "yanchor": "top",
+          "y": 1.0,
+          "yanchor": "bottom",
           "yref": "paper"
         },
         {
