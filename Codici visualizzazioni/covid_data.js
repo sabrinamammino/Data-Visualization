@@ -2750,9 +2750,9 @@ const COVID_DATA = {
     {
       "Year": 2015,
       "Sex": "Female",
-      "Total": 7770.0,
       "18-24": 496.0,
       "Unknown age": 589.0,
+      "Total": 7770.0,
       "Unknown age %": 7.58,
       "Known age": 7181.0,
       "Share": 6.91,
@@ -2765,9 +2765,9 @@ const COVID_DATA = {
     {
       "Year": 2016,
       "Sex": "Female",
-      "Total": 7830.0,
       "18-24": 486.0,
       "Unknown age": 511.0,
+      "Total": 7830.0,
       "Unknown age %": 6.53,
       "Known age": 7319.0,
       "Share": 6.64,
@@ -2780,9 +2780,9 @@ const COVID_DATA = {
     {
       "Year": 2017,
       "Sex": "Female",
-      "Total": 7799.0,
       "18-24": 500.0,
       "Unknown age": 901.0,
+      "Total": 7799.0,
       "Unknown age %": 11.55,
       "Known age": 6898.0,
       "Share": 7.25,
@@ -2795,9 +2795,9 @@ const COVID_DATA = {
     {
       "Year": 2018,
       "Sex": "Female",
-      "Total": 9341.0,
       "18-24": 589.0,
       "Unknown age": 1031.0,
+      "Total": 9341.0,
       "Unknown age %": 11.04,
       "Known age": 8310.0,
       "Share": 7.09,
@@ -2810,9 +2810,9 @@ const COVID_DATA = {
     {
       "Year": 2019,
       "Sex": "Female",
-      "Total": 8427.0,
       "18-24": 672.0,
       "Unknown age": 641.0,
+      "Total": 8427.0,
       "Unknown age %": 7.61,
       "Known age": 7786.0,
       "Share": 8.63,
@@ -2825,9 +2825,9 @@ const COVID_DATA = {
     {
       "Year": 2020,
       "Sex": "Female",
-      "Total": 15128.0,
       "18-24": 1072.0,
       "Unknown age": 4031.0,
+      "Total": 15128.0,
       "Unknown age %": 26.65,
       "Known age": 11097.0,
       "Share": 9.66,
@@ -2835,14 +2835,14 @@ const COVID_DATA = {
       "Index_18_24": 159.52,
       "YoY_total": 79.52,
       "YoY_18_24": 59.52,
-      "Period": "2020-2024"
+      "Period": "2020-2021"
     },
     {
       "Year": 2021,
       "Sex": "Female",
-      "Total": 15720.0,
       "18-24": 1297.0,
       "Unknown age": 4665.0,
+      "Total": 15720.0,
       "Unknown age %": 29.68,
       "Known age": 11055.0,
       "Share": 11.73,
@@ -2850,14 +2850,14 @@ const COVID_DATA = {
       "Index_18_24": 193.01,
       "YoY_total": 3.91,
       "YoY_18_24": 20.99,
-      "Period": "2020-2024"
+      "Period": "2020-2021"
     },
     {
       "Year": 2022,
       "Sex": "Female",
-      "Total": 11632.0,
       "18-24": 1123.0,
       "Unknown age": 2021.0,
+      "Total": 11632.0,
       "Unknown age %": 17.37,
       "Known age": 9611.0,
       "Share": 11.68,
@@ -2865,14 +2865,14 @@ const COVID_DATA = {
       "Index_18_24": 167.11,
       "YoY_total": -26.01,
       "YoY_18_24": -13.42,
-      "Period": "2020-2024"
+      "Period": "2022-2024"
     },
     {
       "Year": 2023,
       "Sex": "Female",
-      "Total": 14455.0,
       "18-24": 1419.0,
       "Unknown age": 2241.0,
+      "Total": 14455.0,
       "Unknown age %": 15.5,
       "Known age": 12214.0,
       "Share": 11.62,
@@ -2880,14 +2880,14 @@ const COVID_DATA = {
       "Index_18_24": 211.16,
       "YoY_total": 24.27,
       "YoY_18_24": 26.36,
-      "Period": "2020-2024"
+      "Period": "2022-2024"
     },
     {
       "Year": 2024,
       "Sex": "Female",
-      "Total": 16117.0,
       "18-24": 1117.0,
       "Unknown age": 5941.0,
+      "Total": 16117.0,
       "Unknown age %": 36.86,
       "Known age": 10176.0,
       "Share": 10.98,
@@ -2895,14 +2895,14 @@ const COVID_DATA = {
       "Index_18_24": 166.22,
       "YoY_total": 11.5,
       "YoY_18_24": -21.28,
-      "Period": "2020-2024"
+      "Period": "2022-2024"
     },
     {
       "Year": 2015,
       "Sex": "Male",
-      "Total": 311.0,
       "18-24": 18.0,
       "Unknown age": 47.0,
+      "Total": 311.0,
       "Unknown age %": 15.11,
       "Known age": 264.0,
       "Share": 6.82,
@@ -2915,9 +2915,9 @@ const COVID_DATA = {
     {
       "Year": 2016,
       "Sex": "Male",
-      "Total": 295.0,
       "18-24": 24.0,
       "Unknown age": 29.0,
+      "Total": 295.0,
       "Unknown age %": 9.83,
       "Known age": 266.0,
       "Share": 9.02,
@@ -2930,9 +2930,9 @@ const COVID_DATA = {
     {
       "Year": 2017,
       "Sex": "Male",
-      "Total": 286.0,
       "18-24": 17.0,
       "Unknown age": 53.0,
+      "Total": 286.0,
       "Unknown age %": 18.53,
       "Known age": 233.0,
       "Share": 7.3,
@@ -2945,9 +2945,9 @@ const COVID_DATA = {
     {
       "Year": 2018,
       "Sex": "Male",
-      "Total": 261.0,
       "18-24": 18.0,
       "Unknown age": 48.0,
+      "Total": 261.0,
       "Unknown age %": 18.39,
       "Known age": 213.0,
       "Share": 8.45,
@@ -2960,9 +2960,9 @@ const COVID_DATA = {
     {
       "Year": 2019,
       "Sex": "Male",
-      "Total": 218.0,
       "18-24": 18.0,
       "Unknown age": 27.0,
+      "Total": 218.0,
       "Unknown age %": 12.39,
       "Known age": 191.0,
       "Share": 9.42,
@@ -2975,9 +2975,9 @@ const COVID_DATA = {
     {
       "Year": 2020,
       "Sex": "Male",
-      "Total": 571.0,
       "18-24": 49.0,
       "Unknown age": 192.0,
+      "Total": 571.0,
       "Unknown age %": 33.63,
       "Known age": 379.0,
       "Share": 12.93,
@@ -2985,14 +2985,14 @@ const COVID_DATA = {
       "Index_18_24": 272.22,
       "YoY_total": 161.93,
       "YoY_18_24": 172.22,
-      "Period": "2020-2024"
+      "Period": "2020-2021"
     },
     {
       "Year": 2021,
       "Sex": "Male",
-      "Total": 540.0,
       "18-24": 50.0,
       "Unknown age": 243.0,
+      "Total": 540.0,
       "Unknown age %": 45.0,
       "Known age": 297.0,
       "Share": 16.84,
@@ -3000,14 +3000,14 @@ const COVID_DATA = {
       "Index_18_24": 277.78,
       "YoY_total": -5.43,
       "YoY_18_24": 2.04,
-      "Period": "2020-2024"
+      "Period": "2020-2021"
     },
     {
       "Year": 2022,
       "Sex": "Male",
-      "Total": 262.0,
       "18-24": 30.0,
       "Unknown age": 67.0,
+      "Total": 262.0,
       "Unknown age %": 25.57,
       "Known age": 195.0,
       "Share": 15.38,
@@ -3015,14 +3015,14 @@ const COVID_DATA = {
       "Index_18_24": 166.67,
       "YoY_total": -51.48,
       "YoY_18_24": -40.0,
-      "Period": "2020-2024"
+      "Period": "2022-2024"
     },
     {
       "Year": 2023,
       "Sex": "Male",
-      "Total": 425.0,
       "18-24": 47.0,
       "Unknown age": 106.0,
+      "Total": 425.0,
       "Unknown age %": 24.94,
       "Known age": 319.0,
       "Share": 14.73,
@@ -3030,14 +3030,14 @@ const COVID_DATA = {
       "Index_18_24": 261.11,
       "YoY_total": 62.21,
       "YoY_18_24": 56.67,
-      "Period": "2020-2024"
+      "Period": "2022-2024"
     },
     {
       "Year": 2024,
       "Sex": "Male",
-      "Total": 433.0,
       "18-24": 28.0,
       "Unknown age": 212.0,
+      "Total": 433.0,
       "Unknown age %": 48.96,
       "Known age": 221.0,
       "Share": 12.67,
@@ -3045,14 +3045,14 @@ const COVID_DATA = {
       "Index_18_24": 155.56,
       "YoY_total": 1.88,
       "YoY_18_24": -40.43,
-      "Period": "2020-2024"
+      "Period": "2022-2024"
     },
     {
       "Year": 2015,
       "Sex": "Total",
-      "Total": 8082.0,
       "18-24": 514.0,
       "Unknown age": 637.0,
+      "Total": 8082.0,
       "Unknown age %": 7.88,
       "Known age": 7445.0,
       "Share": 6.9,
@@ -3065,9 +3065,9 @@ const COVID_DATA = {
     {
       "Year": 2016,
       "Sex": "Total",
-      "Total": 8125.0,
       "18-24": 510.0,
       "Unknown age": 540.0,
+      "Total": 8125.0,
       "Unknown age %": 6.65,
       "Known age": 7585.0,
       "Share": 6.72,
@@ -3080,9 +3080,9 @@ const COVID_DATA = {
     {
       "Year": 2017,
       "Sex": "Total",
-      "Total": 8085.0,
       "18-24": 517.0,
       "Unknown age": 954.0,
+      "Total": 8085.0,
       "Unknown age %": 11.8,
       "Known age": 7131.0,
       "Share": 7.25,
@@ -3095,9 +3095,9 @@ const COVID_DATA = {
     {
       "Year": 2018,
       "Sex": "Total",
-      "Total": 9602.0,
       "18-24": 607.0,
       "Unknown age": 1079.0,
+      "Total": 9602.0,
       "Unknown age %": 11.24,
       "Known age": 8523.0,
       "Share": 7.12,
@@ -3110,9 +3110,9 @@ const COVID_DATA = {
     {
       "Year": 2019,
       "Sex": "Total",
-      "Total": 8647.0,
       "18-24": 690.0,
       "Unknown age": 670.0,
+      "Total": 8647.0,
       "Unknown age %": 7.75,
       "Known age": 7977.0,
       "Share": 8.65,
@@ -3125,9 +3125,9 @@ const COVID_DATA = {
     {
       "Year": 2020,
       "Sex": "Total",
-      "Total": 15708.0,
       "18-24": 1121.0,
       "Unknown age": 4232.0,
+      "Total": 15708.0,
       "Unknown age %": 26.94,
       "Known age": 11476.0,
       "Share": 9.77,
@@ -3135,14 +3135,14 @@ const COVID_DATA = {
       "Index_18_24": 162.46,
       "YoY_total": 81.66,
       "YoY_18_24": 62.46,
-      "Period": "2020-2024"
+      "Period": "2020-2021"
     },
     {
       "Year": 2021,
       "Sex": "Total",
-      "Total": 16272.0,
       "18-24": 1347.0,
       "Unknown age": 4919.0,
+      "Total": 16272.0,
       "Unknown age %": 30.23,
       "Known age": 11353.0,
       "Share": 11.86,
@@ -3150,14 +3150,14 @@ const COVID_DATA = {
       "Index_18_24": 195.22,
       "YoY_total": 3.59,
       "YoY_18_24": 20.16,
-      "Period": "2020-2024"
+      "Period": "2020-2021"
     },
     {
       "Year": 2022,
       "Sex": "Total",
-      "Total": 11909.0,
       "18-24": 1153.0,
       "Unknown age": 2103.0,
+      "Total": 11909.0,
       "Unknown age %": 17.66,
       "Known age": 9806.0,
       "Share": 11.76,
@@ -3165,14 +3165,14 @@ const COVID_DATA = {
       "Index_18_24": 167.1,
       "YoY_total": -26.81,
       "YoY_18_24": -14.4,
-      "Period": "2020-2024"
+      "Period": "2022-2024"
     },
     {
       "Year": 2023,
       "Sex": "Total",
-      "Total": 16283.0,
       "18-24": 1473.0,
       "Unknown age": 3710.0,
+      "Total": 16283.0,
       "Unknown age %": 22.78,
       "Known age": 12573.0,
       "Share": 11.72,
@@ -3180,14 +3180,14 @@ const COVID_DATA = {
       "Index_18_24": 213.48,
       "YoY_total": 36.73,
       "YoY_18_24": 27.75,
-      "Period": "2020-2024"
+      "Period": "2022-2024"
     },
     {
       "Year": 2024,
       "Sex": "Total",
-      "Total": 17631.0,
       "18-24": 1150.0,
       "Unknown age": 7213.0,
+      "Total": 17631.0,
       "Unknown age %": 40.91,
       "Known age": 10418.0,
       "Share": 11.04,
@@ -3195,7 +3195,7 @@ const COVID_DATA = {
       "Index_18_24": 166.67,
       "YoY_total": 8.28,
       "YoY_18_24": -21.93,
-      "Period": "2020-2024"
+      "Period": "2022-2024"
     }
   ],
   "events": [
