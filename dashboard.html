@@ -608,7 +608,7 @@
         </div>
         <div class="bg-[#09090b] border border-zinc-800 rounded-xl px-3.5 py-2 text-xs text-zinc-300 flex flex-wrap items-center gap-x-2 gap-y-0.5 shrink-0">
           <span class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#ef4444]">ISTAT 1522 · 2015–2024:</span>
-          <span><strong class="text-white">Lazio, Liguria, Basilicata, and Sicilia</strong> · focus <strong class="text-[#fca5a5]">18–24</strong></span>
+          <span><strong class="text-white">Lazio, Liguria, Basilicata, and Sicilia</strong> · focus <strong class="text-[#7fb2dc]">18–24</strong></span>
         </div>
       </div>
 
@@ -676,10 +676,13 @@
               <div class="w-32 shrink-0">
                 <div class="flex justify-between text-[10px] font-semibold text-zinc-400 mb-1 whitespace-nowrap">
                   <span>8</span>
-                  <span>Rate / 100k</span>
-                  <span>40+</span>
+                  <span>Per 100k</span>
+                  <span>40</span>
                 </div>
-                <div class="h-2 w-full rounded-full" style="background: linear-gradient(90deg, #fca5a5 0%, #f87171 33%, #dc2626 66%, #7f1d1d 100%);"></div>
+                <div class="relative h-2 w-full rounded-full" style="background: linear-gradient(90deg, #fca5a5 0%, #f87171 33%, #dc2626 66%, #7f1d1d 100%);">
+                  <span id="rate-scale-marker" class="absolute top-1/2 w-3.5 h-3.5 rounded-full bg-white border-2 border-[#09090b] shadow transition-all duration-300"
+                    style="left: 31%; transform: translate(-50%, -50%);" title="Victims per 100,000 residents"></span>
+                </div>
               </div>
             </div>
           </div>
@@ -688,7 +691,7 @@
           <div class="grid grid-cols-2 gap-3 flex-1">
             <!-- KPI 1: Total Calls -->
             <div class="soft-card p-3.5 bg-[#09090b] border-zinc-800 flex flex-col justify-between">
-              <div class="text-[11px] font-extrabold uppercase tracking-wider text-zinc-400 whitespace-nowrap" id="kpi-calls-label">Calls (2015)</div>
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-zinc-400 whitespace-nowrap" id="kpi-calls-label">Victims (2015)</div>
               <div class="font-display text-2xl sm:text-3xl font-bold text-[#ef4444] tabular-nums my-1 whitespace-nowrap" id="kpi-calls-value">1,045</div>
               <div>
                 <span id="kpi-yoy-badge" class="inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-zinc-900 text-zinc-300 border border-zinc-800 tabular-nums whitespace-nowrap">Baseline (t₀)</span>
@@ -697,7 +700,7 @@
 
             <!-- KPI 2: Incidence / 100k -->
             <div class="soft-card p-3.5 bg-[#09090b] border-zinc-800 flex flex-col justify-between">
-              <div class="text-[11px] font-extrabold uppercase tracking-wider text-zinc-400 whitespace-nowrap" id="kpi-rate-label">Incidence / 100k</div>
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-zinc-400 whitespace-nowrap" id="kpi-rate-label">Victims / 100k residents</div>
               <div class="font-display text-2xl sm:text-3xl font-bold text-white tabular-nums my-1 whitespace-nowrap" id="kpi-rate-value">18.2</div>
               <div>
                 <span id="kpi-avg-badge" class="inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#dc2626]/20 text-[#fca5a5] border border-[#dc2626]/40 tabular-nums whitespace-nowrap">4-reg mean: 12.7</span>
@@ -705,11 +708,11 @@
             </div>
 
             <!-- KPI 3: Age Cohort 18–24 -->
-            <div class="soft-card p-3.5 bg-gradient-to-br from-[#2a0b0b] to-[#09090b] border-[#b91c1c]/60 flex flex-col justify-between">
-              <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#fecaca] whitespace-nowrap">Cohort 18–24</div>
+            <div class="soft-card p-3.5 bg-gradient-to-br from-[#0b1e33] to-[#09090b] border-[#7fb2dc]/50 flex flex-col justify-between">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#b9ddf1] whitespace-nowrap">Cohort 18–24</div>
               <div class="font-display text-2xl sm:text-3xl font-bold text-white tabular-nums my-1 whitespace-nowrap" id="kpi-age-value">73</div>
               <div>
-                <span id="kpi-age-share-badge" class="inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#b91c1c] text-white tabular-nums whitespace-nowrap">7.0% of total</span>
+                <span id="kpi-age-share-badge" class="inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#2a5783] text-white tabular-nums whitespace-nowrap">7.0% of total</span>
               </div>
             </div>
 
@@ -729,10 +732,10 @@
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <div>
               <h4 class="font-display text-lg sm:text-xl font-bold text-white whitespace-nowrap">
-                Annual call volume (2015–2024)
+                Victims per year (2015–2024)
               </h4>
               <p class="text-xs text-zinc-400">
-                Total yearly contacts recorded in the selected region. Click any point to inspect that year.
+                Victims who contacted 1522 each year in the selected region. Click any point to inspect that year.
               </p>
             </div>
             <span id="spark-peak-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#dc2626] text-white tabular-nums whitespace-nowrap shrink-0">
@@ -748,19 +751,19 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
 
         <!-- CHART 2 (5 cols): Compact Age Cohort 18–24 Column Chart -->
-        <div class="lg:col-span-5 soft-card p-4 sm:p-5 bg-gradient-to-br from-[#2a0b0b] to-[#09090b] border-[#b91c1c]/70 flex flex-col justify-between">
+        <div class="lg:col-span-5 soft-card p-4 sm:p-5 bg-gradient-to-br from-[#0b1e33] to-[#09090b] border-[#7fb2dc]/60 flex flex-col justify-between">
           <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
             <div>
               <div class="flex items-center gap-2">
                 <h4 class="font-display text-lg sm:text-xl font-bold text-white whitespace-nowrap">Age cohort 18–24</h4>
-                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#b91c1c] text-white whitespace-nowrap shrink-0">ISTAT age class</span>
+                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#2a5783] text-white whitespace-nowrap shrink-0">ISTAT age class</span>
               </div>
               <div class="flex items-baseline gap-2.5 mt-1.5 whitespace-nowrap">
-                <span id="age1824-val" class="font-display text-3xl sm:text-4xl font-bold text-[#fca5a5] tabular-nums leading-none">73</span>
+                <span id="age1824-val" class="font-display text-3xl sm:text-4xl font-bold text-[#b9ddf1] tabular-nums leading-none">73</span>
                 <span id="age1824-share" class="text-xs sm:text-sm font-bold text-zinc-200 tabular-nums">7.0% of regional total</span>
               </div>
             </div>
-            <span id="age1824-growth" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#b91c1c]/20 text-[#fecaca] border border-[#b91c1c]/40 tabular-nums whitespace-nowrap shrink-0">
+            <span id="age1824-growth" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#7fb2dc]/15 text-[#b9ddf1] border border-[#7fb2dc]/40 tabular-nums whitespace-nowrap shrink-0">
               Δ +75% (15→24)
             </span>
           </div>
@@ -773,11 +776,11 @@
         <div class="lg:col-span-7 soft-card p-4 sm:p-5 bg-[#09090b] border-zinc-800 flex flex-col justify-between gap-3">
           <div class="flex flex-wrap items-start justify-between gap-2">
             <div>
-              <h4 class="font-display text-lg sm:text-xl font-bold text-white whitespace-nowrap">Callers by sex</h4>
-              <p class="text-xs text-zinc-400 mt-0.5" id="picto-caption">Scale: 1 full icon = 50 calls (partial icon = fractional remainder).</p>
+              <h4 class="font-display text-lg sm:text-xl font-bold text-white whitespace-nowrap">Victims by sex</h4>
+              <p class="text-xs text-zinc-400 mt-0.5" id="picto-caption">1 full icon = 50 victims (partial icon = remainder).</p>
             </div>
             <span id="picto-scale-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-zinc-900 text-zinc-200 border border-zinc-700 tabular-nums whitespace-nowrap shrink-0">
-              1 unit = 50 calls
+              1 icon = 50 victims
             </span>
           </div>
 
@@ -854,7 +857,7 @@
               Comparative summary matrix (2015–2024)
             </h4>
             <p class="text-xs text-zinc-400">
-              Select a row to inspect regional call volume, sex distribution, and cohort 18–24 trends.
+              Select a row to see that region's victims per year, by sex and aged 18–24.
             </p>
           </div>
           <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#dc2626] text-white whitespace-nowrap shrink-0">
@@ -866,13 +869,13 @@
           <thead>
             <tr class="border-b border-zinc-800 text-[11px] font-extrabold uppercase tracking-wider text-zinc-400 whitespace-nowrap">
               <th class="py-2.5 pr-3">Region</th>
-              <th class="py-2.5 px-2.5 text-right">Total calls (n)</th>
+              <th class="py-2.5 px-2.5 text-right">Victims (n)</th>
               <th class="py-2.5 px-2.5 text-right">Δ 2015→24</th>
-              <th class="py-2.5 px-2.5 text-right">Mean rate / 100k</th>
+              <th class="py-2.5 px-2.5 text-right">Mean / 100k residents</th>
               <th class="py-2.5 px-2.5 text-right text-[#f472b6]">Female %</th>
               <th class="py-2.5 px-2.5 text-right text-[#60a5fa]">Male %</th>
-              <th class="py-2.5 px-2.5 text-right text-[#fca5a5]">Cohort 18–24 (n)</th>
-              <th class="py-2.5 pl-2.5 text-right text-[#fca5a5]">Cohort 18–24 (%)</th>
+              <th class="py-2.5 px-2.5 text-right text-[#7fb2dc]">Cohort 18–24 (n)</th>
+              <th class="py-2.5 pl-2.5 text-right text-[#7fb2dc]">Cohort 18–24 (%)</th>
             </tr>
           </thead>
           <tbody id="comparison-tbody" class="divide-y divide-zinc-800/80"></tbody>
@@ -1271,8 +1274,8 @@
         : data.rate100k[state.yearIdx].toFixed(1);
 
       document.getElementById("kpi-calls-label").textContent = state.isCumulative
-        ? "Cumulative calls"
-        : `Calls (${YEARS[state.yearIdx]})`;
+        ? "Victims, 2015–2024"
+        : `Victims (${YEARS[state.yearIdx]})`;
       document.getElementById("kpi-calls-value").textContent = formatNum(totalCalls);
 
       const yoyBadge = document.getElementById("kpi-yoy-badge");
@@ -1297,8 +1300,14 @@
         }`;
       }
 
-      document.getElementById("kpi-rate-label").textContent = state.isCumulative ? "Mean rate / 100k" : "Incidence / 100k";
+      document.getElementById("kpi-rate-label").textContent = state.isCumulative ? "Mean / 100k residents" : "Victims / 100k residents";
       document.getElementById("kpi-rate-value").textContent = rateVal;
+
+      // marker on the 8–40 scale next to the region name: same value as the KPI
+      const scalePct = Math.min(100, Math.max(0, ((Number(rateVal) - 8) / (40 - 8)) * 100));
+      const marker = document.getElementById("rate-scale-marker");
+      marker.style.left = `${scalePct.toFixed(1)}%`;
+      marker.title = `${rateVal} victims per 100,000 residents`;
 
       const avg4 = (
         REGION_ORDER.reduce((acc, r) => {
@@ -1365,7 +1374,7 @@
         const isSelected = !state.isCumulative && state.yearIdx === i;
         return `
           <g class="cursor-pointer" onclick="selectYear(${i})">
-            <title>${p.year}: ${formatNum(p.v)} calls</title>
+            <title>${p.year}: ${formatNum(p.v)} victims</title>
             <line x1="${p.x.toFixed(1)}" y1="${plotBottom}" x2="${p.x.toFixed(1)}" y2="${plotBottom + 5}" stroke="#52525b" stroke-width="1" />
             <text x="${p.x.toFixed(1)}" y="${(p.y - 10).toFixed(1)}" text-anchor="middle" font-size="10.5"
               font-weight="${isSelected ? "800" : "700"}" fill="${isSelected ? "#fca5a5" : "#d4d4d8"}">
@@ -1390,7 +1399,7 @@
           </linearGradient>
         </defs>
         <line x1="${plotLeft}" y1="${plotTop}" x2="${plotLeft}" y2="${plotBottom}" stroke="#52525b" stroke-width="1.2" />
-        <text x="14" y="${(plotTop + plotBottom) / 2}" transform="rotate(-90 14 ${(plotTop + plotBottom) / 2})" text-anchor="middle" font-size="10.5" font-weight="700" fill="#71717a">Calls (n)</text>
+        <text x="14" y="${(plotTop + plotBottom) / 2}" transform="rotate(-90 14 ${(plotTop + plotBottom) / 2})" text-anchor="middle" font-size="10.5" font-weight="700" fill="#71717a">Victims (n)</text>
         ${gridAndYAxis}
         <path d="${areaPath}" fill="url(#sparkGrad)" />
         <path d="${linePath}" fill="none" stroke="#ef4444" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
@@ -1431,7 +1440,7 @@
 
       const gridSvg = yTicks.map((t) => `
         <line x1="${plotLeft}" y1="${t.y.toFixed(1)}" x2="${plotRight}" y2="${t.y.toFixed(1)}"
-          stroke="${t.val === 0 ? "#52525b" : "#0c4a6e"}" stroke-width="1" ${t.val === 0 ? "" : 'stroke-dasharray="3.5,3.5"'} />
+          stroke="${t.val === 0 ? "#52525b" : "#1e3a5f"}" stroke-width="1" ${t.val === 0 ? "" : 'stroke-dasharray="3.5,3.5"'} />
         <text x="${plotLeft - 7}" y="${(t.y + 4).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="600" fill="#a1a1aa">${formatNum(t.val)}</text>
       `).join("");
 
@@ -1442,15 +1451,18 @@
         const cx = plotLeft + slotW * (idx + 0.5);
         const x = cx - barW / 2;
         const y = plotBottom - barH;
-        const barFill = isActive ? "#ef4444" : "#7f1d1d";
+        const t = maxV > 0 ? v / maxV : 0;
+        const lerp = (a, b) => Math.round(a + (b - a) * t);
+        const barFill = `rgb(${lerp(0xb9, 0x2a)}, ${lerp(0xdd, 0x57)}, ${lerp(0xf1, 0x83)})`;
+        const barOpacity = isActive ? 1 : 0.45;
 
         return `
           <g class="cursor-pointer" onclick="selectYear(${idx})">
-            <title>${YEARS[idx]}: ${formatNum(v)} calls (age cohort 18–24)</title>
+            <title>${YEARS[idx]}: ${formatNum(v)} victims aged 18–24</title>
             <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="5"
-              fill="${barFill}" />
+              fill="${barFill}" fill-opacity="${barOpacity}" />
             <text x="${cx.toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700"
-              fill="${isActive ? "#fee2e2" : "#a1a1aa"}">${v}</text>
+              fill="${isActive ? "#e6f2fa" : "#a1a1aa"}">${v}</text>
             <text x="${cx.toFixed(1)}" y="${plotBottom + 17}" text-anchor="middle" font-size="10.5" font-weight="${isActive ? "800" : "600"}"
               fill="${isActive ? "#ffffff" : "#a1a1aa"}">${YEARS[idx]}</text>
           </g>
@@ -1459,15 +1471,16 @@
 
       svg.innerHTML = `
         <line x1="${plotLeft}" y1="${plotTop}" x2="${plotLeft}" y2="${plotBottom}" stroke="#52525b" stroke-width="1.2" />
-        <text x="13" y="${(plotTop + plotBottom) / 2}" transform="rotate(-90 13 ${(plotTop + plotBottom) / 2})" text-anchor="middle" font-size="10" font-weight="700" fill="#a1a1aa">Calls (n)</text>
+        <text x="13" y="${(plotTop + plotBottom) / 2}" transform="rotate(-90 13 ${(plotTop + plotBottom) / 2})" text-anchor="middle" font-size="10" font-weight="700" fill="#a1a1aa">Victims (n)</text>
         ${gridSvg}
         ${barsSvg}
         <text x="${(plotLeft + plotRight) / 2}" y="173" text-anchor="middle" font-size="10" font-weight="700" fill="#a1a1aa">Year (2015–2024)</text>
       `;
     }
 
-    // CHART 3: ENLARGED CALLERS BY SEX UNIT CHART (1 UNIT = 50 CALLS)
-    const UNIVOCAL_UNIT_CALLS = 50;
+    // CHART 3: VICTIMS BY SEX UNIT CHART (1 icon = 50 victims in one year, 500 over ten years)
+    const UNIT_ONE_YEAR = 50;
+    const UNIT_TEN_YEARS = 500;
 
     function buildUnitIcons(count, unit, colorClass, label) {
       if (count <= 0) return [];
@@ -1482,7 +1495,7 @@
       for (let i = 0; i < fullUnits; i++) {
         icons.push(`
           <svg class="w-7 h-7 shrink-0 ${colorClass}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <title>${label}: ${formatNum(unit)} calls (1 full unit)</title>
+            <title>${label}: ${formatNum(unit)} victims (1 full icon)</title>
             ${shapeInner}
           </svg>`);
       }
@@ -1492,7 +1505,7 @@
         const clipTop = 100 - fillPct;
         const unitFraction = (remainder / unit).toFixed(2);
         icons.push(`
-          <span class="relative inline-block w-7 h-7 shrink-0" title="${label}: ${formatNum(remainder)} calls (${unitFraction} of a ${unit}-call unit)">
+          <span class="relative inline-block w-7 h-7 shrink-0" title="${label}: ${formatNum(remainder)} victims (${unitFraction} of an icon)">
             <svg class="w-7 h-7 text-zinc-700" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               ${shapeInner}
             </svg>
@@ -1529,9 +1542,11 @@
       document.getElementById("sex-bar-m").style.width = `${exactMPct.toFixed(2)}%`;
       document.getElementById("sex-bar-n").style.width = `${exactNPct.toFixed(2)}%`;
 
-      const unit = UNIVOCAL_UNIT_CALLS;
-      document.getElementById("picto-scale-badge").textContent = `1 unit = ${formatNum(unit)} calls`;
-      document.getElementById("picto-caption").textContent = `Scale: 1 full icon = ${formatNum(unit)} calls (partial icon = fractional remainder).`;
+      const unit = state.isCumulative ? UNIT_TEN_YEARS : UNIT_ONE_YEAR;
+      document.getElementById("picto-scale-badge").textContent = `1 icon = ${formatNum(unit)} victims`;
+      document.getElementById("picto-caption").textContent = state.isCumulative
+        ? `2015–2024: 1 full icon = ${formatNum(unit)} victims (partial icon = remainder).`
+        : `1 full icon = ${formatNum(unit)} victims (partial icon = remainder).`;
 
       const icons = [
         ...buildUnitIcons(f, unit, "text-[#ec4899]", "Female"),
@@ -1569,7 +1584,7 @@
             <td class="py-3 px-2.5 text-right font-bold text-[#f472b6] tabular-nums">${wPct}%</td>
             <td class="py-3 px-2.5 text-right font-bold text-[#60a5fa] tabular-nums">${mPct}%</td>
             <td class="py-3 px-2.5 text-right font-extrabold text-white tabular-nums">${formatNum(age1824Sum)}</td>
-            <td class="py-3 pl-2.5 text-right font-extrabold text-[#fca5a5] tabular-nums">${age1824Pct}%</td>
+            <td class="py-3 pl-2.5 text-right font-extrabold text-[#b9ddf1] tabular-nums">${age1824Pct}%</td>
           </tr>
         `;
       }).join("");

@@ -1,65 +1,99 @@
+# Behind Every Call, a Story
 
-# Behind Every Call, a Story — 1522 Helpline Data Visualization
+### Ten years of the 1522 anti-violence helpline in Italy (2015–2024)
 
-An interactive data storytelling and visualization project exploring calls made to **1522**, Italy's free and anonymous public helpline against violence and stalking, over the decade **2015–2024**.
+1522 is Italy's free, anonymous helpline against violence and stalking. It's open 24 hours a day, every day of the year. Every person who contacts it adds a number to the official statistics, and behind each number there is a story.
 
----
+We wanted to understand what those numbers say. **How has the number of people asking 1522 for help changed over ten years? Did the COVID-19 pandemic leave a mark? And does the picture look the same in every part of Italy?**
 
-## How to Run the Project
+This project answers those questions with an interactive website built on official ISTAT data. We are four students from four different regions (Lazio, Liguria, Basilicata and Sicilia), so the story ends close to home, with a comparison of our own regions.
 
-### 1. Interactive web dashboard (`dashboard.html`)
+## The story, screen by screen
 
-The dashboard is built with HTML5, Tailwind CSS, vanilla JavaScript, and custom SVG charts, and can be run in two ways:
+The site is a single page. You move through it one screen at a time.
 
-* **Via local web server (recommended):** Start a local HTTP server from the root directory of the repository so `dashboard.html` can dynamically fetch `./regioni_1522_data.json`:
+1. **Dial 1522.** The site opens with a red telephone. Dialling the real number starts the story.
+2. **What is 1522?** What the service is, when it was created and why it exists.
+3. **Italy.** Two interactive Tableau maps: how many victims contacted 1522 per 100,000 residents in each region, and how old they were. Both have a year slider.
+4. **A spike or a new normal?** A chart made in Python that follows the decade before, during and after COVID-19, with a focus on our own age group (18–24). You can follow a guided tour or explore freely.
+5. **Who reaches out.** The victims' profile and the forms of violence they report.
+6. **Our four regions.** Lazio, Liguria, Basilicata and Sicilia, year by year (2015–2024), with a play button and a 10-year cumulative view. There's also a table comparing the four regions side by side.
+7. **Conclusions.** What the numbers can and cannot tell us.
 
-  ```bash
-  # Using Python
-  python -m http.server 8000
-  ```
+## How to run it
 
-  Then open `http://localhost:8000/dashboard.html` in your browser (alternatively, use the **Live Server** extension in VS Code).
-* **Directly in the browser:** Double-click `dashboard.html` to open it locally. If external `fetch()` requests are blocked by `file://` browser policies, the dashboard automatically falls back to its embedded dataset.
+### The website
 
-### 2. Python Data Processing & Charts Notebook
+The whole site lives in `dashboard.html`.
 
-To reproduce the statistical aggregations, static Matplotlib figures, and the JSON payload consumed by the dashboard:
+**Option 1, recommended: a small local server.** From the main folder of the repository, run:
 
-1. Install the required Python dependencies:
+bash
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+```bash
+python -m http.server 8000
+```
 
-   *(Main libraries: `pandas`, `numpy`, `matplotlib`, `jupyter`.)*
-2. Open and run all cells in:
+Then open [http://localhost:8000/dashboard.html](http://localhost:8000/dashboard.html). In VS Code, the *Live Server* extension does the same job.
 
-   ```text
-   Codici visualizzazioni/4 Regions charts and comparison (Serena).ipynb
-   ```
-3. The notebook reads the cleaned CSV files (`Big Dataset.csv` and `Vittime_sesso_eta_regione_pulito.csv`) and exports the updated `regioni_1522_data.json` into the project root directory.
+**Option 2: double-click `dashboard.html`.** This works too. If the browser blocks `regioni_1522_data.json` (some browsers do with local files), the page uses a copy of the same data stored inside the HTML.
 
----
+You need an internet connection either way: Tailwind CSS, Plotly, the Google fonts and the Tableau Public maps all load online.
 
-## Data Sources
+### The Python code
 
-All data analyzed in this project comes from official public releases by **ISTAT** (Italian National Institute of Statistics) and the **Department for Equal Opportunities** (Presidency of the Council of Ministers of Italy), covering the period **2015–2024**:
+Install the libraries:
 
-* **ISTAT — 1522 Anti-Violence and Stalking Helpline Data (2015–2024):** Regional and national annual call volumes, caller sex breakdown (`Female`, `Male`, `Not stated`), victim demographic profiles, and age-class distributions (with a specific focus on the **18–24 youth cohort**).
-* **ISTAT — Resident Population Data (2015–2024):** Regional resident population figures used to compute population-normalized incidence rates per 100,000 inhabitants (`Mean Rate / 100k`).
-* **Cleaned Project Datasets (`Dataset Puliti/`):**
-  * `Big Dataset.csv` — Aggregated regional call totals, caller sex counts, and resident population (`2015–2024`).
-  * `Vittime_sesso_eta_regione_pulito.csv` — Regional call counts broken down by sex and age group (`2015–2024`).
+bash
 
----
+```bash
+pip install -r requirements.txt
+```
 
-## Team Contributions
+The project uses `pandas`, `numpy`, `openpyxl`, `matplotlib`, `plotly` and `jupyter`.
 
-* **Serena:**
+Then run the notebooks in this order (*Run All* in each one):
 
-  * Designed and developed the overall structure and UI/UX of the interactive web dashboard (`dashboard.html`), implementing **Module A** (the interactive 1522 red handset dialer with DTMF audio/vibration feedback and service overview) and **Section 03** (*Sub-National Call Volume, Sex Distribution & Age Cohort 18–24*).
-  * Built the interactive timeline controls (year slider, play/pause animation, and 10-year cumulative toggle), KPI cards, annual call volume line chart, 18–24 age cohort column chart, unit-scale sex pictogram (`1 unit = 50 calls`), and the 2015–2024 regional comparative summary matrix.
-  * Conducted the sub-national data analysis for **Liguria** and developed the Python pipeline (`Codici visualizzazioni/4 Regions charts and comparison (Serena).ipynb`) that processes the cleaned ISTAT CSV files, generates the static Matplotlib charts, and exports `regioni_1522_data.json`.
-* **Chiara:**
-* **Camilla:**
-* **Sabrina:**
+| # | Notebook                                                                  | Run it from                 | Output                                                                                                                                                        |
+| :-: | ------------------------------------------------------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 | `File Python.ipynb`                                                     | Main folder                 | `Dataset Puliti/Big Dataset.csv` / `.xlsx` – victims by region, year and sex, with reason for contact, type of violence, population and rate per 100,000 |
+| 2 | `Secondo dataset (Vittime,sesso, classi età, regione).ipynb`           | Main folder                 | `Dataset Puliti/Vittime_sesso_eta_regione_pulito.csv` / `.xlsx`                                                                                           |
+| 3 | `Terzo dataset (sesso, tipo violenza, stato d'animo).ipynb`             | Main folder                 | `Dataset Puliti/Vittime_sesso_tipo_violenza_stato_animo_pulito.csv` / `.xlsx`                                                                             |
+| 4 | `Codici visualizzazioni/Covid insight + linechart.ipynb`                | `Codici visualizzazioni/` | `covid_data.js` – Plotly chart for the COVID section, with its data and texts                                                                              |
+| 5 | `Codici visualizzazioni/4 Regions charts and comparison (Serena).ipynb` | `Codici visualizzazioni/` | `regioni_1522_data.json` – data for the four-regions section, plus the Matplotlib versions of its charts                                                   |
+
+The Excel files in `Dataset Puliti/` feed the Tableau Public workbook behind the maps ([victims per 100,000 residents](https://public.tableau.com/views/CALLSMAPtwbx/1_Victimsper100kresidents), [age of victims](https://public.tableau.com/views/CALLSMAPtwbx/2_Ageofvictims)).
+
+## How we cleaned the data
+
+The original ISTAT files are long tables with one row per combination of territory, sex, category and year. Before we could visualise them, we did the following:
+
+* **Dropped columns that carry no information.** These are columns with a single value (frequency, indicator, observation status) and the coded columns that just repeat their Italian label (for example `SEX` next to `Sesso`).
+* **Kept only the 20 regions.** We removed the Italy total and the five macro-areas, so nothing is counted twice. We merged the provinces of Bolzano and Trento with Trentino-Alto Adige into a single region. Victims with no recorded region stay in the data as "not specified".
+* **Built one dataset out of two.** We pivoted "reason for contact" and "type of violence" into columns and joined them into the  *Big Dataset* . Both tables contained the same total, so we kept it only once, as `Total victims`.
+* **Added population and rates.** From the ISTAT population file we added up the age classes to get each region's population by year and sex. We joined it on the region code (names are spelled differently in the two files) and computed victims per 100,000 residents.
+* **Made names consistent.** We translated columns and values into English, kept region names in Italian, and added the ISTAT region code used by maps.
+* **For the COVID section,** we added up all territories to get national totals. We measured the share of 18–24 year olds only among victims whose age is known, and indexed each series to 2019, the last year before the pandemic.
+
+Every step is explained in the notebooks, next to the code that does it.
+
+## Data sources
+
+* **ISTAT – 1522 public utility number.** Annual data on victims who contacted the service, 2015–2024: by sex, age class and region; by type of violence and region; by reason for contact and region; and by type of violence and emotional state (national level only). The service is promoted by the Department for Equal Opportunities of the Italian Presidency of the Council of Ministers. [istat.it – Numero di pubblica utilità 1522](https://www.istat.it/statistiche-per-temi/focus/violenza-sulle-donne/la-fuoriuscita/numero-di-pubblica-utilita-1522/)
+* **ISTAT – Resident population on 1 January, 2015–2024,** by region, sex and age class (`popolazione regioni istat 1522.xlsx`), used for the rates per 100,000 residents.
+
+## What the data cannot tell us
+
+* **These are people who asked for help, not all violence.** The counts are victims who contacted 1522. A rise can mean more violence, but also more awareness, more campaigns or more trust in the service. The same applies to differences between regions.
+* **Some victims have no region.** They are excluded from regional rates, so those rates slightly underestimate the real numbers.
+* **More and more ages are missing.** The share of victims with no recorded age grows from about 8% in 2019 to 41% in 2024, so age groups have to be read with care.
+* **The categories changed in 2023.** Stalking became its own type of violence and some categories, such as threats, shrank sharply. Comparisons across 2023 should be made with caution.
+* **Small numbers move a lot.** In Basilicata, and for men in general, a handful of cases can change a percentage considerably.
+* **Emotional state is only available for Italy as a whole,** not for single regions.
+
+## Team: The Quixotic Minds
+
+* **Serena Suanno:** structured the base of the website in HTML, which the other sections were built on, and created the comparison of the four regions (Lazio, Liguria, Basilicata and Sicilia).
+* **Chiara Rossi:**
+* **Camilla De Marco:**
+* **Sabrina Mammino:**
