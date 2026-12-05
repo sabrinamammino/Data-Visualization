@@ -216,6 +216,9 @@
     #sec-03.screen-card { padding-top: 18px; padding-bottom: 18px; }
     #sec-covid.screen-card { padding-top: 18px; padding-bottom: 18px; }
 
+    .side-card { cursor: pointer; transition: border-color .2s, background-color .2s; }
+    .side-card:hover, .side-card:focus-visible { border-color: #dc2626; background-color: #1a0b0d; outline: none; }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; scroll-snap-type: none; }
       *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -349,8 +352,11 @@
               Connected to 1522 · free and anonymous 24/7
             </span>
             <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-2.5">
-              Anti-Violence and Stalking Helpline — 1522
+              Who answers
             </h2>
+            <p class="text-sm sm:text-base text-zinc-400 mt-1.5">
+              The Anti-Violence and Stalking Helpline: free, anonymous, open 24/7, in eleven languages.
+            </p>
           </div>
         </div>
 
@@ -400,6 +406,47 @@
       </div>
 
 
+
+    <!-- ===================================================================== -->
+    <!-- THE QUESTION                                                        -->
+    <!-- ===================================================================== -->
+    <section id="sec-intro" class="screen-card soft-card p-6 sm:p-10 scroll-mt-6">
+      <div class="max-w-4xl space-y-5">
+        <div class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#ef4444]">The question</div>
+        <h2 class="font-display text-4xl sm:text-6xl font-bold text-white leading-[1.05]">
+          Is there <span class="text-[#ef4444] italic">one Italy</span> of the 1522?
+        </h2>
+        <p class="text-base sm:text-lg text-zinc-300 leading-relaxed max-w-3xl">
+          In ten years the number of victims who contacted 1522 more than doubled. But Italy is long and varied.
+          Do all regions ask for help at the same rate, at the same time, about the same kinds of violence?
+          We look from three sides, and from four places we know well: our home regions.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-8">
+        <button type="button" data-go="sec-01" class="side-card text-left rounded-2xl bg-[#09090b] border border-zinc-800 p-5">
+          <div class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#ef4444]">01 · How much</div>
+          <div class="font-display text-xl font-bold text-white mt-1">Where the voices come from</div>
+          <p class="text-sm text-zinc-400 mt-1.5">Do all regions call at the same rate?</p>
+        </button>
+        <button type="button" data-go="sec-covid" class="side-card text-left rounded-2xl bg-[#09090b] border border-zinc-800 p-5">
+          <div class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#ef4444]">02 · When</div>
+          <div class="font-display text-xl font-bold text-white mt-1">When home is not safe</div>
+          <p class="text-sm text-zinc-400 mt-1.5">Did the pandemic hit every region the same way?</p>
+        </button>
+        <button type="button" data-go="sec-03" class="side-card text-left rounded-2xl bg-[#09090b] border border-zinc-800 p-5">
+          <div class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#ef4444]">03–04 · Up close</div>
+          <div class="font-display text-xl font-bold text-white mt-1">From our homes, at our age</div>
+          <p class="text-sm text-zinc-400 mt-1.5">Four regions, one for each part of Italy.</p>
+        </button>
+        <button type="button" data-go="sec-network" class="side-card text-left rounded-2xl bg-[#09090b] border border-zinc-800 p-5">
+          <div class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#ef4444]">05 · What</div>
+          <div class="font-display text-xl font-bold text-white mt-1">Does violence have a dialect?</div>
+          <p class="text-sm text-zinc-400 mt-1.5">Do regions report the same kinds of violence?</p>
+        </button>
+      </div>
+      <p class="text-sm text-zinc-500 mt-5">Each side gives a different answer. We put them together at the end.</p>
+    </section>
+
     <!-- ===================================================================== -->
     <!-- 01 — TEAMMATE SECTION (MODULAR LAYOUT: KPI + CHART + NARRATIVE)       -->
     <!-- ===================================================================== -->
@@ -407,11 +454,15 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
           <div class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#ef4444]">
-            01 — National overview and temporal evolution
+            01 — How much
           </div>
           <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
-            How calls to 1522 evolved across Italy.
+            Where the voices come from
           </h2>
+          <p class="text-sm text-zinc-400 mt-1.5 max-w-4xl leading-relaxed">
+            <strong class="text-white">Two Italies.</strong> Since 2015 the number of victims contacting 1522 per 100,000 residents has doubled,
+            but it is far higher in the Centre-North than in the South. A higher rate means more people asking for help, not necessarily more violence.
+          </p>
         </div>
       </div>
 
@@ -508,14 +559,16 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
       <div>
         <div class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#ef4444]">
-          02 — Temporal evolution
+          02 — When
         </div>
         <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
-          A spike or a new normal?
+          When home is not safe
         </h2>
         <p class="text-sm text-zinc-400 mt-2 max-w-3xl leading-relaxed">
-          During COVID-19 the number of victims contacting 1522 almost doubled. Was it a temporary peak,
-          or the start of a lasting change? We follow ten years of data, with a focus on our generation (18–24).
+          <strong class="text-white">One Italy.</strong> In 2020 the number of victims who contacted 1522 rose in all 20 regions, from +19% to +89%,
+          and in 2024 it is still above 2019 everywhere.
+          During the lockdowns, home was not a safe place for everyone. Was it a temporary peak, or a new normal?
+          We follow ten years of data, with a focus on our generation (18–24).
         </p>
       </div>
         <div class="flex gap-2 shrink-0">
@@ -533,43 +586,6 @@
     </section>
 
 
-    <!-- ===================================================================== -->
-    <!-- 02 — TEAMMATE SECTION (MODULAR LAYOUT: DUAL CHARTS + INSIGHT CARD)    -->
-    <!-- ===================================================================== -->
-    <section id="sec-02" class="screen-card soft-card p-5 sm:p-7 scroll-mt-6 space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-        <div>
-          <div class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#ef4444]">
-            03 — Victim profile and forms of violence
-          </div>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
-            Who reaches out, and what they report.
-          </h2>
-        </div>
-      </div>
-
-      <!-- Modular Slot Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3">
-        <div class="lg:col-span-5 placeholder-card p-6 min-h-[210px] flex flex-col items-center justify-center text-center">
-          <span class="text-[10px] font-extrabold uppercase tracking-widest text-zinc-500">Visualization slot 02-A</span>
-          <p class="text-xs sm:text-sm text-zinc-400 mt-1">
-            Reserved space for victim socio-demographic profile chart.
-          </p>
-        </div>
-        <div class="lg:col-span-4 placeholder-card p-6 min-h-[210px] flex flex-col items-center justify-center text-center">
-          <span class="text-[10px] font-extrabold uppercase tracking-widest text-zinc-500">Visualization slot 02-B</span>
-          <p class="text-xs sm:text-sm text-zinc-400 mt-1">
-            Reserved space for forms of violence and help-seeking channels.
-          </p>
-        </div>
-        <div class="md:col-span-2 lg:col-span-3 placeholder-card p-5 flex flex-col items-center justify-center text-center">
-          <span class="text-[10px] font-extrabold uppercase tracking-widest text-zinc-500">Analytical note 02-C</span>
-          <p class="text-xs text-zinc-400 mt-1">
-            Reserved space for teammate's narrative synthesis.
-          </p>
-        </div>
-      </div>
-    </section>
 
 
     <!-- ===================================================================== -->
@@ -580,11 +596,15 @@
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2">
         <div>
           <div class="text-xs font-extrabold uppercase tracking-[0.18em] text-[#ef4444]">
-            04 — Regional and demographic cohort analysis
+            03 — Up close
           </div>
           <h2 class="font-display text-2xl sm:text-3xl font-bold text-white leading-tight mt-0.5">
-            Sub-national call volume, sex distribution and <span class="whitespace-nowrap">age cohort 18–24</span>
+            From our homes, at our age
           </h2>
+          <p class="text-xs sm:text-sm text-zinc-400 mt-1 max-w-3xl leading-snug">
+            We each looked at our home region: Liguria (North-West), Lazio (Centre), Basilicata (South) and Sicilia (Islands).
+            The same rise after 2020, at very different levels: in 2024, 36.6 victims per 100,000 residents contacted 1522 in Lazio, 15.8 in Basilicata.
+          </p>
         </div>
         <div class="bg-[#09090b] border border-zinc-800 rounded-xl px-3.5 py-2 text-xs text-zinc-300 flex flex-wrap items-center gap-x-2 gap-y-0.5 shrink-0">
           <span class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#ef4444]">ISTAT 1522 · 2015–2024:</span>
@@ -816,11 +836,15 @@
     <section id="sec-03b" class="screen-card soft-card p-5 sm:p-7 space-y-4">
       <div>
         <div class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#ef4444]">
-          05 — Regional comparison
+          04 — Up close
         </div>
         <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
-          Lazio, Liguria, Basilicata and Sicilia, side by side.
+          Side by side
         </h2>
+        <p class="text-sm text-zinc-400 mt-1.5 max-w-3xl leading-relaxed">
+          <strong class="text-white">Different levels, the same share of young people.</strong> Over ten years, for the same population,
+          about twice as many victims contacted 1522 in Lazio as in Basilicata or Sicilia. Yet in all four regions, about 7–8 in every 100 were aged 18–24.
+        </p>
       </div>
       <!-- ROW 3: 10-Year Regional Comparison Matrix (Call Volume, Rate, Sex and Age Cohort 18–24) -->
       <div class="soft-card p-4 sm:p-5 overflow-x-auto bg-[#09090b] border-zinc-800">
@@ -857,31 +881,146 @@
     </section>
 
 
+
+    <!-- ===================================================================== -->
+    <!-- 05 — WHAT: THE NETWORK OF REGIONS (Sabrina)                            -->
+    <!-- ===================================================================== -->
+    <section id="sec-network" class="screen-card soft-card p-5 sm:p-7 scroll-mt-6 space-y-4">
+      <div>
+        <div class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#ef4444]">05 — What</div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Does violence have a dialect?</h2>
+        <p class="text-sm text-zinc-400 mt-1.5 max-w-5xl leading-relaxed">
+          <strong class="text-white">Neither one Italy nor two.</strong>
+          Each region is linked to the kinds of violence it reports <em>more than Italy as a whole</em>; two regions are connected when they share most of those kinds.
+          If Italy split along the North–South line, the groups would follow geography. After COVID they don't.
+        </p>
+      </div>
+
+      <!-- controls: one row above the chart -->
+      <div class="rounded-2xl bg-[#09090b] border border-zinc-800 px-3 py-2.5 flex flex-wrap items-center gap-x-4 gap-y-2.5">
+        <div class="flex items-center gap-2">
+          <span class="text-[10px] font-extrabold uppercase tracking-[0.12em] text-zinc-500">Period</span>
+          <div class="net-seg" data-key="period" role="group" aria-label="Period">
+            <button type="button" data-val="covid">COVID-19 · 2020–21</button>
+            <button type="button" data-val="after">After COVID · 2023–24</button>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-[10px] font-extrabold uppercase tracking-[0.12em] text-zinc-500">Place regions</span>
+          <div class="net-seg" data-key="place" role="group" aria-label="Place regions">
+            <button type="button" data-val="map">On the map</button>
+            <button type="button" data-val="links">By their links</button>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-[10px] font-extrabold uppercase tracking-[0.12em] text-zinc-500">Colour by</span>
+          <div class="net-seg" data-key="colour" role="group" aria-label="Colour by">
+            <button type="button" data-val="groups">Groups in the data</button>
+            <button type="button" data-val="macro">North / Centre / South</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+        <div class="lg:col-span-8 rounded-2xl bg-[#09090b] border border-zinc-800 p-3 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-2 pt-1">
+            <div id="net-legend" class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-300"></div>
+            <label class="flex items-center gap-2">
+              <span class="text-[10px] font-extrabold uppercase tracking-[0.12em] text-zinc-500">Find a region</span>
+              <select id="net-find" class="bg-[#111111] border border-zinc-700 rounded-full text-xs font-bold text-white px-3 py-1 cursor-pointer"></select>
+            </label>
+          </div>
+          <div id="net-stage" class="relative flex-1">
+            <svg id="net-svg" viewBox="0 0 720 420" class="w-full h-auto block" role="img" aria-label="Network of the 20 Italian regions"></svg>
+            <div id="net-tip" class="hidden absolute pointer-events-none z-10 rounded-lg bg-[#18181b] border border-zinc-700 px-3 py-2 text-xs text-zinc-200 shadow-lg whitespace-nowrap"></div>
+          </div>
+          <p class="text-[11px] text-zinc-500 px-2 pb-1">
+            Dot size = number of strong links. Shape = macro area (● North, ■ Centre, ◆ South &amp; islands).
+            Click a region to see what it shares with the others; click it again to clear.
+          </p>
+        </div>
+
+        <div class="lg:col-span-4 flex flex-col gap-3">
+          <div id="net-info" class="rounded-2xl bg-[#09090b] border border-zinc-800 p-4 text-sm text-zinc-300 leading-relaxed min-h-[150px]"></div>
+          <div class="rounded-2xl bg-[#09090b] border border-zinc-800 p-4">
+            <div class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#ef4444]">Test 1 · The prejudice test</div>
+            <p class="text-xs text-zinc-400 mt-1">How cleanly each grouping splits the network (modularity: higher = cleaner).</p>
+            <div id="net-test1" class="mt-2.5 space-y-2"></div>
+          </div>
+          <div class="rounded-2xl bg-[#09090b] border border-zinc-800 p-4">
+            <div class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#ef4444]">Test 2 · Random Italies</div>
+            <p class="text-xs text-zinc-400 mt-1">300 random networks, same number of links per region. Do they form groups as clean as the real one?</p>
+            <svg id="net-hist" viewBox="0 0 300 96" class="w-full h-auto mt-2 block" role="img" aria-label="Modularity of 300 random networks"></svg>
+            <p id="net-test2" class="text-xs text-zinc-300 mt-1"></p>
+          </div>
+        </div>
+      </div>
+      <p class="text-[11px] text-zinc-500">
+        Source: ISTAT, 1522 helpline, victims by region and type of violence (2020–21 and 2023–24 summed). Shares computed on the five (COVID) or six most common types.
+        Link when similarity S = shared types / fewer types ≥ 2/3. Groups: Louvain. Computed in Python (network/export_network_data.py).
+      </p>
+    </section>
+
     <!-- ===================================================================== -->
     <!-- 04 — CONCLUSIONS (MODULAR 3-PILLAR TEAM SYNTHESIS)                    -->
     <!-- ===================================================================== -->
     <section id="sec-04" class="screen-card soft-card p-5 sm:p-7 space-y-4">
       <div>
-        <div class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#ef4444]">
-          06 — Conclusions
-        </div>
-        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
-          What the numbers can — and cannot — tell us.
-        </h2>
+        <div class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#ef4444]">06 — The answer</div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Back to the phone</h2>
+        <p class="text-sm text-zinc-400 mt-1.5 max-w-4xl leading-relaxed">
+          <strong class="text-white">Is there one Italy of the 1522? Not quite.</strong> The pandemic hit every region,
+          but some regions ask for help far more than others, and the line between them is not North–South.
+        </p>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-        <div class="placeholder-card p-5 text-center">
-          <span class="text-[10px] font-extrabold uppercase tracking-widest text-zinc-500">Takeaway 01</span>
-          <p class="text-xs text-zinc-400 mt-1">National trend synthesis slot.</p>
+      <div class="divide-y divide-zinc-800 border-y border-zinc-800">
+        <div class="grid grid-cols-1 sm:grid-cols-[190px_1fr] gap-x-8 gap-y-2 py-4">
+          <div>
+            <div class="text-[11px] font-extrabold tracking-[0.16em] text-[#ef4444]">01</div>
+            <div class="font-display text-3xl font-bold text-white tabular-nums leading-none mt-1">7% → 11%</div>
+            <div class="text-[11px] text-zinc-500 mt-1.5 leading-snug">aged 18–24, among victims with a known age · before COVID → 2022</div>
+          </div>
+          <div>
+            <h3 class="font-display text-xl font-bold text-white">Our generation didn't hang up.</h3>
+            <p class="text-[15px] text-zinc-300 mt-1.5 leading-relaxed max-w-2xl">When the emergency ended, contacts from our four regions fell by a quarter. Contacts from 18–24 year olds did not:
+              their share grew from about 7% before the pandemic to 11% in 2022.</p>
+          </div>
         </div>
-        <div class="placeholder-card p-5 text-center">
-          <span class="text-[10px] font-extrabold uppercase tracking-widest text-zinc-500">Takeaway 02</span>
-          <p class="text-xs text-zinc-400 mt-1">Regional and cohort 18–24 synthesis slot.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-[190px_1fr] gap-x-8 gap-y-2 py-4">
+          <div>
+            <div class="text-[11px] font-extrabold tracking-[0.16em] text-[#ef4444]">02</div>
+            <div class="font-display text-3xl font-bold text-white tabular-nums leading-none mt-1">×1.8</div>
+            <div class="text-[11px] text-zinc-500 mt-1.5 leading-snug">Lombardia vs Sicilia, women per 100,000, 2024</div>
+          </div>
+          <div>
+            <h3 class="font-display text-xl font-bold text-white">Violence has no North–South accent. Asking for help does.</h3>
+            <p class="text-[15px] text-zinc-300 mt-1.5 leading-relaxed max-w-2xl">In 2024 a woman in Lombardia contacted 1522 almost twice as often as a woman in Sicilia,
+              yet the two regions report a very similar mix of violence. The gap may be in access to help, not in the violence.</p>
+          </div>
         </div>
-        <div class="placeholder-card p-5 text-center">
-          <span class="text-[10px] font-extrabold uppercase tracking-widest text-zinc-500">Takeaway 03</span>
-          <p class="text-xs text-zinc-400 mt-1">Data limitations and reflections slot.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-[190px_1fr] gap-x-8 gap-y-2 py-4">
+          <div>
+            <div class="text-[11px] font-extrabold tracking-[0.16em] text-[#ef4444]">03</div>
+            <div class="font-display text-3xl font-bold text-white tabular-nums leading-none mt-1">36%</div>
+            <div class="text-[11px] text-zinc-500 mt-1.5 leading-snug">of 2024 victims with no recorded age</div>
+          </div>
+          <div>
+            <h3 class="font-display text-xl font-bold text-white">The question we leave open.</h3>
+            <p class="text-[15px] text-zinc-300 mt-1.5 leading-relaxed max-w-2xl">In 2024 contacts from 18–24 year olds fell by 27%, but age was missing for more than a third of victims.
+              Less violence, more silence, or missing data? Our data can't tell.</p>
+          </div>
         </div>
+      </div>
+      <p class="text-[11px] text-zinc-500 leading-relaxed">
+        <span class="font-extrabold uppercase tracking-[0.14em]">What the numbers cannot tell us:</span>
+        1522 counts victims who made contact, not violence · ages are often missing, so 18–24 counts are a lower bound · our four regions are a personal choice, not a sample.
+      </p>
+      <div class="rounded-2xl bg-[#dc2626] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="font-display text-2xl sm:text-3xl font-bold text-white">Behind every call, a story.</div>
+          <p class="text-sm text-white/90 mt-1">1522 is free, anonymous and open 24/7. You can call for yourself, or for someone else.</p>
+        </div>
+        <button type="button" data-go="module-1522-hero" class="shrink-0 rounded-full bg-white text-[#09090b] font-extrabold text-sm px-5 py-2.5 cursor-pointer">Dial 1522 ↑</button>
       </div>
     </section>
 
@@ -1550,6 +1689,8 @@
       tryLoadExternalJson();
     });
   </script>
+  <script src="network/network_data.js"></script>
+  <script src="network/network_section.js"></script>
   <script src="Codici%20visualizzazioni/covid_data.js"></script>
   <script src="Codici%20visualizzazioni/covid_section.js"></script>
 
@@ -1557,10 +1698,17 @@
   <script>
     // Screens: side navigation, "next" buttons and the Tableau map scaled to the frame.
     {
+      // [id, label in the side navigation, question that leads INTO this screen]
       const SCREENS = [
-        ["module-1522-hero", "Dial 1522"], ["helpline-info-panel", "What is 1522"],
-        ["sec-01", "Italy"], ["sec-covid", "COVID-19"], ["sec-02", "Who reaches out"],
-        ["sec-03", "Our 4 regions"], ["sec-03b", "Comparison"], ["sec-04", "Conclusions"],
+        ["module-1522-hero", "Dial 1522", ""],
+        ["helpline-info-panel", "Who answers", "Who answers?"],
+        ["sec-intro", "The question", "Is there one Italy of the 1522?"],
+        ["sec-01", "How much", "First: how much?"],
+        ["sec-covid", "When", "Did the pandemic change the picture?"],
+        ["sec-03", "Our regions", "What does it look like from our homes?"],
+        ["sec-03b", "Side by side", "Our four regions, side by side"],
+        ["sec-network", "What", "Do regions suffer the same kinds of violence?"],
+        ["sec-04", "The answer", "So, is there one Italy?"],
       ];
       const el = (id) => document.getElementById(id);
       const frameOf = (id) => id === "module-1522-hero" ? el(id).querySelector(".screen-card") : el(id);
@@ -1577,8 +1725,8 @@
         if (!next) return;
         const btn = document.createElement("button");
         btn.type = "button"; btn.className = "screen-next";
-        btn.innerHTML = id === "module-1522-hero" ? `or skip to the data <span>↓</span>` : `Next · ${next[1]} <span>↓</span>`;
-        btn.addEventListener("click", () => go(id === "module-1522-hero" ? "sec-01" : next[0]));
+        btn.innerHTML = id === "module-1522-hero" ? `or skip to the question <span>↓</span>` : `${next[2]} <span>↓</span>`;
+        btn.addEventListener("click", () => go(id === "module-1522-hero" ? "sec-intro" : next[0]));
         frameOf(id).appendChild(btn);
       });
 
@@ -1595,13 +1743,16 @@
       }, { threshold: 0.5 });
       SCREENS.forEach(([id]) => io.observe(frameOf(id)));
 
+      // buttons that jump to a screen (intro cards, "Dial 1522" at the end)
+      document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => go(b.dataset.go)));
+
       // clicking a row of the comparison table opens that region in the screen above
       el("comparison-tbody").addEventListener("click", () => setTimeout(() => go("sec-03"), 60));
 
       // Tableau map: same layout, scaled down when the window is smaller than the map
       const fitMap = () => {
         const box = el("map-fit"), stage = el("map-stage");
-        const k = Math.min(1, box.clientWidth / 1102, Math.max(0.55, (window.innerHeight - 250) / 662));
+        const k = Math.min(1, box.clientWidth / 1102, Math.max(0.55, (window.innerHeight - 290) / 662));
         stage.style.transform = `scale(${k})`;
         stage.style.left = `${Math.max(0, Math.round((box.clientWidth - 1102 * k) / 2))}px`;
         box.style.height = `${Math.round(662 * k)}px`;
