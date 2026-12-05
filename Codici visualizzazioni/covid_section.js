@@ -5,7 +5,7 @@
 
 const covidFig = COVID_DATA.figure;
 covidFig.layout.paper_bgcolor = "rgba(0,0,0,0)";
-covidFig.layout.font.family = "'Plus Jakarta Sans', sans-serif";
+covidFig.layout.font.family = "'Source Sans 3', system-ui, sans-serif";
 covidFig.layout.margin.t = 250;
 Plotly.newPlot("covid-chart", covidFig.data, covidFig.layout, { displayModeBar: false, responsive: true });
 

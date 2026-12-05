@@ -3,25 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Behind Every Call, a Story — 1522 Helpline Data Visualization</title>
+  <title>Behind every call, a story — 1522 helpline data visualization</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet" />
   <style>
     /* ===================================================================== */
-    /* SCOPED MODULE STYLES — Editorial Noir, Crimson & White                */
+    /* SCOPED MODULE STYLES — Editorial Noir, Crimson and White                */
     /* ===================================================================== */
+    svg text { font-family: 'Source Sans 3', system-ui, sans-serif; }
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
       background-color: #09090b;
       color: #ffffff;
     }
 
     .font-display {
-      font-family: 'Fraunces', Georgia, serif;
-      font-variation-settings: "SOFT" 50, "WONK" 0;
+      font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
     }
 
     .soft-card {
@@ -157,11 +157,74 @@
       box-shadow: 0 0 0 2px #09090b, 0 4px 10px rgba(220, 38, 38, 0.6);
       cursor: pointer;
     }
+
+    /* ===================================================================== */
+    /* SCREENS — every part of the story fills one frame of the screen      */
+    /* ===================================================================== */
+    html { scroll-snap-type: y proximity; }
+    .screen-card {
+      min-height: calc(100svh - 32px);
+      margin-block: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      scroll-snap-align: center;
+      position: relative;
+    }
+    .screen-card > * { width: 100%; }
+    .screen-next {
+      align-self: center; width: auto !important; margin-top: 18px;
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 700; letter-spacing: .04em; color: #a1a1aa;
+      background: transparent; border: 1px solid #27272a; border-radius: 9999px;
+      padding: 8px 16px; cursor: pointer; transition: color .2s, border-color .2s;
+    }
+    .screen-next:hover, .screen-next:focus-visible { color: #fff; border-color: #dc2626; outline: none; }
+    .screen-next span { color: #ef4444; }
+
+    /* side navigation */
+    #screen-nav {
+      position: fixed; right: 18px; top: 50%; transform: translateY(-50%); z-index: 50;
+      display: none; flex-direction: column; gap: 6px;
+    }
+    @media (min-width: 1024px) { #screen-nav { display: flex; } }
+    #screen-nav button {
+      display: flex; align-items: center; justify-content: flex-end; gap: 10px;
+      background: none; border: 0; cursor: pointer; padding: 5px 0; color: #71717a;
+      font: 600 12px/1 'Source Sans 3', system-ui, sans-serif; letter-spacing: .03em;
+    }
+    #screen-nav .lbl { opacity: 0; transform: translateX(6px); transition: opacity .2s, transform .2s; white-space: nowrap; }
+    #screen-nav .dot { width: 9px; height: 9px; border-radius: 9999px; border: 1.5px solid #52525b; transition: all .25s; flex: none; }
+    #screen-nav:hover .lbl, #screen-nav button.on .lbl, #screen-nav button:focus-visible .lbl { opacity: 1; transform: none; }
+    #screen-nav button.on { color: #fff; }
+    #screen-nav button.on .dot { background: #dc2626; border-color: #dc2626; height: 22px; }
+    #screen-nav button.locked { opacity: .45; }
+
+    /* section 01: Tableau map scaled to fit the frame */
+    .sec01-grid { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-items: center; }
+    @media (min-width: 1024px) { .sec01-grid { grid-template-columns: minmax(0, 1fr) 260px; } }
+    .map-fit { position: relative; width: 100%; height: 662px; }
+    .map-note {
+      position: absolute; inset: 0; z-index: 0; display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 24px; color: #71717a; font-size: 13px; line-height: 1.6;
+    }
+    #map-stage { z-index: 1; }
+
+    /* section 04: one-line title so the region view fits one frame */
+    #sec-03 #pictogram-grid { min-height: 70px; }
+    @media (min-width: 1024px) { #sec-03 h2 { font-size: 1.6rem; } #sec-03 h2 br { display: none; } }
+    #sec-03.screen-card { padding-top: 18px; padding-bottom: 18px; }
+    #sec-covid.screen-card { padding-top: 18px; padding-bottom: 18px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; scroll-snap-type: none; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
   </style>
 </head>
 <body class="bg-[#09090b] text-white antialiased selection:bg-[#dc2626] selection:text-white">
 
-  <main class="max-w-[1440px] mx-auto px-3 sm:px-6 py-5 sm:py-6 space-y-6">
+  <main class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:pr-28">
 
     <!-- ===================================================================== -->
     <!-- MODULE A: INTERACTIVE 1522 TELEPHONE AND SERVICE OVERVIEW             -->
@@ -169,19 +232,22 @@
     <section id="module-1522-hero" class="space-y-6">
 
       <!-- Main Hero Card: Editorial Intro + Interactive Red Handset -->
-      <div class="soft-card p-6 sm:p-10 bg-[#111111] border-zinc-800">
+      <div class="soft-card screen-card p-6 sm:p-10 bg-[#111111] border-zinc-800">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
           <!-- Left Column: Minimal Editorial Headline -->
           <div class="lg:col-span-6 space-y-5">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#dc2626]/20 border border-[#dc2626]/50 text-[#fca5a5] text-xs font-extrabold uppercase tracking-[0.16em]">
               <span class="w-2 h-2 rounded-full bg-[#ef4444]"></span>
-              National Public Helpline · Italy
+              National public helpline · Italy
             </div>
 
             <h1 class="font-display text-3xl sm:text-5xl font-bold text-white leading-[1.08]">
-              Behind Every Call, <span class="text-[#ef4444] italic">a Story.</span>
+              Behind every call, <span class="text-[#ef4444] italic">a story.</span>
             </h1>
+            <p class="text-base sm:text-lg text-zinc-400 max-w-md leading-relaxed">
+              Dial <strong class="text-white">1522</strong> on the handset to begin.
+            </p>
 
             <!-- Error Banner (shown only if an invalid number is dialed) -->
             <div
@@ -210,8 +276,8 @@
               <!-- Digital Display Screen -->
               <div class="rounded-2xl bg-[#09090b] border-2 border-white px-4 py-3 shadow-inner">
                 <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-widest text-zinc-400">
-                  <span id="screen-status-label">READY TO DIAL</span>
-                  <span class="text-[#ef4444]">TOLL-FREE</span>
+                  <span id="screen-status-label">Ready to dial</span>
+                  <span class="text-[#ef4444]">Toll-free</span>
                 </div>
                 <div class="flex items-center justify-between mt-1">
                   <span id="dial-display" class="font-display text-3xl sm:text-4xl font-bold tracking-[0.22em] text-white tabular-nums min-h-[2.4rem] flex items-center">
@@ -270,13 +336,17 @@
         </div>
       </div>
 
-      <!-- 1522 SERVICE DESCRIPTION PANEL (Revealed after vibration when 1522 is dialed & connected) -->
-      <div id="helpline-info-panel" class="hidden space-y-5 pt-1">
+
+
+    </section>
+
+      <!-- 1522 SERVICE DESCRIPTION PANEL (Revealed after vibration when 1522 is dialed and connected) -->
+      <div id="helpline-info-panel" class="hidden soft-card screen-card p-5 sm:p-8 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#dc2626] text-white text-xs font-extrabold uppercase tracking-wider">
               <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
-              Connected to 1522 · Free and Anonymous 24/7
+              Connected to 1522 · free and anonymous 24/7
             </span>
             <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-2.5">
               Anti-Violence and Stalking Helpline — 1522
@@ -288,10 +358,10 @@
           <article class="editorial-white-card p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4 lg:gap-10">
             <div class="lg:w-1/3 shrink-0">
               <div class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#dc2626]">
-                What It Is and Official Name
+                What it is and official name
               </div>
               <h3 class="font-display text-xl sm:text-2xl font-bold text-[#09090b] mt-1 leading-snug">
-                Public Service Against Gender Violence and Stalking
+                Public service against gender violence and stalking
               </h3>
             </div>
             <p class="lg:w-2/3 text-sm sm:text-base text-zinc-800 leading-relaxed">
@@ -302,10 +372,10 @@
           <article class="soft-card p-6 sm:p-8 bg-[#111111] border-zinc-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4 lg:gap-10">
             <div class="lg:w-1/3 shrink-0">
               <div class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#ef4444]">
-                When It Was Born
+                When it was born
               </div>
               <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-1 leading-snug">
-                Launched in 2006 · Expanded in 2009
+                Launched in 2006 · expanded in 2009
               </h3>
             </div>
             <p class="lg:w-2/3 text-sm sm:text-base text-zinc-200 leading-relaxed">
@@ -316,44 +386,38 @@
           <article class="editorial-white-card p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4 lg:gap-10">
             <div class="lg:w-1/3 shrink-0">
               <div class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#dc2626]">
-                Why It Exists
+                Why it exists
               </div>
               <h3 class="font-display text-xl sm:text-2xl font-bold text-[#09090b] mt-1 leading-snug">
-                Immediate Listening and Territorial Guidance
+                Immediate listening and territorial guidance
               </h3>
             </div>
             <p class="lg:w-2/3 text-sm sm:text-base text-zinc-800 leading-relaxed">
-              1522 was created to break isolation and provide an immediate, non-judgmental point of contact. Specialized operators offer psychological and legal first-line support, assess emergency risk, and connect victims — or third-party witnesses reporting a case — with local <strong class="text-[#09090b]">Anti-Violence Centers (CAV)</strong> and shelters across Italy.
+              1522 was created to break isolation and provide an immediate, non-judgmental point of contact. Specialized operators offer psychological and legal first-line support, assess emergency risk, and connect victims — or third-party witnesses reporting a case — with local <strong class="text-[#09090b]">anti-violence centers (CAV)</strong> and shelters across Italy.
             </p>
           </article>
         </div>
       </div>
 
-    </section>
-
-    <!-- Connector Arrow -->
-    <div class="text-center text-[#ef4444] font-bold text-lg select-none">↓</div>
 
     <!-- ===================================================================== -->
     <!-- 01 — TEAMMATE SECTION (MODULAR LAYOUT: KPI + CHART + NARRATIVE)       -->
     <!-- ===================================================================== -->
-    <section id="sec-01" class="soft-card p-5 sm:p-7 scroll-mt-6 space-y-4">
+    <section id="sec-01" class="screen-card soft-card p-5 sm:p-7 scroll-mt-6 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
           <div class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#ef4444]">
-            01 — National Overview and Temporal Evolution
+            01 — National overview and temporal evolution
           </div>
           <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
             How calls to 1522 evolved across Italy.
           </h2>
         </div>
-        <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-zinc-900 text-zinc-400 border border-zinc-800 self-start sm:self-auto">
-          Teammate Section 01
-        </span>
       </div>
 
       <!-- 01-A: Tableau Public maps with page-styled switcher -->
-      <div class="max-w-[1102px] mx-auto space-y-3">
+      <div class="sec01-grid">
+      <div class="space-y-3 min-w-0">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div id="map-switch" class="inline-flex p-1 rounded-full bg-[#09090b] border border-zinc-800 gap-1" role="tablist" aria-label="Choose map">
             <button type="button" role="tab" data-map="map-calls" aria-selected="true"
@@ -368,7 +432,9 @@
           <span id="map-caption" class="text-xs text-zinc-400">Move the year slider inside the map. Hover a region for details.</span>
         </div>
 
-        <div class="rounded-2xl overflow-hidden bg-[#111111] border border-zinc-800" style="height:662px; position:relative;">
+        <div id="map-fit" class="map-fit rounded-2xl overflow-hidden bg-[#111111] border border-zinc-800">
+          <div class="map-note">The Tableau Public map appears here.<br>It needs an internet connection; previews that block external pages show this note instead.</div>
+          <div id="map-stage" style="width:1102px; height:662px; position:absolute; top:0; left:0; transform-origin:0 0;">
           <iframe id="map-calls"
             src="https://public.tableau.com/views/CALLSMAPtwbx/1_Victimsper100kresidents?:showVizHome=no&:embed=true&:tabs=no&:toolbar=no&:refresh=yes&:device=desktop"
             title="Victims who contacted 1522 per 100,000 residents, by region (Tableau Public)"
@@ -379,6 +445,7 @@
             title="Age of victims who contacted 1522, by region (Tableau Public)"
             width="100%" height="690" scrolling="no" style="border:0; display:block; position:absolute; top:0; left:0; visibility:hidden;" allowfullscreen>
           </iframe>
+          </div>
         </div>
       </div>
       <script>
@@ -408,7 +475,7 @@
       </script>
 
       <!-- 01-B: Key figures (ISTAT, victims who contacted 1522) -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3">
         <div class="soft-card p-4 bg-[#09090b] border-zinc-800">
           <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400">Victims, Italy</div>
           <div class="font-display text-2xl font-bold text-[#ef4444] tabular-nums mt-1">8,082 &rarr; 17,631</div>
@@ -426,23 +493,22 @@
           </div>
         </div>
       </div>
+      </div>
 
       <p class="text-[11px] text-zinc-500">
         Source: ISTAT, 1522 helpline (victims who contacted the service); ISTAT resident population. Rates exclude victims with unspecified region.
       </p>
     </section>
 
-    <!-- Connector Arrow -->
-    <div class="text-center text-[#ef4444] font-bold text-lg select-none">↓</div>
 
     <!-- ===================================================================== -->
     <!-- 01B — A SPIKE OR A NEW NORMAL? (Chiara)                               -->
     <!-- ===================================================================== -->
-    <section id="sec-covid" class="soft-card p-5 sm:p-7 scroll-mt-6 space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3"></div>
+    <section id="sec-covid" class="screen-card soft-card p-5 sm:p-7 scroll-mt-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
       <div>
         <div class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#ef4444]">
-          01B — Temporal Evolution
+          02 — Temporal evolution
         </div>
         <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
           A spike or a new normal?
@@ -465,44 +531,39 @@
         <div id="covid-panel" class="lg:col-span-4 rounded-2xl bg-[#09090b] border border-zinc-800 p-5"></div>
       </div>
     </section>
-    
-    <!-- Connector Arrow -->
-    <div class="text-center text-[#ef4444] font-bold text-lg select-none">↓</div>
+
 
     <!-- ===================================================================== -->
     <!-- 02 — TEAMMATE SECTION (MODULAR LAYOUT: DUAL CHARTS + INSIGHT CARD)    -->
     <!-- ===================================================================== -->
-    <section id="sec-02" class="soft-card p-5 sm:p-7 scroll-mt-6 space-y-4">
+    <section id="sec-02" class="screen-card soft-card p-5 sm:p-7 scroll-mt-6 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
           <div class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#ef4444]">
-            02 — Victim Profile and Forms of Violence
+            03 — Victim profile and forms of violence
           </div>
           <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
             Who reaches out, and what they report.
           </h2>
         </div>
-        <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-zinc-900 text-zinc-400 border border-zinc-800 self-start sm:self-auto">
-          Teammate Section 02
-        </span>
       </div>
 
       <!-- Modular Slot Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3">
         <div class="lg:col-span-5 placeholder-card p-6 min-h-[210px] flex flex-col items-center justify-center text-center">
-          <span class="text-[10px] font-extrabold uppercase tracking-widest text-zinc-500">Visualization Slot 02-A</span>
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-zinc-500">Visualization slot 02-A</span>
           <p class="text-xs sm:text-sm text-zinc-400 mt-1">
             Reserved space for victim socio-demographic profile chart.
           </p>
         </div>
         <div class="lg:col-span-4 placeholder-card p-6 min-h-[210px] flex flex-col items-center justify-center text-center">
-          <span class="text-[10px] font-extrabold uppercase tracking-widest text-zinc-500">Visualization Slot 02-B</span>
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-zinc-500">Visualization slot 02-B</span>
           <p class="text-xs sm:text-sm text-zinc-400 mt-1">
             Reserved space for forms of violence and help-seeking channels.
           </p>
         </div>
         <div class="md:col-span-2 lg:col-span-3 placeholder-card p-5 flex flex-col items-center justify-center text-center">
-          <span class="text-[10px] font-extrabold uppercase tracking-widest text-zinc-500">Analytical Note 02-C</span>
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-zinc-500">Analytical note 02-C</span>
           <p class="text-xs text-zinc-400 mt-1">
             Reserved space for teammate's narrative synthesis.
           </p>
@@ -510,26 +571,24 @@
       </div>
     </section>
 
-    <!-- Connector Arrow -->
-    <div class="text-center text-[#ef4444] font-bold text-lg select-none">↓</div>
 
     <!-- ===================================================================== -->
     <!-- MODULE B: 03 — REGIONAL AND DEMOGRAPHIC COHORT ANALYSIS (18–24)       -->
-    <!-- Streamlined & Enlarged Charts: Call Volume, Sex & Age Cohort 18–24    -->
+    <!-- Streamlined and Enlarged Charts: Call Volume, Sex and Age Cohort 18–24    -->
     <!-- ===================================================================== -->
-    <section id="sec-03" class="soft-card p-4 sm:p-6 scroll-mt-4 bg-[#111111] border-zinc-800 space-y-4">
+    <section id="sec-03" class="screen-card soft-card p-4 sm:p-6 scroll-mt-4 bg-[#111111] border-zinc-800 space-y-4">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2">
         <div>
           <div class="text-xs font-extrabold uppercase tracking-[0.18em] text-[#ef4444]">
-            03 — Regional and Demographic Cohort Analysis
+            04 — Regional and demographic cohort analysis
           </div>
           <h2 class="font-display text-2xl sm:text-3xl font-bold text-white leading-tight mt-0.5">
-            Sub-National Call Volume, Sex Distribution &amp; <span class="whitespace-nowrap">Age Cohort 18–24</span>
+            Sub-national call volume, sex distribution and <span class="whitespace-nowrap">age cohort 18–24</span>
           </h2>
         </div>
         <div class="bg-[#09090b] border border-zinc-800 rounded-xl px-3.5 py-2 text-xs text-zinc-300 flex flex-wrap items-center gap-x-2 gap-y-0.5 shrink-0">
           <span class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#ef4444]">ISTAT 1522 · 2015–2024:</span>
-          <span><strong class="text-white">Lazio, Liguria, Basilicata, and Sicilia</strong> · Focus <strong class="text-[#38bdf8]">18–24</strong></span>
+          <span><strong class="text-white">Lazio, Liguria, Basilicata, and Sicilia</strong> · focus <strong class="text-[#fca5a5]">18–24</strong></span>
         </div>
       </div>
 
@@ -548,7 +607,7 @@
               type="button"
               id="btn-cumulative"
               class="text-xs font-bold px-3 py-1.5 rounded-full border border-zinc-700 bg-[#09090b] hover:border-[#dc2626] text-white transition-colors whitespace-nowrap">
-              2015–2024 (10-Yr)
+              2015–2024 (10-yr)
             </button>
           </div>
         </div>
@@ -581,7 +640,7 @@
         </div>
       </div>
 
-      <!-- ROW 1: Regional Summary & 4 Core KPIs (Left 4 cols) + Enlarged Annual Call Volume Chart (Right 8 cols) -->
+      <!-- ROW 1: Regional Summary and 4 Core KPIs (Left 4 cols) + Enlarged Annual Call Volume Chart (Right 8 cols) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
 
         <!-- Left Column (4 cols): Region Header + 2x2 KPI Grid -->
@@ -589,7 +648,7 @@
           <div class="soft-card p-3.5 bg-[#09090b] border-zinc-800">
             <div class="flex items-end justify-between gap-2">
               <div class="min-w-0">
-                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#ef4444] whitespace-nowrap block" id="region-owner-badge">Chiara's Region</span>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#ef4444] whitespace-nowrap block" id="region-owner-badge">Chiara's region</span>
                 <h3 class="font-display text-3xl sm:text-4xl font-bold text-white leading-none mt-1 whitespace-nowrap" id="region-title">Lazio</h3>
               </div>
 
@@ -626,17 +685,17 @@
             </div>
 
             <!-- KPI 3: Age Cohort 18–24 -->
-            <div class="soft-card p-3.5 bg-gradient-to-br from-[#082f49] to-[#09090b] border-[#0284c7]/60 flex flex-col justify-between">
-              <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#7dd3fc] whitespace-nowrap">Cohort 18–24</div>
+            <div class="soft-card p-3.5 bg-gradient-to-br from-[#2a0b0b] to-[#09090b] border-[#b91c1c]/60 flex flex-col justify-between">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#fecaca] whitespace-nowrap">Cohort 18–24</div>
               <div class="font-display text-2xl sm:text-3xl font-bold text-white tabular-nums my-1 whitespace-nowrap" id="kpi-age-value">73</div>
               <div>
-                <span id="kpi-age-share-badge" class="inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#0284c7] text-white tabular-nums whitespace-nowrap">7.0% of total</span>
+                <span id="kpi-age-share-badge" class="inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#b91c1c] text-white tabular-nums whitespace-nowrap">7.0% of total</span>
               </div>
             </div>
 
-            <!-- KPI 4: Female Share -->
+            <!-- KPI 4: Female share -->
             <div class="soft-card p-3.5 bg-[#09090b] border-zinc-800 flex flex-col justify-between">
-              <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#f472b6] whitespace-nowrap">Female Share</div>
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#f472b6] whitespace-nowrap">Female share</div>
               <div class="font-display text-2xl sm:text-3xl font-bold text-[#fbcfe8] tabular-nums my-1 whitespace-nowrap" id="kpi-female-value">96.6%</div>
               <div>
                 <span id="kpi-male-badge" class="inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#3b82f6]/15 text-[#93c5fd] border border-[#3b82f6]/40 tabular-nums whitespace-nowrap">Male: 3.4%</span>
@@ -650,7 +709,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <div>
               <h4 class="font-display text-lg sm:text-xl font-bold text-white whitespace-nowrap">
-                Annual Call Volume (2015–2024)
+                Annual call volume (2015–2024)
               </h4>
               <p class="text-xs text-zinc-400">
                 Total yearly contacts recorded in the selected region. Click any point to inspect that year.
@@ -665,23 +724,23 @@
 
       </div>
 
-      <!-- ROW 2: TWO LARGE SIDE-BY-SIDE CHARTS (Age Cohort 18–24 + Callers by Sex) -->
+      <!-- ROW 2: TWO LARGE SIDE-BY-SIDE CHARTS (Age Cohort 18–24 + Callers by sex) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
 
         <!-- CHART 2 (5 cols): Compact Age Cohort 18–24 Column Chart -->
-        <div class="lg:col-span-5 soft-card p-4 sm:p-5 bg-gradient-to-br from-[#082f49] to-[#09090b] border-[#0284c7]/70 flex flex-col justify-between">
+        <div class="lg:col-span-5 soft-card p-4 sm:p-5 bg-gradient-to-br from-[#2a0b0b] to-[#09090b] border-[#b91c1c]/70 flex flex-col justify-between">
           <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
             <div>
               <div class="flex items-center gap-2">
-                <h4 class="font-display text-lg sm:text-xl font-bold text-white whitespace-nowrap">Age Cohort 18–24</h4>
-                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#0284c7] text-white whitespace-nowrap shrink-0">ISTAT Age Class</span>
+                <h4 class="font-display text-lg sm:text-xl font-bold text-white whitespace-nowrap">Age cohort 18–24</h4>
+                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#b91c1c] text-white whitespace-nowrap shrink-0">ISTAT age class</span>
               </div>
               <div class="flex items-baseline gap-2.5 mt-1.5 whitespace-nowrap">
-                <span id="age1824-val" class="font-display text-3xl sm:text-4xl font-bold text-[#38bdf8] tabular-nums leading-none">73</span>
+                <span id="age1824-val" class="font-display text-3xl sm:text-4xl font-bold text-[#fca5a5] tabular-nums leading-none">73</span>
                 <span id="age1824-share" class="text-xs sm:text-sm font-bold text-zinc-200 tabular-nums">7.0% of regional total</span>
               </div>
             </div>
-            <span id="age1824-growth" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#0284c7]/20 text-[#7dd3fc] border border-[#0284c7]/40 tabular-nums whitespace-nowrap shrink-0">
+            <span id="age1824-growth" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#b91c1c]/20 text-[#fecaca] border border-[#b91c1c]/40 tabular-nums whitespace-nowrap shrink-0">
               Δ +75% (15→24)
             </span>
           </div>
@@ -690,11 +749,11 @@
           <svg id="age1824-chart-svg" viewBox="0 0 460 180" class="w-full h-[155px] sm:h-[170px] mt-1 overflow-visible"></svg>
         </div>
 
-        <!-- CHART 3 (7 cols): ENLARGED Callers by Sex (Unit Chart + Proportional Bar) -->
+        <!-- CHART 3 (7 cols): ENLARGED Callers by sex (Unit Chart + Proportional Bar) -->
         <div class="lg:col-span-7 soft-card p-4 sm:p-5 bg-[#09090b] border-zinc-800 flex flex-col justify-between gap-3">
           <div class="flex flex-wrap items-start justify-between gap-2">
             <div>
-              <h4 class="font-display text-lg sm:text-xl font-bold text-white whitespace-nowrap">Callers by Sex</h4>
+              <h4 class="font-display text-lg sm:text-xl font-bold text-white whitespace-nowrap">Callers by sex</h4>
               <p class="text-xs text-zinc-400 mt-0.5" id="picto-caption">Scale: 1 full icon = 50 calls (partial icon = fractional remainder).</p>
             </div>
             <span id="picto-scale-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-zinc-900 text-zinc-200 border border-zinc-700 tabular-nums whitespace-nowrap shrink-0">
@@ -738,7 +797,7 @@
             </div>
             <div class="flex justify-between text-[10px] font-semibold text-zinc-500 tabular-nums mt-1 whitespace-nowrap">
               <span>0%</span>
-              <span>Proportional Sex Split (%)</span>
+              <span>Proportional sex split (%)</span>
               <span>100%</span>
             </div>
           </div>
@@ -749,19 +808,33 @@
 
       </div>
 
-      <!-- ROW 3: 10-Year Regional Comparison Matrix (Call Volume, Rate, Sex & Age Cohort 18–24) -->
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 05 — REGIONAL COMPARISON (own screen)                                 -->
+    <!-- ===================================================================== -->
+    <section id="sec-03b" class="screen-card soft-card p-5 sm:p-7 space-y-4">
+      <div>
+        <div class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#ef4444]">
+          05 — Regional comparison
+        </div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
+          Lazio, Liguria, Basilicata and Sicilia, side by side.
+        </h2>
+      </div>
+      <!-- ROW 3: 10-Year Regional Comparison Matrix (Call Volume, Rate, Sex and Age Cohort 18–24) -->
       <div class="soft-card p-4 sm:p-5 overflow-x-auto bg-[#09090b] border-zinc-800">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
             <h4 class="font-display text-lg sm:text-xl font-bold text-white whitespace-nowrap">
-              Comparative Summary Matrix (2015–2024)
+              Comparative summary matrix (2015–2024)
             </h4>
             <p class="text-xs text-zinc-400">
               Select a row to inspect regional call volume, sex distribution, and cohort 18–24 trends.
             </p>
           </div>
           <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#dc2626] text-white whitespace-nowrap shrink-0">
-            10-Yr Cumulative · Cohort 18–24
+            10-yr cumulative · cohort 18–24
           </span>
         </div>
 
@@ -769,13 +842,13 @@
           <thead>
             <tr class="border-b border-zinc-800 text-[11px] font-extrabold uppercase tracking-wider text-zinc-400 whitespace-nowrap">
               <th class="py-2.5 pr-3">Region</th>
-              <th class="py-2.5 px-2.5 text-right">Total Calls (n)</th>
+              <th class="py-2.5 px-2.5 text-right">Total calls (n)</th>
               <th class="py-2.5 px-2.5 text-right">Δ 2015→24</th>
-              <th class="py-2.5 px-2.5 text-right">Mean Rate / 100k</th>
+              <th class="py-2.5 px-2.5 text-right">Mean rate / 100k</th>
               <th class="py-2.5 px-2.5 text-right text-[#f472b6]">Female %</th>
               <th class="py-2.5 px-2.5 text-right text-[#60a5fa]">Male %</th>
-              <th class="py-2.5 px-2.5 text-right text-[#38bdf8]">Cohort 18–24 (n)</th>
-              <th class="py-2.5 pl-2.5 text-right text-[#38bdf8]">Cohort 18–24 (%)</th>
+              <th class="py-2.5 px-2.5 text-right text-[#fca5a5]">Cohort 18–24 (n)</th>
+              <th class="py-2.5 pl-2.5 text-right text-[#fca5a5]">Cohort 18–24 (%)</th>
             </tr>
           </thead>
           <tbody id="comparison-tbody" class="divide-y divide-zinc-800/80"></tbody>
@@ -783,16 +856,14 @@
       </div>
     </section>
 
-    <!-- Connector Arrow -->
-    <div class="text-center text-[#ef4444] font-bold text-lg select-none">↓</div>
 
     <!-- ===================================================================== -->
     <!-- 04 — CONCLUSIONS (MODULAR 3-PILLAR TEAM SYNTHESIS)                    -->
     <!-- ===================================================================== -->
-    <section id="sec-04" class="soft-card p-5 sm:p-7 space-y-4">
+    <section id="sec-04" class="screen-card soft-card p-5 sm:p-7 space-y-4">
       <div>
         <div class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#ef4444]">
-          04 — Conclusions
+          06 — Conclusions
         </div>
         <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
           What the numbers can — and cannot — tell us.
@@ -818,20 +889,20 @@
 
   <script>
     // =========================================================================
-    // 1. DATA PAYLOAD (Call Volume, Sex & Age Cohort 18–24 · 2015–2024)
+    // 1. DATA PAYLOAD (Call Volume, Sex and Age Cohort 18–24 · 2015–2024)
     // =========================================================================
     const REGION_OWNERS = {
-      Lazio: "Chiara's Region",
-      Liguria: "Serena's Region",
-      Basilicata: "Camilla's Region",
-      Sicilia: "Sabrina's Region"
+      Lazio: "Chiara's region",
+      Liguria: "Serena's region",
+      Basilicata: "Camilla's region",
+      Sicilia: "Sabrina's region"
     };
 
     const DEFAULT_PAYLOAD = {
       years: [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024],
       regions: {
         Lazio: {
-          owner: "Chiara's Region",
+          owner: "Chiara's region",
           totalCalls: [1045, 1101, 905, 1232, 1182, 1869, 2104, 1587, 1975, 2092],
           women:      [1009, 1058, 872, 1195, 1145, 1797, 2044, 1552, 1875, 2005],
           men:        [36,   43,   33,  37,   37,   72,   59,   35,   47,   52],
@@ -840,7 +911,7 @@
           age18_24:   [73, 67, 59, 67, 96, 124, 158, 148, 194, 128]
         },
         Liguria: {
-          owner: "Serena's Region",
+          owner: "Serena's region",
           totalCalls: [212, 215, 188, 234, 189, 322, 319, 235, 277, 370],
           women:      [205, 209, 183, 228, 184, 307, 310, 231, 263, 360],
           men:        [7,   6,   5,   6,   5,   15,  9,   4,   8,   7],
@@ -849,7 +920,7 @@
           age18_24:   [21, 18, 14, 9, 20, 23, 24, 22, 18, 27]
         },
         Basilicata: {
-          owner: "Camilla's Region",
+          owner: "Camilla's region",
           totalCalls: [49, 41, 50, 56, 69, 82, 100, 80, 88, 84],
           women:      [47, 38, 50, 56, 66, 82, 100, 78, 84, 81],
           men:        [2,  3,  0,  0,  3,  0,  0,   2,  4,  2],
@@ -858,7 +929,7 @@
           age18_24:   [3, 2, 4, 2, 2, 7, 13, 6, 9, 5]
         },
         Sicilia: {
-          owner: "Sabrina's Region",
+          owner: "Sabrina's region",
           totalCalls: [522, 570, 515, 565, 525, 815, 888, 596, 682, 819],
           women:      [504, 555, 504, 549, 515, 786, 863, 583, 652, 785],
           men:        [18,  15,  11,  16,  10,  29,  25,  13,  16,  22],
@@ -874,111 +945,10 @@
     const REGION_ORDER = ["Lazio", "Liguria", "Basilicata", "Sicilia"];
 
     // =========================================================================
-    // MODULE A JS: INTERACTIVE 1522 TELEPHONE DIALER + VIBRATION SEQUENCE
+    // MODULE A JS: INTERACTIVE 1522 TELEPHONE DIALER (SILENT)
     // =========================================================================
     let dialedDigits = "";
-    let audioCtx = null;
     let isConnecting = false;
-
-    const DTMF_FREQS = {
-      "1": [697, 1209], "2": [697, 1336], "3": [697, 1477],
-      "4": [770, 1209], "5": [770, 1336], "6": [770, 1477],
-      "7": [852, 1209], "8": [852, 1336], "9": [852, 1477],
-      "*": [941, 1209], "0": [941, 1336], "#": [941, 1477]
-    };
-
-    function playDtmfTone(digit) {
-      try {
-        const pair = DTMF_FREQS[digit];
-        if (!pair) return;
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return;
-        if (!audioCtx) audioCtx = new AudioContextClass();
-        if (audioCtx.state === "suspended") audioCtx.resume();
-
-        const now = audioCtx.currentTime;
-        const gain = audioCtx.createGain();
-        gain.gain.setValueAtTime(0.06, now);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
-        gain.connect(audioCtx.destination);
-
-        pair.forEach((freq) => {
-          const osc = audioCtx.createOscillator();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq, now);
-          osc.connect(gain);
-          osc.start(now);
-          osc.stop(now + 0.14);
-        });
-      } catch (e) {
-        // Ignore audio restrictions if blocked by browser autoplay policy
-      }
-    }
-
-    function playVibrationBuzz(durationSec = 2.2) {
-      try {
-        if (navigator.vibrate) {
-          navigator.vibrate([260, 160, 260, 320, 260, 160, 260]);
-        }
-
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return;
-        if (!audioCtx) audioCtx = new AudioContextClass();
-        if (audioCtx.state === "suspended") audioCtx.resume();
-
-        const bursts = [
-          { offset: 0.04, len: 0.28 },
-          { offset: 0.62, len: 0.28 },
-          { offset: 1.14, len: 0.28 },
-          { offset: 1.72, len: 0.28 }
-        ];
-
-        bursts.forEach((b) => {
-          if (b.offset >= durationSec) return;
-          const start = audioCtx.currentTime + b.offset;
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(92, start);
-          gain.gain.setValueAtTime(0.001, start);
-          gain.gain.linearRampToValueAtTime(0.055, start + 0.03);
-          gain.gain.linearRampToValueAtTime(0.055, start + b.len - 0.04);
-          gain.gain.exponentialRampToValueAtTime(0.0001, start + b.len);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(start);
-          osc.stop(start + b.len);
-        });
-      } catch (e) {
-        // Ignore audio restrictions
-      }
-    }
-
-    function playConnectChime() {
-      try {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return;
-        if (!audioCtx) audioCtx = new AudioContextClass();
-        if (audioCtx.state === "suspended") audioCtx.resume();
-
-        const notes = [523.25, 659.25, 783.99];
-        notes.forEach((freq, i) => {
-          const start = audioCtx.currentTime + i * 0.11;
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(freq, start);
-          gain.gain.setValueAtTime(0.07, start);
-          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.25);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(start);
-          osc.stop(start + 0.25);
-        });
-      } catch (e) {
-        // Ignore audio errors
-      }
-    }
 
     function updateDialDisplay() {
       const display = document.getElementById("dial-display");
@@ -987,13 +957,13 @@
       display.textContent = padded;
 
       if (dialedDigits.length === 0) {
-        statusLabel.textContent = "READY TO DIAL";
+        statusLabel.textContent = "Ready to dial";
         statusLabel.className = "text-zinc-400";
       } else if (dialedDigits === "1522") {
-        statusLabel.textContent = "1522 ENTERED · PRESS CALL";
+        statusLabel.textContent = "1522 entered · press call";
         statusLabel.className = "text-[#4ade80]";
       } else {
-        statusLabel.textContent = `DIALING (${dialedDigits.length}/4)`;
+        statusLabel.textContent = `Dialing (${dialedDigits.length}/4)`;
         statusLabel.className = "text-[#fca5a5]";
       }
     }
@@ -1011,7 +981,6 @@
 
     function handleDigitPress(digit) {
       if (isConnecting) return;
-      playDtmfTone(digit);
       setFeedback("", false);
       if (dialedDigits.length >= 4) {
         dialedDigits = digit;
@@ -1052,19 +1021,18 @@
       // Step 1: Vibrate phone for 2.2 seconds before revealing the 1522 description
       handset.classList.remove("off-hook");
       handset.classList.add("vibrating");
-      statusLabel.textContent = "CALLING 1522...";
+      statusLabel.textContent = "Calling 1522...";
       statusLabel.className = "text-[#fde047] animate-pulse";
       callBtnText.textContent = "Calling 1522...";
       callBtn.classList.add("opacity-90");
-      playVibrationBuzz(2.2);
+      if (navigator.vibrate) navigator.vibrate([260, 160, 260, 320, 260, 160, 260]);
 
-      // Step 2: Stop vibration, play connection chime, and smoothly reveal & scroll to 1522 info
+      // Step 2: Stop vibration and smoothly reveal and scroll to 1522 info
       setTimeout(() => {
         handset.classList.remove("vibrating");
         handset.classList.add("off-hook");
-        playConnectChime();
 
-        statusLabel.textContent = "CONNECTED · 1522";
+        statusLabel.textContent = "Connected · 1522";
         statusLabel.className = "text-[#4ade80]";
         callBtnText.textContent = "Connected (1522)";
         callBtn.classList.remove("opacity-90");
@@ -1080,7 +1048,7 @@
     }
 
     // =========================================================================
-    // MODULE B JS: REGIONAL CALL VOLUME, SEX & COHORT 18–24 CHARTS ENGINE
+    // MODULE B JS: REGIONAL CALL VOLUME, SEX and COHORT 18–24 CHARTS ENGINE
     // =========================================================================
     const state = {
       region: "Lazio",
@@ -1153,7 +1121,7 @@
       }).join("");
     }
 
-    // 4 CORE KPI CARDS (Total Calls, Incidence / 100k, Cohort 18–24, Female Share)
+    // 4 CORE KPI CARDS (Total Calls, Incidence / 100k, Cohort 18–24, Female share)
     function renderRegionHeaderAndKPIs(data) {
       document.getElementById("region-owner-badge").textContent = data.owner || REGION_OWNERS[state.region] || state.region;
       document.getElementById("region-title").textContent = state.region;
@@ -1164,7 +1132,7 @@
         : data.rate100k[state.yearIdx].toFixed(1);
 
       document.getElementById("kpi-calls-label").textContent = state.isCumulative
-        ? "Cumulative Calls"
+        ? "Cumulative calls"
         : `Calls (${YEARS[state.yearIdx]})`;
       document.getElementById("kpi-calls-value").textContent = formatNum(totalCalls);
 
@@ -1190,7 +1158,7 @@
         }`;
       }
 
-      document.getElementById("kpi-rate-label").textContent = state.isCumulative ? "Mean Rate / 100k" : "Incidence / 100k";
+      document.getElementById("kpi-rate-label").textContent = state.isCumulative ? "Mean rate / 100k" : "Incidence / 100k";
       document.getElementById("kpi-rate-value").textContent = rateVal;
 
       const avg4 = (
@@ -1328,7 +1296,6 @@
         <text x="${plotLeft - 7}" y="${(t.y + 4).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="600" fill="#a1a1aa">${formatNum(t.val)}</text>
       `).join("");
 
-      const skyScale = ["#7dd3fc", "#38bdf8", "#0ea5e9", "#0284c7"];
 
       const barsSvg = arr.map((v, idx) => {
         const isActive = state.isCumulative || state.yearIdx === idx;
@@ -1336,16 +1303,15 @@
         const cx = plotLeft + slotW * (idx + 0.5);
         const x = cx - barW / 2;
         const y = plotBottom - barH;
-        const skyIdx = Math.min(skyScale.length - 1, Math.floor((v / maxV) * skyScale.length));
-        const barFill = isActive ? skyScale[skyIdx] : "#27272a";
+        const barFill = isActive ? "#ef4444" : "#7f1d1d";
 
         return `
           <g class="cursor-pointer" onclick="selectYear(${idx})">
-            <title>${YEARS[idx]}: ${formatNum(v)} calls (Age Cohort 18–24)</title>
+            <title>${YEARS[idx]}: ${formatNum(v)} calls (age cohort 18–24)</title>
             <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="5"
               fill="${barFill}" />
             <text x="${cx.toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700"
-              fill="${isActive ? "#bae6fd" : "#a1a1aa"}">${v}</text>
+              fill="${isActive ? "#fee2e2" : "#a1a1aa"}">${v}</text>
             <text x="${cx.toFixed(1)}" y="${plotBottom + 17}" text-anchor="middle" font-size="10.5" font-weight="${isActive ? "800" : "600"}"
               fill="${isActive ? "#ffffff" : "#a1a1aa"}">${YEARS[idx]}</text>
           </g>
@@ -1437,7 +1403,7 @@
       document.getElementById("pictogram-grid").innerHTML = icons.join("");
     }
 
-    // 10-YEAR REGIONAL COMPARISON MATRIX (Call Volume, Rate, Sex & Cohort 18–24)
+    // 10-YEAR REGIONAL COMPARISON MATRIX (Call Volume, Rate, Sex and Cohort 18–24)
     function renderComparisonTable() {
       const tbody = document.getElementById("comparison-tbody");
       tbody.innerHTML = REGION_ORDER.map((r) => {
@@ -1464,7 +1430,7 @@
             <td class="py-3 px-2.5 text-right font-bold text-[#f472b6] tabular-nums">${wPct}%</td>
             <td class="py-3 px-2.5 text-right font-bold text-[#60a5fa] tabular-nums">${mPct}%</td>
             <td class="py-3 px-2.5 text-right font-extrabold text-white tabular-nums">${formatNum(age1824Sum)}</td>
-            <td class="py-3 pl-2.5 text-right font-extrabold text-[#38bdf8] tabular-nums">${age1824Pct}%</td>
+            <td class="py-3 pl-2.5 text-right font-extrabold text-[#fca5a5] tabular-nums">${age1824Pct}%</td>
           </tr>
         `;
       }).join("");
@@ -1585,7 +1551,65 @@
     });
   </script>
   <script src="Codici%20visualizzazioni/covid_data.js"></script>
-  <script src="Codici%20visualizzazioni/covid_data.js"></script>
   <script src="Codici%20visualizzazioni/covid_section.js"></script>
+
+  <nav id="screen-nav" aria-label="Sections"></nav>
+  <script>
+    // Screens: side navigation, "next" buttons and the Tableau map scaled to the frame.
+    {
+      const SCREENS = [
+        ["module-1522-hero", "Dial 1522"], ["helpline-info-panel", "What is 1522"],
+        ["sec-01", "Italy"], ["sec-covid", "COVID-19"], ["sec-02", "Who reaches out"],
+        ["sec-03", "Our 4 regions"], ["sec-03b", "Comparison"], ["sec-04", "Conclusions"],
+      ];
+      const el = (id) => document.getElementById(id);
+      const frameOf = (id) => id === "module-1522-hero" ? el(id).querySelector(".screen-card") : el(id);
+      const visible = (id) => !el(id).classList.contains("hidden");
+      const go = (id) => frameOf(visible(id) ? id : "module-1522-hero").scrollIntoView({ behavior: "smooth", block: "center" });
+
+      const nav = el("screen-nav");
+      nav.innerHTML = SCREENS.map(([id, label]) =>
+        `<button type="button" data-id="${id}" aria-label="${label}"><span class="lbl">${label}</span><span class="dot"></span></button>`).join("");
+      nav.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) go(b.dataset.id); });
+
+      SCREENS.forEach(([id], i) => {
+        const next = SCREENS.slice(i + 1).find(([nid]) => nid !== "helpline-info-panel" || id === "module-1522-hero");
+        if (!next) return;
+        const btn = document.createElement("button");
+        btn.type = "button"; btn.className = "screen-next";
+        btn.innerHTML = id === "module-1522-hero" ? `or skip to the data <span>↓</span>` : `Next · ${next[1]} <span>↓</span>`;
+        btn.addEventListener("click", () => go(id === "module-1522-hero" ? "sec-01" : next[0]));
+        frameOf(id).appendChild(btn);
+      });
+
+      const lockState = () => nav.querySelector('[data-id="helpline-info-panel"]').classList.toggle("locked", !visible("helpline-info-panel"));
+      new MutationObserver(lockState).observe(el("helpline-info-panel"), { attributes: true, attributeFilter: ["class"] });
+      lockState();
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (!en.isIntersecting) return;
+          const id = en.target.id || "module-1522-hero";
+          nav.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.id === id));
+        });
+      }, { threshold: 0.5 });
+      SCREENS.forEach(([id]) => io.observe(frameOf(id)));
+
+      // clicking a row of the comparison table opens that region in the screen above
+      el("comparison-tbody").addEventListener("click", () => setTimeout(() => go("sec-03"), 60));
+
+      // Tableau map: same layout, scaled down when the window is smaller than the map
+      const fitMap = () => {
+        const box = el("map-fit"), stage = el("map-stage");
+        const k = Math.min(1, box.clientWidth / 1102, Math.max(0.55, (window.innerHeight - 250) / 662));
+        stage.style.transform = `scale(${k})`;
+        stage.style.left = `${Math.max(0, Math.round((box.clientWidth - 1102 * k) / 2))}px`;
+        box.style.height = `${Math.round(662 * k)}px`;
+      };
+      const mapObserver = new ResizeObserver(fitMap);
+      mapObserver.observe(el("map-fit"));
+      window.addEventListener("resize", fitMap);
+    }
+  </script>
 </body>
 </html>
