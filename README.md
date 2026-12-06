@@ -1,4 +1,4 @@
-# Behind Every Call, a Story
+# One number, one Italy?
 
 ### Ten years of the 1522 anti-violence helpline in Italy (2015–2024)
 
@@ -15,7 +15,7 @@ The site is a single page. You move through it one screen at a time.
 1. **Dial 1522.** The site opens with a red telephone. Dialling the real number starts the story.
 2. **What is 1522?** What the service is, when it was created and why it exists.
 3. **Italy.** Two interactive Tableau maps: how many victims contacted 1522 per 100,000 residents in each region, and how old they were. Both have a year slider.
-4. **A spike or a new normal?** A chart made in Python that follows the decade before, during and after COVID-19, with a focus on our own age group (18–24). You can follow a guided tour or explore freely.
+4. **When home is not safe.** A chart made in Python that follows the decade before, during and after COVID-19 and asks whether the rise during the pandemic was a spike or a new normal, with a focus on our own age group (18–24). You can follow a guided tour or explore the key moments freely.
 5. **Who reaches out.** The victims' profile and the forms of violence they report.
 6. **Our four regions.** Lazio, Liguria, Basilicata and Sicilia, year by year (2015–2024), with a play button and a 10-year cumulative view. There's also a table comparing the four regions side by side.
 7. **Conclusions.** What the numbers can and cannot tell us.
@@ -94,6 +94,6 @@ Every step is explained in the notebooks, next to the code that does it.
 ## Team: The Quixotic Minds
 
 * **Serena Suanno (Liguria):** structured the base of the website in HTML, which the other sections were built on, and created the comparison of the four regions (Lazio, Liguria, Basilicata and Sicilia).
-* **Chiara Rossi (Lazio):**
+* **Chiara Rossi (Lazio):** analysed how the number of victims who contacted 1522 changed before, during and after COVID-19 (Python, pandas, Plotly), with a focus on the 18–24 age group and on missing age and sex data, and built section 02 of the website ("When home is not safe"): the interactive line chart with smooth transitions and a tooltip, the KPI cards, the guided tour and the key moments, and the before/during/after comparison.
 * **Camilla De Marco (Basilicata):** created the two interactive Tableau maps of Italy (section 01), one showing the victims who contacted 1522 per 100,000 residents and one showing their age, with a year filter and an age-group selector.
 * **Sabrina Mammino (Sicilia):**
