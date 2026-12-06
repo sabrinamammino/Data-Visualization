@@ -28,8 +28,16 @@ var YOUNG_COLORS = { Total: "#F60122", Female: "#ec4899", Male: "#3b82f6" };
 
 // what the reader has chosen, and what the chart shows right now
 var chosen = { metric: "count", sex: "Total", year: null };
-var shown = { metric: "count", sex: "Total", year: null };
+var shown = { metric: "count", sex: "Total", year: null, mode: "guided" };
 var busy = false; // true while the lines are moving
+var currentMode = "guided"; // "guided" or "free"
+
+// dated events marked on the chart with a dashed red line in the free exploration
+// (x = year + months passed / 12; side = where the label goes, so it does not cover "Pandemic shock")
+var MARKERS = [
+  { year: 2019, x: 2019 + 7 / 12, label: "Aug 2019", side: "right" },   // Codice Rosso law (9 August 2019)
+  { year: 2023, x: 2023 + 10 / 12, label: "Nov 2023", side: "center" }, // murder of Giulia Cecchettin
+];
 
 // how long the lines take to move, in milliseconds (0 if the reader asked for less motion)
 var DURATION = 650;
@@ -346,8 +354,8 @@ function partner(i, lines) {
   return -1;
 }
 
-// light grey band on one year (keeps the two shapes and six labels made in Python)
-// for 2023 a dashed line also marks November 2023, when Giulia Cecchettin was killed
+// light grey band on one year (keeps the two shapes and six labels made in Python);
+// in the free exploration, a dashed red line also marks the month of the event (see MARKERS)
 function highlightLayout(year) {
   var shapes = chart.layout.shapes.slice(0, 2);
   var annotations = chart.layout.annotations.slice(0, 6);
@@ -358,17 +366,19 @@ function highlightLayout(year) {
     x0: year - 0.4, x1: year + 0.4, y0: 0, y1: 1,
     fillcolor: "#ffffff", opacity: 0.08, line: { width: 0 }, layer: "below",
   });
-  if (year === 2023) {
-    var november = 2023 + 10 / 12;
-    shapes.push({
-      type: "line", xref: "x", yref: "paper",
-      x0: november, x1: november, y0: 0, y1: 1,
-      line: { color: "#ef4444", width: 1.5, dash: "dash" },
-    });
-    annotations.push({
-      x: november, y: 1, xref: "x", yref: "paper", yanchor: "bottom", showarrow: false,
-      text: "Nov 2023", font: { color: "#ef4444", size: 11 },
-    });
+  for (let i = 0; i < MARKERS.length; i++) {
+    var marker = MARKERS[i];
+    if (marker.year === year && currentMode === "free") {
+      shapes.push({
+        type: "line", xref: "x", yref: "paper",
+        x0: marker.x, x1: marker.x, y0: 0, y1: 1,
+        line: { color: "#ef4444", width: 1.5, dash: "dash" },
+      });
+      annotations.push({
+        x: marker.x, y: 1, xref: "x", yref: "paper", xanchor: marker.side, yanchor: "bottom", showarrow: false,
+        text: marker.label, font: { color: "#ef4444", size: 11 },
+      });
+    }
   }
   return { shapes: shapes, annotations: annotations };
 }
@@ -388,8 +398,9 @@ function hideLine(i) { chart.classList.add("covid-hide-" + i); }
 function showLine(i) { chart.classList.remove("covid-hide-" + i); }
 
 function draw() {
-  var next = { metric: chosen.metric, sex: chosen.sex, year: chosen.year };
-  if (next.year !== shown.year) Plotly.relayout(chart, highlightLayout(next.year));
+  var next = { metric: chosen.metric, sex: chosen.sex, year: chosen.year, mode: currentMode };
+  // new year highlighted, or new mode (the dashed lines only show in the free exploration)
+  if (next.year !== shown.year || next.mode !== shown.mode) Plotly.relayout(chart, highlightLayout(next.year));
 
   // only the highlighted year changed: no lines to move
   if (next.metric === shown.metric && next.sex === shown.sex) {
@@ -618,6 +629,7 @@ var MODE_ON = "bg-[#dc2626] text-white border-[#dc2626]";
 var MODE_OFF = "text-zinc-300 border-zinc-700";
 
 function setMode(mode) {
+  currentMode = mode;
   if (mode === "guided") {
     guidedBtn.className = MODE + MODE_ON;
     freeBtn.className = MODE + MODE_OFF;
@@ -626,6 +638,7 @@ function setMode(mode) {
     guidedBtn.className = MODE + MODE_OFF;
     freeBtn.className = MODE + MODE_ON;
     showFree();
+    choose("year", null); // no year highlighted until the reader clicks a moment
   }
 }
 
