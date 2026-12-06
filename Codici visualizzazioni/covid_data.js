@@ -3202,27 +3202,27 @@ const COVID_DATA = {
     {
       "year": 2019,
       "title": "Before COVID-19",
-      "text": "Our baseline: 8,647 victims. In August, the 'Codice Rosso' law (Law 69/2019) strengthened protection for victims of domestic and gender-based violence."
+      "text": "The last year before the pandemic, and our baseline. In August the 'Codice Rosso' law (Law 69/2019) strengthened protection for victims of domestic and gender-based violence."
     },
     {
       "year": 2020,
       "title": "Nationwide lockdown",
-      "text": "Italy went into lockdown in March 2020. Recorded victims rose by 82% compared with 2019. ISTAT linked part of the rise to awareness campaigns promoting 1522."
+      "text": "Italy went into lockdown in March 2020. With people shut in at home, the number of victims who contacted 1522 rose sharply. ISTAT linked part of the rise to awareness campaigns promoting 1522."
     },
     {
       "year": 2022,
       "title": "End of the state of emergency",
-      "text": "The COVID-19 state of emergency ended on 31 March 2022. Victims fell by 27%, but stayed 38% above 2019."
+      "text": "The COVID-19 state of emergency ended on 31 March 2022. The number of victims fell compared with 2021, but stayed well above 2019."
     },
     {
       "year": 2023,
       "title": "The murder of Giulia Cecchettin",
-      "text": "In November 2023 the femicide of 22-year-old Giulia Cecchettin sparked a national debate. ISTAT recorded a sharp rise in contacts in the last months of 2023: a likely link, not a proven one."
+      "text": "In November 2023 the femicide of 22-year-old Giulia Cecchettin sparked a national debate. ISTAT recorded a sharp rise in contacts in the last months of the year: a likely link, not a proven one."
     },
     {
       "year": 2024,
-      "title": "A new normal?",
-      "text": "17,631 victims, 2.0 times the 2019 level. Age was not recorded for 41% of them."
+      "title": "The latest data",
+      "text": "The highest number of victims in ten years. Age was not recorded for 41% of them, so the 18-24 line drops on the chart, but their share among known ages is still 11%."
     }
   ],
   "steps": [
