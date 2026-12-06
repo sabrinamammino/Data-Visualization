@@ -3237,29 +3237,29 @@ const COVID_DATA = {
       "step": 2,
       "year": 2020,
       "metric": "growth",
-      "title": "The pandemic shock",
+      "title": "Locked in, reaching out",
       "text": "In 2020 victims rose by 82% compared with 2019, and by 62% among 18-24 year olds."
     },
     {
       "step": 3,
-      "year": 2022,
-      "metric": "growth",
-      "title": "Back to normal?",
-      "text": "In 2022 the numbers dropped, but stayed 38% above 2019 (67% for 18-24 year olds)."
+      "year": 2021,
+      "metric": "share",
+      "title": "One in eight is our age",
+      "text": "Among victims with a known age, 18-24 year olds went from 8.6% in 2019 to 11.9% in 2021, and stayed around 11-12% until 2024."
     },
     {
       "step": 4,
-      "year": 2021,
-      "metric": "share",
-      "title": "Our generation",
-      "text": "Among victims with a known age, 18-24 year olds went from 8.6% in 2019 to 11.9% in 2021, and stayed around 11-12% until 2024."
+      "year": 2022,
+      "metric": "growth",
+      "title": "A drop, not a return",
+      "text": "In 2022 the numbers dropped, but stayed 38% above 2019 (67% for 18-24 year olds)."
     },
     {
       "step": 5,
       "year": 2024,
       "metric": "growth",
-      "title": "A spike or a new normal?",
-      "text": "In 2024, 17,631 victims: about 2.0 times 2019. The level never went back: more a new normal than a spike. The 18-24 count drops, but age was missing for 41% of victims: their share among known ages is still 11%. This shows more people asking for help, not necessarily more violence."
+      "title": "A lasting change",
+      "text": "In 2024, 17,631 victims contacted 1522: the highest level in ten years, about 2.0 times 2019. The numbers never went back to pre-pandemic levels. The 18-24 count drops, but age was missing for 41% of victims: their share among known ages is still 11%. This shows more people asking for help, not necessarily more violence."
     }
   ]
 };

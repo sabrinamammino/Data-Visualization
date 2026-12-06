@@ -578,11 +578,21 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
-        <div class="lg:col-span-8 rounded-2xl bg-[#09090b] border border-zinc-800 p-2">
+        <div class="lg:col-span-8 rounded-2xl bg-[#09090b] border border-zinc-800 p-4 space-y-3">
+          <div id="covid-kpis" class="grid grid-cols-1 sm:grid-cols-3 gap-2"></div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div id="covid-metric-btns" class="inline-flex p-1 rounded-full bg-[#111111] border border-zinc-800 gap-1"></div>
+            <div id="covid-sex-btns" class="inline-flex p-1 rounded-full bg-[#111111] border border-zinc-800 gap-1"></div>
+          </div>
           <div id="covid-chart"></div>
+          <div id="covid-metric-note"></div>
         </div>
         <div id="covid-panel" class="lg:col-span-4 rounded-2xl bg-[#09090b] border border-zinc-800 p-5"></div>
       </div>
+
+      <p class="text-[11px] text-zinc-500">
+        Source: ISTAT, victims who contacted 1522, 2015–2024. Lockdown: ISTAT (2020), valid calls to 1522 rose by 73% between 1 March and 16 April 2020 compared with the same period of 2019.
+      </p>
     </section>
 
 
