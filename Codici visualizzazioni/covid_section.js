@@ -1,43 +1,180 @@
-// Section 01B – "A spike or a new normal?"
-// Draws the chart made in Python and adds the guided and free exploration.
+// Section 02 – "When home is not safe" (A spike or a new normal?)
+// Draws the chart made in Python and adds KPI cards, buttons, guided and free exploration.
 
 // ---------- 1. Chart ----------
 
 const covidFig = COVID_DATA.figure;
+
+// keep the buttons made in Python: we use them from our own HTML buttons
+const metricButtons = covidFig.layout.updatemenus[0].buttons;
+const sexButtons = covidFig.layout.updatemenus[1].buttons;
+
+// page style: no Plotly buttons, no KPI boxes inside the chart, smaller chart
+covidFig.layout.updatemenus = [];
+covidFig.layout.annotations.forEach((a, i) => { if (i >= 2 && i <= 4) a.visible = false; });
 covidFig.layout.paper_bgcolor = "rgba(0,0,0,0)";
 covidFig.layout.font.family = "'Source Sans 3', system-ui, sans-serif";
-covidFig.layout.margin.t = 250;
+covidFig.layout.height = 300;
+covidFig.layout.margin = { t: 30, b: 60, l: 70, r: 20 };
+
 Plotly.newPlot("covid-chart", covidFig.data, covidFig.layout, { displayModeBar: false, responsive: true });
 
 const chart = document.getElementById("covid-chart");
 const panel = document.getElementById("covid-panel");
 
-// ---------- 2. Functions that change the chart ----------
+// ---------- 2. KPI cards and buttons (HTML) ----------
 
-// press one of the metric buttons made in Python (0 = count, 1 = growth, 2 = share)
+const METRICS = [
+  { key: "count", label: "Number of victims" },
+  { key: "growth", label: "Relative growth" },
+  { key: "share", label: "Age group share" },
+];
+const SEXES = [
+  { key: "Total", label: "All" },
+  { key: "Female", label: "Female" },
+  { key: "Male", label: "Male" },
+];
+const KPI_YEARS = [
+  { year: 2020, title: "2020 · Pandemic shock" },
+  { year: 2022, title: "2022 · The drop" },
+  { year: 2024, title: "2024 · Latest year" },
+];
+
+const METRIC_NOTES = {
+  count: "How many victims contacted 1522 each year.",
+  growth: "Change compared with 2019 (2019 = 100, 200 = twice as many).",
+  share: "% aged 18–24 among victims whose age is known.",
+};
+
+let currentMetric = "count";
+let currentSex = "Total";
+
+const ON = "bg-[#dc2626] text-white";
+const OFF = "text-zinc-300 hover:text-white";
+
+// "+82%" from an index where 2019 = 100
+function change(index) {
+  const value = Math.round(index - 100);
+  return (value >= 0 ? "+" : "") + value + "%";
+}
+
+function renderKPIs() {
+  let html = "";
+  KPI_YEARS.forEach((k) => {
+    const row = COVID_DATA.data.find((r) => r.Year === k.year && r.Sex === currentSex);
+    html += `
+      <div class="rounded-xl border border-zinc-800 bg-[#111111] px-4 py-2.5">
+        <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400">${k.title}</div>
+        <div class="flex items-baseline gap-2 mt-1">
+          <span class="font-display text-2xl font-bold text-white tabular-nums">${change(row.Index_total)}</span>
+          <span class="text-xs text-zinc-400">all ages</span>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span class="font-display text-lg font-bold text-[#ef4444] tabular-nums">${change(row.Index_18_24)}</span>
+          <span class="text-xs text-zinc-400">ages 18–24</span>
+        </div>
+        <div class="text-[10px] text-zinc-500 mt-1">vs 2019 · recorded counts</div>
+      </div>`;
+  });
+  document.getElementById("covid-kpis").innerHTML = html;
+}
+
+function renderButtons() {
+  let metricHtml = "";
+  METRICS.forEach((m) => {
+    metricHtml += `<button data-metric="${m.key}" class="px-4 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap transition-colors ${m.key === currentMetric ? ON : OFF}">${m.label}</button>`;
+  });
+  document.getElementById("covid-metric-btns").innerHTML = metricHtml;
+
+  let sexHtml = "";
+  SEXES.forEach((s) => {
+    sexHtml += `<button data-sex="${s.key}" class="px-4 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap transition-colors ${s.key === currentSex ? ON : OFF}">${s.label}</button>`;
+  });
+  document.getElementById("covid-sex-btns").innerHTML = sexHtml;
+
+  document.querySelectorAll("[data-metric]").forEach((b) => { b.onclick = () => showMetric(b.dataset.metric); });
+  document.querySelectorAll("[data-sex]").forEach((b) => { b.onclick = () => showSex(b.dataset.sex); });
+}
+
+// "How to read" legend under the chart: the selected metric is highlighted
+function renderNote() {
+  const box = document.getElementById("covid-metric-note");
+  if (!box) return;
+
+  let html = `<div class="grid grid-cols-1 sm:grid-cols-3 gap-2">`;
+  METRICS.forEach((m) => {
+    const active = m.key === currentMetric;
+    html += `
+      <div class="rounded-xl border px-3 py-2 ${active ? "border-[#dc2626] bg-[#1a0b0d]" : "border-zinc-800"}">
+        <div class="text-[11px] font-extrabold ${active ? "text-[#ef4444]" : "text-zinc-400"}">${m.label}</div>
+        <div class="text-xs text-zinc-400 leading-snug mt-0.5">${METRIC_NOTES[m.key]}</div>
+      </div>`;
+  });
+  html += `</div>`;
+
+  // the 18-24 drop in 2024 only shows in the count and growth views
+  if (currentMetric !== "share") {
+    const row = COVID_DATA.data.find((r) => r.Year === 2024 && r.Sex === currentSex);
+    html += `
+      <p class="text-xs text-zinc-400 mt-2">
+        <span class="font-bold text-zinc-200">Note on 2024:</span>
+        the 18–24 line drops because age was not recorded for ${Math.round(row["Unknown age %"])}% of victims,
+        not because fewer young people asked for help.
+      </p>`;
+  }
+  box.innerHTML = html;
+}
+
+// ---------- 3. Functions that change the chart ----------
+
 function showMetric(metric) {
-  const index = { count: 0, growth: 1, share: 2 }[metric];
-  const button = covidFig.layout.updatemenus[0].buttons[index];
-  Plotly.update(chart, button.args[0], { ...button.args[1], "updatemenus[0].active": index });
+  const index = METRICS.findIndex((m) => m.key === metric);
+  const button = metricButtons[index];
+  Plotly.update(chart, button.args[0], button.args[1]);
+  currentMetric = metric;
+  renderButtons();
+  renderNote();
 }
 
-// go back to "All" sexes
-function showAllSexes() {
-  const button = covidFig.layout.updatemenus[1].buttons[0];
-  Plotly.update(chart, button.args[0], { ...button.args[1], "updatemenus[1].active": 0 });
+function showSex(sex) {
+  const index = SEXES.findIndex((s) => s.key === sex);
+  const button = sexButtons[index];
+  Plotly.update(chart, button.args[0], button.args[1]);
+  currentSex = sex;
+  renderButtons();
+  renderKPIs();
+  renderNote();
 }
 
-// light grey band on one year (keeps the two shapes made in Python)
+// light grey band on one year (keeps the two shapes and six labels made in Python)
+// for 2023 a dashed line also marks November 2023, when Giulia Cecchettin was killed
 function highlightYear(year) {
   const shapes = chart.layout.shapes.slice(0, 2);
+  const annotations = chart.layout.annotations.slice(0, 6);
+
   shapes.push({
     type: "rect", xref: "x", yref: "paper",
     x0: year - 0.4, x1: year + 0.4, y0: 0, y1: 1,
     fillcolor: "#ffffff", opacity: 0.08, line: { width: 0 }, layer: "below",
   });
-  Plotly.relayout(chart, { shapes: shapes });
+
+  if (year === 2023) {
+    const november = 2023 + 10 / 12;
+    shapes.push({
+      type: "line", xref: "x", yref: "paper",
+      x0: november, x1: november, y0: 0, y1: 1,
+      line: { color: "#ef4444", width: 1.5, dash: "dash" },
+    });
+    annotations.push({
+      x: november, y: 1, xref: "x", yref: "paper", yanchor: "bottom", showarrow: false,
+      text: "Nov 2023", font: { color: "#ef4444", size: 11 },
+    });
+  }
+
+  Plotly.relayout(chart, { shapes: shapes, annotations: annotations });
 }
-// ---------- 3. Average victims per year: before, during and after COVID ----------
+
+// ---------- 4. Average victims per year: before, during and after COVID ----------
 
 const PERIODS = [
   { period: "2015-2019", label: "Before COVID", start: 2015, end: 2019 },
@@ -71,10 +208,12 @@ function periodsHTML(year) {
         </div>
       </div>`;
   });
+  html += `<p class="text-[11px] text-zinc-500 leading-snug">The 2022–2024 average is pulled down by 2022.
+    Both 2023 and 2024 are higher than any pandemic year.</p>`;
   return html;
 }
 
-// ---------- 4. Guided exploration ----------
+// ---------- 5. Guided exploration ----------
 
 let step = 0;
 
@@ -105,12 +244,12 @@ function showGuided() {
   document.getElementById("covid-prev").onclick = () => { step = step - 1; showGuided(); };
   document.getElementById("covid-next").onclick = () => { step = step + 1; showGuided(); };
 
-  showAllSexes();
+  showSex("Total");
   showMetric(s.metric);
   highlightYear(s.year);
 }
 
-// ---------- 5. Free exploration ----------
+// ---------- 6. Free exploration ----------
 
 function showFree() {
   let cards = "";
@@ -140,7 +279,7 @@ function showFree() {
   });
 }
 
-// ---------- 6. Switch between the two modes ----------
+// ---------- 7. Switch between the two modes ----------
 
 const guidedBtn = document.getElementById("mode-guided");
 const freeBtn = document.getElementById("mode-free");
@@ -155,4 +294,8 @@ function setMode(mode) {
 
 guidedBtn.onclick = () => setMode("guided");
 freeBtn.onclick = () => setMode("free");
+
+renderButtons();
+renderKPIs();
+renderNote();
 setMode("guided");
