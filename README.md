@@ -93,7 +93,7 @@ Every step is explained in the notebooks, next to the code that does it.
 
 ## Team: The Quixotic Minds
 
-* **Serena Suanno:** structured the base of the website in HTML, which the other sections were built on, and created the comparison of the four regions (Lazio, Liguria, Basilicata and Sicilia).
-* **Chiara Rossi:**
-* **Camilla De Marco:**
-* **Sabrina Mammino:**
+* **Serena Suanno (Liguria):** structured the base of the website in HTML, which the other sections were built on, and created the comparison of the four regions (Lazio, Liguria, Basilicata and Sicilia).
+* **Chiara Rossi (Lazio):**
+* **Camilla De Marco (Basilicata):** created the two interactive Tableau maps of Italy (section 01), one showing the victims who contacted 1522 per 100,000 residents and one showing their age, with a year filter and an age-group selector.
+* **Sabrina Mammino (Sicilia):**
