@@ -23,6 +23,9 @@ var KPI_YEARS = [
 // what each of the six Python lines shows: all ages, ages 18-24 or age not recorded
 var ROLE = ["all", "young", "all", "young", "young", "unknown"];
 
+// colour of the 18-24 line: red for all victims, pink and blue (as in Serena's section) for female and male
+var YOUNG_COLORS = { Total: "#F60122", Female: "#ec4899", Male: "#3b82f6" };
+
 // what the reader has chosen, and what the chart shows right now
 var chosen = { metric: "count", sex: "Total", year: null };
 var shown = { metric: "count", sex: "Total", year: null };
@@ -34,8 +37,9 @@ if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) DURATION = 0;
 
 // styles for the animations: a <style> block added to the head of the page
 document.head.insertAdjacentHTML("beforeend", `<style>
-  /* lines of the chart fade in and out */
+  /* lines of the chart fade in and out, and change colour gently */
   #covid-chart .scatterlayer .trace { transition: opacity 0.3s ease; }
+  #covid-chart .scatterlayer .trace path, #covid-chart .scatterlayer .trace .point { transition: stroke 0.5s ease, fill 0.5s ease; }
   /* a line is hidden when the chart has the class covid-hide-<number of the line> */
   #covid-chart.covid-hide-0 .tracecovid0, #covid-chart.covid-hide-1 .tracecovid1,
   #covid-chart.covid-hide-2 .tracecovid2, #covid-chart.covid-hide-3 .tracecovid3,
@@ -159,7 +163,7 @@ function showTip(year) {
     tipLine(covidFig.data[0].line.color, "All ages",
             r.Total.toLocaleString("en-US") + " victims",
             change(r.Index_total) + " vs 2019" + versusLastYear(r.YoY_total)) +
-    tipLine(covidFig.data[1].line.color, "Ages 18–24",
+    tipLine(YOUNG_COLORS[shown.sex], "Ages 18–24",
             r["18-24"].toLocaleString("en-US") + " victims",
             change(r.Index_18_24) + " vs 2019" + versusLastYear(r.YoY_18_24) +
             "<br>" + r.Share.toFixed(1) + "% of victims with known age") +
@@ -207,7 +211,7 @@ function buildControls() {
           <span class="text-xs text-zinc-400">all ages</span>
         </div>
         <div class="flex items-baseline gap-2">
-          <span id="covid-kpi-young-${i}" class="font-display text-lg font-bold text-[#ef4444] tabular-nums"></span>
+          <span id="covid-kpi-young-${i}" class="font-display text-lg font-bold text-[#ef4444] tabular-nums transition-colors duration-300"></span>
           <span class="text-xs text-zinc-400">ages 18–24</span>
         </div>
         <div class="text-[10px] text-zinc-500 mt-1">vs 2019 · recorded counts</div>
@@ -246,7 +250,11 @@ function refreshControls() {
   for (let i = 0; i < KPI_YEARS.length; i++) {
     var row = getRow(KPI_YEARS[i].year, chosen.sex);
     document.getElementById("covid-kpi-all-" + i).textContent = change(row.Index_total);
-    document.getElementById("covid-kpi-young-" + i).textContent = change(row.Index_18_24);
+    var young = document.getElementById("covid-kpi-young-" + i);
+    young.textContent = change(row.Index_18_24);
+    // same colour as the 18-24 line: red for all (the class), pink for female, blue for male
+    if (chosen.sex === "Total") young.style.color = "";
+    else young.style.color = YOUNG_COLORS[chosen.sex];
   }
 
   // buttons and legend cards: the chosen one is red
@@ -365,7 +373,17 @@ function highlightLayout(year) {
   return { shapes: shapes, annotations: annotations };
 }
 
-// hide or show line i (the fade is in covid_section.css)
+// colours of the six lines for one sex: only the 18-24 lines change
+function lineColors(sex) {
+  var colors = [];
+  for (let i = 0; i < ROLE.length; i++) {
+    if (ROLE[i] === "young") colors.push(YOUNG_COLORS[sex]);
+    else colors.push(covidFig.data[i].line.color);
+  }
+  return colors;
+}
+
+// hide or show line i (the fade is in the <style> block of section 1)
 function hideLine(i) { chart.classList.add("covid-hide-" + i); }
 function showLine(i) { chart.classList.remove("covid-hide-" + i); }
 
@@ -377,6 +395,12 @@ function draw() {
   if (next.metric === shown.metric && next.sex === shown.sex) {
     shown = next;
     return;
+  }
+
+  // the 18-24 line takes the colour of the new sex while it moves
+  if (next.sex !== shown.sex) {
+    var colors = lineColors(next.sex);
+    Plotly.restyle(chart, { "line.color": colors, "marker.color": colors });
   }
 
   busy = true;
