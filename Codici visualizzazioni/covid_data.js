@@ -3257,7 +3257,7 @@ const COVID_DATA = {
     {
       "step": 5,
       "year": 2024,
-      "metric": "growth",
+      "metric": "count",
       "title": "A lasting change",
       "text": "In 2024, 17,631 victims contacted 1522: the highest level in ten years, about 2.0 times 2019. The numbers never went back to pre-pandemic levels. The 18-24 count drops, but age was missing for 41% of victims: their share among known ages is still 11%. This shows more people asking for help, not necessarily more violence."
     }
