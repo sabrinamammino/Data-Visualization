@@ -12,13 +12,15 @@ This project answers those questions with an interactive website built on offici
 
 The site is a single page. You move through it one screen at a time.
 
-1. **Dial 1522.** The site opens with a red telephone. Dialling the real number starts the story.
-2. **What is 1522?** What the service is, when it was created and why it exists.
-3. **Italy.** Two interactive Tableau maps: how many victims contacted 1522 per 100,000 residents in each region, and how old they were. Both have a year slider.
-4. **When home is not safe.** A chart made in Python that follows the decade before, during and after COVID-19 and asks whether the rise during the pandemic was a spike or a new normal, with a focus on our own age group (18–24). You can follow a guided tour or explore the key moments freely.
-5. **Who reaches out.** The victims' profile and the forms of violence they report.
-6. **Our four regions.** Lazio, Liguria, Basilicata and Sicilia, year by year (2015–2024), with a play button and a 10-year cumulative view. There's also a table comparing the four regions side by side.
-7. **Conclusions.** What the numbers can and cannot tell us.
+1. **Dial 1522.** The site opens with a red telephone. Dial the real number and press call: the phone vibrates and the story begins.
+2. **Who answers.** What the 1522 service is: free, anonymous, open 24/7, in eleven languages.
+3. **The question.** Is there one Italy of the 1522? In ten years the number of victims who contacted the service more than doubled. We look at the answer from three sides (how much, when, what) and from our four home regions.
+4. **01 – Where the voices come from.** Two interactive Tableau maps of Italy, with a year slider: victims who contacted 1522 per 100,000 residents in each region, and their age.
+5. **02 – When home is not safe.** A Plotly chart made in Python that follows ten years of data before, during and after COVID-19 and asks whether the 2020 rise was a peak or a new normal, with a focus on our generation (18–24). You can follow a guided tour or explore the key moments freely.
+6. **03 – From our homes, at our age.** Our four regions (Lazio, Liguria, Basilicata and Sicilia) one at a time, year by year from 2015 to 2024, with a play button and a 10-year cumulative view.
+7. **04 – Side by side.** A table that compares the four regions over ten years. Selecting a row shows that region's victims per year, by sex and aged 18–24.
+8. **05 – Does violence have a dialect?** A network of the 20 regions: two regions are linked when they report more than Italy as a whole of the same kinds of violence. It tests whether the groups follow the North–South line, during COVID-19 and after.
+9. **06 – Back to the phone.** The answer to our question, in three findings.
 
 ## How to run it
 
@@ -93,7 +95,7 @@ Every step is explained in the notebooks, next to the code that does it.
 
 ## Team: The Quixotic Minds
 
-* **Serena Suanno (Liguria):** structured the base of the website in HTML, which the other sections were built on, and created the comparison of the four regions (Lazio, Liguria, Basilicata and Sicilia).
-* **Chiara Rossi (Lazio):** analysed how the number of victims who contacted 1522 changed before, during and after COVID-19 (Python, pandas, Plotly), with a focus on the 18–24 age group and on missing age and sex data, and built section 02 of the website ("When home is not safe"): the interactive line chart with smooth transitions and a tooltip, the KPI cards, the guided tour and the key moments, and the before/during/after comparison.
+* **Serena Suanno (Liguria):** structured the base and the interface of the website in HTML, which the other sections were built on, and created the charts and the table for the four regions (Lazio, Liguria, Basilicata and Sicilia) part.
+* **Chiara Rossi (Lazio):** analysed the number of victims who contacted 1522 before, during and after COVID-19, with a focus on the 18–24 age group, and created the interactive chart of section 02 ("When home is not safe") with a guided tour and the key moments of the decade.
 * **Camilla De Marco (Basilicata):** created the two interactive Tableau maps of Italy (section 01), one showing the victims who contacted 1522 per 100,000 residents and one showing their age, with a year filter and an age-group selector.
 * **Sabrina Mammino (Sicilia):**
