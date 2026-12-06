@@ -33,8 +33,6 @@ The whole site lives in `dashboard.html`.
 
 **Option 1, recommended: a small local server.** From the main folder of the repository, run:
 
-bash
-
 ```bash
 python -m http.server 8000
 ```
@@ -49,13 +47,11 @@ You need an internet connection either way: Tailwind CSS, Plotly, the Google fon
 
 Install the libraries:
 
-bash
-
 ```bash
 pip install -r requirements.txt
 ```
 
-The project uses `pandas`, `numpy`, `openpyxl`, `matplotlib`, `plotly` and `jupyter`.
+The project uses `pandas`, `numpy`, `openpyxl`, `matplotlib`, `plotly`, `networkx` and `jupyter`.
 
 Then run the notebooks in this order (*Run All* in each one):
 
@@ -66,6 +62,8 @@ Then run the notebooks in this order (*Run All* in each one):
 | 3 | `Terzo dataset (sesso, tipo violenza, stato d'animo).ipynb`             | Main folder                 | `Dataset Puliti/Vittime_sesso_tipo_violenza_stato_animo_pulito.csv` / `.xlsx`                                                                             |
 | 4 | `Codici visualizzazioni/Covid insight + linechart.ipynb`                | `Codici visualizzazioni/` | `covid_data.js` – Plotly chart for the COVID section, with its data and texts                                                                              |
 | 5 | `Codici visualizzazioni/4 Regions charts and comparison (Serena).ipynb` | `Codici visualizzazioni/` | `regioni_1522_data.json` – data for the four-regions section, plus the Matplotlib versions of its charts                                                   |
+| 6 | `network/network_analysis.ipynb`                                        | `network/`                | The network of the regions, step by step: links, Louvain communities, the North/Centre/South test and the 300 random networks                          |
+| 7 | `network/export_network_data.py`                                        | Anywhere                  | `network/network_data.js` – data for the network section (2020–21 and 2023–24)                                                                             |
 
 The Excel files in `Dataset Puliti/` feed the Tableau Public workbook behind the maps ([victims per 100,000 residents](https://public.tableau.com/views/CALLSMAPtwbx/1_Victimsper100kresidents), [age of victims](https://public.tableau.com/views/CALLSMAPtwbx/2_Ageofvictims)).
 
@@ -101,4 +99,4 @@ Every step is explained in the notebooks, next to the code that does it.
 * **Serena Suanno (Liguria):** structured the base and the interface of the website in HTML, which the other sections were built on, and created the charts and the table for the four regions (Lazio, Liguria, Basilicata and Sicilia) part.
 * **Chiara Rossi (Lazio):** analysed the number of victims who contacted 1522 before, during and after COVID-19, with a focus on the 18–24 age group, and created the interactive chart of section 02 ("When home is not safe") with a guided tour and the key moments of the decade.
 * **Camilla De Marco (Basilicata):** created the two interactive Tableau maps of Italy (section 01), one showing the victims who contacted 1522 per 100,000 residents and one showing their age, with a year filter and an age-group selector.
-* **Sabrina Mammino (Sicilia):**
+* **Sabrina Mammino (Sicilia):** focused on the dataset cleaning and the network analysis of the regions, finding the communities with Louvain and checking whether their structure differed from 300 random networks, and implemented everything in the dashboard as an interactive section (section 05).
