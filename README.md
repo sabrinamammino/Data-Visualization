@@ -1,3 +1,4 @@
+
 # One number, one Italy?
 
 ### Ten years of the 1522 anti-violence helpline in Italy (2015–2024)
@@ -6,7 +7,9 @@
 
 We wanted to understand what those numbers say. **How has the number of people asking 1522 for help changed over ten years? Did the COVID-19 pandemic leave a mark? And does the picture look the same in every part of Italy?**
 
-This project answers those questions with an interactive website built on official ISTAT data. We are four students from four different regions (Lazio, Liguria, Basilicata and Sicilia), so the story ends close to home, with a comparison of our own regions.
+This project answers those questions with an interactive website built on official ISTAT data. 
+
+To make the project personal, we also decided to look closely at where we come from and at people like us. We are four students from four different regions (Lazio, Liguria, Basilicata and Sicilia), so the story ends close to home. We follow our four regions one at a time across the ten years, from 2015 to 2024, and we focus on our own generation, people aged 18 to 24. **How many people asked 1522 for help in each of our regions, and how many of them were our age? Does the picture change from one region to another (normalising the data by population, as victims per 100,000 residents)?**
 
 ## The story, screen by screen
 
