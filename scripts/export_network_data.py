@@ -47,7 +47,8 @@ def project(B):
     P = bipartite.overlap_weighted_projected_graph(B, regions, jaccard=False)
     G = nx.Graph()
     G.add_nodes_from(regions)
-    for u, v, d in P.edges(data=True):
+    # P gives its links in a different order at every run: sorted, Louvain always gets the same network
+    for u, v, d in sorted(P.edges(data=True)):
         if d["weight"] >= 2 / 3 - 1e-9:
             G.add_edge(u, v, weight=d["weight"])
     return G
