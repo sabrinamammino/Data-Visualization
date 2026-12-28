@@ -3,6 +3,8 @@
 
 ### Ten years of the 1522 anti-violence helpline in Italy (2015–2024)
 
+**Built with:** Python (pandas, NetworkX, Plotly, Matplotlib) · Tableau Public · HTML, Tailwind CSS and JavaScript
+
 1522 is Italy's free, anonymous helpline against violence and stalking. It's open 24 hours a day, every day of the year. Every person who contacts it adds a number to the official statistics, and behind each number there is a story.
 
 We wanted to understand what those numbers say. **How has the number of people asking 1522 for help changed over ten years? Did the COVID-19 pandemic leave a mark? And does the picture look the same in every part of Italy?**
@@ -25,11 +27,24 @@ The site is a single page. You move through it one screen at a time.
 8. **05 – Does violence have a dialect?** A network of the 20 regions: two regions are linked when they report more than Italy as a whole of the same kinds of violence. It tests whether the groups follow the North–South line, during COVID-19 and after.
 9. **06 – Back to the phone.** The answer to our question, in three findings.
 
+## Repository structure
+
+```
+├── index.html      the website
+├── site/           JS and JSON files the website loads
+├── notebooks/      the analysis, numbered in the order they run
+├── scripts/        writes the data of the network section
+├── data/
+│   ├── raw/        the files as downloaded from ISTAT
+│   └── clean/      the clean datasets
+└── tableau/        the Tableau workbook of the maps
+```
+
 ## How to run it
 
 ### The website
 
-The whole site lives in `dashboard.html`.
+The whole site lives in `index.html`, with the files it loads in `site/`.
 
 **Option 1, recommended: a small local server.** From the main folder of the repository, run:
 
@@ -37,9 +52,9 @@ The whole site lives in `dashboard.html`.
 python -m http.server 8000
 ```
 
-Then open [http://localhost:8000/dashboard.html](http://localhost:8000/dashboard.html). In VS Code, the *Live Server* extension does the same job.
+Then open [http://localhost:8000](http://localhost:8000). In VS Code, the *Live Server* extension does the same job.
 
-**Option 2: double-click `dashboard.html`.** This works too. If the browser blocks `regioni_1522_data.json` (some browsers do with local files), the page uses a copy of the same data stored inside the HTML.
+**Option 2: double-click `index.html`.** This works too. If the browser blocks `site/regioni_1522_data.json` (some browsers do with local files), the page uses a copy of the same data stored inside the HTML.
 
 You need an internet connection either way: Tailwind CSS, Plotly, the Google fonts and the Tableau Public maps all load online.
 
@@ -53,19 +68,17 @@ pip install -r requirements.txt
 
 The project uses `pandas`, `numpy`, `openpyxl`, `matplotlib`, `plotly`, `networkx` and `jupyter`.
 
-Then run the notebooks in this order (*Run All* in each one):
+Run the notebooks from the `notebooks/` folder, in this order (*Run All* in each one), then the script:
 
-| # | Notebook                                                                  | Run it from                 | Output                                                                                                                                                        |
-| :-: | ------------------------------------------------------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1 | `File Python.ipynb`                                                     | Main folder                 | `Dataset Puliti/Big Dataset.csv` / `.xlsx` – victims by region, year and sex, with reason for contact, type of violence, population and rate per 100,000 |
-| 2 | `Secondo dataset (Vittime,sesso, classi età, regione).ipynb`           | Main folder                 | `Dataset Puliti/Vittime_sesso_eta_regione_pulito.csv` / `.xlsx`                                                                                           |
-| 3 | `Terzo dataset (sesso, tipo violenza, stato d'animo).ipynb`             | Main folder                 | `Dataset Puliti/Vittime_sesso_tipo_violenza_stato_animo_pulito.csv` / `.xlsx`                                                                             |
-| 4 | `Codici visualizzazioni/Covid insight + linechart.ipynb`                | `Codici visualizzazioni/` | `covid_data.js` – Plotly chart for the COVID section, with its data and texts                                                                              |
-| 5 | `Codici visualizzazioni/4 Regions charts and comparison (Serena).ipynb` | `Codici visualizzazioni/` | `regioni_1522_data.json` – data for the four-regions section, plus the Matplotlib versions of its charts                                                   |
-| 6 | `network/network_analysis.ipynb`                                        | `network/`                | The network of the regions, step by step: links, Louvain communities, the North/Centre/South test and the 300 random networks                          |
-| 7 | `network/export_network_data.py`                                        | Anywhere                  | `network/network_data.js` – data for the network section (2020–21 and 2023–24)                                                                             |
+| # | File | Output |
+| :-: | --- | --- |
+| 1 | `notebooks/01_data_cleaning.ipynb` | `data/clean/` – the three clean datasets (CSV for Python, Excel for Tableau) |
+| 2 | `notebooks/02_covid_analysis.ipynb` | `site/covid_data.js` – Plotly chart for the COVID section, with its data and texts |
+| 3 | `notebooks/03_four_regions.ipynb` | `site/regioni_1522_data.json` – data for the four-regions section, plus the Matplotlib versions of its charts |
+| 4 | `notebooks/04_network_analysis.ipynb` | The network of the regions, step by step: links, Louvain communities, the North/Centre/South test and the 300 random networks |
+| 5 | `scripts/export_network_data.py` | `site/network_data.js` – data for the network section (2020–21 and 2023–24). Run it with `python scripts/export_network_data.py` |
 
-The Excel files in `Dataset Puliti/` feed the Tableau Public workbook behind the maps ([victims per 100,000 residents](https://public.tableau.com/views/CALLSMAPtwbx/1_Victimsper100kresidents), [age of victims](https://public.tableau.com/views/CALLSMAPtwbx/2_Ageofvictims)).
+The Excel files in `data/clean/` feed the Tableau Public workbook in `tableau/`, behind the maps ([victims per 100,000 residents](https://public.tableau.com/views/CALLSMAPtwbx/1_Victimsper100kresidents), [age of victims](https://public.tableau.com/views/CALLSMAPtwbx/2_Ageofvictims)).
 
 ## How we cleaned the data
 
@@ -83,7 +96,9 @@ Every step is explained in the notebooks, next to the code that does it.
 ## Data sources
 
 * **ISTAT – 1522 public utility number.** Annual data on victims who contacted the service, 2015–2024: by sex, age class and region; by type of violence and region; by reason for contact and region; and by type of violence and emotional state (national level only). The service is promoted by the Department for Equal Opportunities of the Italian Presidency of the Council of Ministers. [istat.it – Numero di pubblica utilità 1522](https://www.istat.it/statistiche-per-temi/focus/violenza-sulle-donne/la-fuoriuscita/numero-di-pubblica-utilita-1522/)
-* **ISTAT – Resident population on 1 January, 2015–2024,** by region, sex and age class (`popolazione regioni istat 1522.xlsx`), used for the rates per 100,000 residents.
+* **ISTAT – Resident population on 1 January, 2015–2024,** by region, sex and age class (`data/raw/popolazione regioni istat 1522.xlsx`), used for the rates per 100,000 residents.
+
+ISTAT data are released under the Creative Commons Attribution 4.0 license (CC BY 4.0): they can be reused as long as the source is cited. The raw files are in `data/raw/`, as downloaded.
 
 ## What the data cannot tell us
 
@@ -99,4 +114,4 @@ Every step is explained in the notebooks, next to the code that does it.
 * **Serena Suanno (Liguria):** structured the base and the interface of the website in HTML, which the other sections were built on, and created the charts and the table for the four regions (Lazio, Liguria, Basilicata and Sicilia) part.
 * **Chiara Rossi (Lazio):** analysed the number of victims who contacted 1522 before, during and after COVID-19, with a focus on the 18–24 age group, and created the interactive chart of section 02 ("When home is not safe") with a guided tour and the key moments of the decade.
 * **Camilla De Marco (Basilicata):** created the two interactive Tableau maps of Italy (section 01), one showing the victims who contacted 1522 per 100,000 residents and one showing their age, with a year filter and an age-group selector.
-* **Sabrina Mammino (Sicilia):** focused on the dataset cleaning and the network analysis of the regions, finding the communities with Louvain and checking whether their structure differed from 300 random networks, and implemented everything in the dashboard as an interactive section (section 05).
+* **Sabrina Mammino (Sicilia):** organised the repository and its folders, and brought the cleaning of the three datasets together into a single data cleaning notebook, which now starts from the raw ISTAT files. She also built the network analysis of the regions, finding the communities with Louvain and checking whether their structure differed from 300 random networks, and implemented it in the dashboard as an interactive section (section 05).

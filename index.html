@@ -969,7 +969,7 @@
       </div>
       <p class="text-[11px] text-zinc-500">
         Source: ISTAT, 1522 helpline, victims by region and type of violence (2020–21 and 2023–24 summed). Shares computed on the five (COVID) or six most common types.
-        Link when similarity S = shared types / fewer types ≥ 2/3. Groups: Louvain. Computed in Python (network/export_network_data.py).
+        Link when similarity S = shared types / fewer types ≥ 2/3. Groups: Louvain. Computed in Python (scripts/export_network_data.py).
       </p>
     </section>
 
@@ -1664,7 +1664,7 @@
     // Automatically load `regioni_1522_data.json` when served from a repository/server
     async function tryLoadExternalJson() {
       try {
-        const res = await fetch("./regioni_1522_data.json");
+        const res = await fetch("./site/regioni_1522_data.json");
         if (!res.ok) return;
         const json = await res.json();
         if (json.years && json.regions) {
@@ -1713,10 +1713,10 @@
       tryLoadExternalJson();
     });
   </script>
-  <script src="network/network_data.js"></script>
-  <script src="network/network_section.js"></script>
-  <script src="Codici%20visualizzazioni/covid_data.js"></script>
-  <script src="Codici%20visualizzazioni/covid_section.js"></script>
+  <script src="site/network_data.js"></script>
+  <script src="site/network_section.js"></script>
+  <script src="site/covid_data.js"></script>
+  <script src="site/covid_section.js"></script>
 
   <nav id="screen-nav" aria-label="Sections"></nav>
   <script>
