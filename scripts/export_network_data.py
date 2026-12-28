@@ -1,10 +1,10 @@
 """Export the data of the network section of the dashboard.
 
-Same steps as network_analysis.ipynb (same features, threshold, Louvain seed and
+Same steps as notebooks/04_network_analysis.ipynb (same features, threshold, Louvain seed and
 random networks), run for the two periods. The result is saved in
-network_data.js, which dashboard.html loads next to network_section.js.
+site/network_data.js, which index.html loads next to network_section.js.
 
-Run from anywhere:  python network/export_network_data.py
+Run from anywhere:  python scripts/export_network_data.py
 """
 import json
 import random
@@ -15,8 +15,8 @@ import pandas as pd
 from networkx.algorithms import bipartite
 
 HERE = Path(__file__).resolve().parent
-DATA = HERE.parent / "Dataset Puliti" / "Big Dataset.csv"
-OUT = HERE / "network_data.js"
+DATA = HERE.parent / "data" / "clean" / "Big Dataset.csv"
+OUT = HERE.parent / "site" / "network_data.js"
 
 big_df_raw = pd.read_csv(DATA)
 regions = [r for r in big_df_raw[big_df_raw["Sex"] == "Total"]["Region"].unique() if r != "Not specified"]
@@ -122,6 +122,6 @@ data = {
     },
 }
 
-OUT.write_text("// Made by network/export_network_data.py, do not edit by hand.\n"
+OUT.write_text("// Made by scripts/export_network_data.py, do not edit by hand.\n"
                "window.NETWORK_DATA = " + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
 print("saved", OUT)

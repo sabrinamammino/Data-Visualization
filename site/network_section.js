@@ -1,5 +1,5 @@
 // Section 05 – "Does violence have a dialect?" (Sabrina)
-// Data: network_data.js, made in Python by export_network_data.py (same steps as network_analysis.ipynb).
+// Data: network_data.js, made in Python by scripts/export_network_data.py (same steps as notebooks/04_network_analysis.ipynb).
 // Drawn here in SVG: period, layout and colour switches, region selection, the two tests.
 (function () {
   const NET = window.NETWORK_DATA;
