@@ -117,3 +117,8 @@ ISTAT data are released under the Creative Commons Attribution 4.0 license (CC B
 * **Chiara Rossi (Lazio):** analysed the number of victims who contacted 1522 before, during and after COVID-19, with a focus on the 18–24 age group, and created the interactive chart of section 02 ("When home is not safe") with a guided tour and the key moments of the decade.
 * **Camilla De Marco (Basilicata):** created the two interactive Tableau maps of Italy (section 01), one showing the victims who contacted 1522 per 100,000 residents and one showing their age, with a year filter and an age-group selector.
 * **Sabrina Mammino (Sicilia):** organised the repository and its folders, and brought the cleaning of the three datasets together into a single data cleaning notebook, which now starts from the raw ISTAT files. She also built the network analysis of the regions, finding the communities with Louvain and checking whether their structure differed from 300 random networks, and implemented it in the dashboard as an interactive section (section 05).
+
+## License
+
+* **Code:** MIT License, see [`LICENSE`](LICENSE).
+* **Data:** ISTAT, released under CC BY 4.0.
